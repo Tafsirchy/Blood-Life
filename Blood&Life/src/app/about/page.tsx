@@ -58,19 +58,21 @@ export default function AboutPage() {
 
       <main className="flex-1">
         {/* Hero Section */}
-        <section className="py-10 sm:py-16 border-b border-[var(--border-subtle)] bg-[var(--bg-surface)]">
+        <section className="py-12 sm:py-16 border-b border-[var(--border-subtle)] bg-[var(--bg-surface)]">
           <div className="max-w-7xl mx-auto px-4 sm:px-6">
-            <div className="max-w-3xl mx-auto text-center space-y-3">
-              <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-red-500/10 border border-red-500/20 text-red-500 text-[11px] font-bold uppercase tracking-wider">
-                <Target size={12} />
-                <span>{language === "bn" ? "আমাদের লক্ষ্য ও দর্শন" : "OUR MISSION & IDENTITY"}</span>
+            <div className="max-w-3xl space-y-3">
+              <div className="flex items-center gap-2.5">
+                <span className="editorial-rule-crimson" aria-hidden="true" />
+                <span className="text-xs font-semibold uppercase tracking-wider text-[var(--color-brand-red)]">
+                  {language === "bn" ? "আমাদের লক্ষ্য ও দর্শন" : "Our Mission & Identity"}
+                </span>
               </div>
-              <h1 className="text-2xl sm:text-4xl font-black text-[var(--text-primary)] tracking-tight leading-tight">
+              <h1 className="text-3xl sm:text-4xl font-bold text-[var(--text-primary)] tracking-tight leading-tight">
                 {language === "bn"
                   ? "ব্লাড অ্যান্ড লাইফ (BLOOD&LIFE) — প্রতিটি রক্তের ফোঁটায় জীবনের স্পন্দন"
                   : "BLOOD&LIFE — Transforming Emergency Blood Dispatch Across Bangladesh"}
               </h1>
-              <p className="text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed max-w-2xl mx-auto">
+              <p className="text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed max-w-2xl">
                 {language === "bn"
                   ? "আমরা বিশ্বাস করি, রক্তের অভাবে যেন কোনো মানুষকে অকালে প্রাণ হারাতে না হয়। হাসপাতালের আইসিইউ বা জরুরি অস্ত্রোপচার কক্ষে অসহায় রোগীদের সাথে নিঃস্বার্থ রক্তদাতাদের তাৎক্ষণিক, নিরাপদ ও নিখরচায় যুক্ত করাই আমাদের অঙ্গীকার।"
                   : "No family should ever lose a loved one due to delayed blood transfusions. BLOOD&LIFE connects critical surgical cases with voluntary verified donors in minutes across all 64 districts in Bangladesh."}
@@ -80,13 +82,13 @@ export default function AboutPage() {
         </section>
 
         {/* 4 Core Pillars */}
-        <section className="py-8 sm:py-12 border-b border-[var(--border-subtle)] bg-[var(--bg-main)]">
+        <section className="py-10 sm:py-14 border-b border-[var(--border-subtle)] bg-[var(--bg-main)]">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 space-y-6">
-            <div className="text-center space-y-1">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-red-500 block">
-                {language === "bn" ? "আমাদের মূল ভিত্তি" : "FOUR CORE PILLARS"}
+            <div className="space-y-1">
+              <span className="text-xs font-semibold uppercase tracking-wider text-[var(--color-brand-red)] block">
+                {language === "bn" ? "আমাদের মূল ভিত্তি" : "Four Core Pillars"}
               </span>
-              <h2 className="text-xl sm:text-2xl font-black text-[var(--text-primary)]">
+              <h2 className="text-xl sm:text-2xl font-bold text-[var(--text-primary)]">
                 {language === "bn" ? "যে নীতিতে পরিচালিত হয় ব্লাড অ্যান্ড লাইফ" : "Built on Uncompromising Principles"}
               </h2>
             </div>
@@ -97,15 +99,15 @@ export default function AboutPage() {
                 return (
                   <div
                     key={idx}
-                    className="card-clinical p-5 border border-[var(--border-subtle)] space-y-2.5 hover:border-red-500/30 transition-all"
+                    className="rounded-xl bg-[var(--bg-surface)] p-5 sm:p-6 border border-[var(--border-subtle)] space-y-2.5 hover:border-[var(--brand-primary)]/35 transition-colors"
                   >
-                    <div className="w-9 h-9 rounded-xl bg-red-500/10 text-red-500 flex items-center justify-center">
-                      <Icon size={18} />
+                    <div className="w-10 h-10 rounded-xl bg-[var(--brand-primary)]/10 text-[var(--color-brand-red)] flex items-center justify-center">
+                      <Icon size={19} />
                     </div>
-                    <h3 className="text-sm font-bold text-[var(--text-primary)]">
+                    <h3 className="text-base font-bold text-[var(--text-primary)]">
                       {language === "bn" ? val.titleBn : val.titleEn}
                     </h3>
-                    <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
+                    <p className="text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed">
                       {language === "bn" ? val.descBn : val.descEn}
                     </p>
                   </div>
@@ -116,30 +118,30 @@ export default function AboutPage() {
         </section>
 
         {/* Operational Statistics */}
-        <section className="py-8 sm:py-10 border-b border-[var(--border-subtle)] bg-[var(--bg-surface)]">
+        <section className="py-10 sm:py-12 border-b border-[var(--border-subtle)] bg-[var(--bg-surface)]">
           <div className="max-w-7xl mx-auto px-4 sm:px-6">
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
-              <div className="p-4 rounded-xl bg-[var(--bg-main)] border border-[var(--border-subtle)]">
-                <span className="text-2xl font-black text-red-500 block">64</span>
-                <span className="text-xs font-bold text-[var(--text-secondary)]">
+            <div className="grid grid-cols-2 sm:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-[var(--border-subtle)] rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-main)] text-center">
+              <div className="p-5">
+                <span className="text-2xl sm:text-3xl font-mono font-bold tabular-nums text-[var(--color-brand-red)] block">64</span>
+                <span className="text-xs sm:text-sm font-medium text-[var(--text-secondary)]">
                   {language === "bn" ? "জেলায় কভারেজ" : "Districts Covered"}
                 </span>
               </div>
-              <div className="p-4 rounded-xl bg-[var(--bg-main)] border border-[var(--border-subtle)]">
-                <span className="text-2xl font-black text-emerald-500 block">38,400+</span>
-                <span className="text-xs font-bold text-[var(--text-secondary)]">
+              <div className="p-5">
+                <span className="text-2xl sm:text-3xl font-mono font-bold tabular-nums text-emerald-600 dark:text-emerald-400 block">38,400+</span>
+                <span className="text-xs sm:text-sm font-medium text-[var(--text-secondary)]">
                   {language === "bn" ? "নিবন্ধিত রক্তদাতা" : "Ready Donors"}
                 </span>
               </div>
-              <div className="p-4 rounded-xl bg-[var(--bg-main)] border border-[var(--border-subtle)]">
-                <span className="text-2xl font-black text-blue-500 block">18 min</span>
-                <span className="text-xs font-bold text-[var(--text-secondary)]">
+              <div className="p-5">
+                <span className="text-2xl sm:text-3xl font-mono font-bold tabular-nums text-blue-600 dark:text-blue-400 block">18 min</span>
+                <span className="text-xs sm:text-sm font-medium text-[var(--text-secondary)]">
                   {language === "bn" ? "গড় ম্যাচিং সময়" : "Median Response"}
                 </span>
               </div>
-              <div className="p-4 rounded-xl bg-[var(--bg-main)] border border-[var(--border-subtle)]">
-                <span className="text-2xl font-black text-amber-500 block">0%</span>
-                <span className="text-xs font-bold text-[var(--text-secondary)]">
+              <div className="p-5">
+                <span className="text-2xl sm:text-3xl font-mono font-bold tabular-nums text-amber-600 dark:text-amber-400 block">0%</span>
+                <span className="text-xs sm:text-sm font-medium text-[var(--text-secondary)]">
                   {language === "bn" ? "হিডেন চার্জ বা ফি" : "Platform Fees"}
                 </span>
               </div>
@@ -148,23 +150,26 @@ export default function AboutPage() {
         </section>
 
         {/* Call to action */}
-        <section className="py-8 sm:py-10 bg-[var(--bg-main)]">
+        <section className="py-10 sm:py-12 bg-[var(--bg-main)]">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 text-center space-y-3">
-            <h2 className="text-xl sm:text-2xl font-black text-[var(--text-primary)]">
+            <h2 className="text-xl sm:text-2xl font-bold text-[var(--text-primary)]">
               {language === "bn" ? "আজই যুক্ত হন এই জীবনরক্ষাকারী কাফেলায়" : "Join the Movement Today"}
             </h2>
-            <p className="text-xs text-[var(--text-secondary)] max-w-md mx-auto">
+            <p className="text-xs sm:text-sm text-[var(--text-secondary)] max-w-md mx-auto">
               {language === "bn"
                 ? "আপনার এক ব্যাগ রক্ত ৩ জনের জীবন বাঁচাতে পারে। কোনো অর্থ নয়, আপনার সামান্য সদিচ্ছাই যথেষ্ট।"
                 : "A single donation can save up to 3 lives. Register now or search for emergency surgery cases."}
             </p>
-            <div className="pt-2 flex items-center justify-center gap-3">
-              <Link href="/auth/register" className="btn-emergency !py-2 !px-4 text-xs font-bold">
+            <div className="pt-2 flex flex-wrap items-center justify-center gap-3">
+              <Link
+                href="/auth/register"
+                className="min-h-[44px] px-5 rounded-xl bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-white text-xs sm:text-sm font-semibold inline-flex items-center transition-colors"
+              >
                 {language === "bn" ? "রক্তদাতা হন" : "Become a Donor"}
               </Link>
               <Link
                 href="/search"
-                className="px-4 py-2 rounded-xl border border-[var(--border-subtle)] hover:bg-[var(--bg-surface)] text-xs font-bold"
+                className="min-h-[44px] px-5 rounded-xl border border-[var(--border-strong)] hover:bg-[var(--bg-surface)] text-xs sm:text-sm font-semibold inline-flex items-center transition-colors"
               >
                 {language === "bn" ? "জরুরী আবেদনসমূহ" : "Emergency Feed"}
               </Link>
