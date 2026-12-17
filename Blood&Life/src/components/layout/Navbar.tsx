@@ -33,8 +33,9 @@ interface NavbarProps {
 }
 
 // Global in-memory cache to guarantee zero-latency synchronous initialization across all route navigations
-let globalCachedUser: { name: string; role: string; email: string } | null = null;
+let globalCachedUser: { name: string; role: string; email?: string; bloodGroup?: string } | null = null;
 let hasHydrated = false;
+let pendingRefreshPromise: Promise<{ name: string; role: string; bloodGroup?: string } | null> | null = null;
 
 export function Navbar({ onOpenSos }: NavbarProps) {
   const { t, language } = useLanguage();
@@ -50,7 +51,7 @@ export function Navbar({ onOpenSos }: NavbarProps) {
   const [currentUser, setCurrentUser] = useState<{
     name: string;
     role: string;
-    email: string;
+    email?: string;
     bloodGroup?: string;
   } | null>(
     () => (hasHydrated ? globalCachedUser : null)
@@ -127,10 +128,10 @@ export function Navbar({ onOpenSos }: NavbarProps) {
         } catch {}
       }
 
-      // 2. Verify with server
+      // 2. Verify with server (and silently rotate refresh token once if 15m access JWT expired)
       fetch("/api/auth/me")
         .then((r) => r.json())
-        .then((d) => {
+        .then(async (d) => {
           if (d.authenticated && d.user) {
             const u = {
               name: d.user.name,
@@ -146,13 +147,43 @@ export function Navbar({ onOpenSos }: NavbarProps) {
                 JSON.stringify({ name: u.name, role: u.role, bloodGroup: u.bloodGroup })
               );
             } catch {}
-          } else {
-            globalCachedUser = null;
-            setCurrentUser(null);
-            try {
-              localStorage.removeItem("bloodlife_cached_user");
-            } catch {}
+            return;
           }
+
+          if (d.canRefresh) {
+            if (!pendingRefreshPromise) {
+              pendingRefreshPromise = fetch("/api/auth/refresh", { method: "POST" })
+                .then((res) => (res.ok ? res.json() : null))
+                .then((refreshed) => (refreshed?.user ? refreshed.user : null))
+                .catch(() => null)
+                .finally(() => {
+                  pendingRefreshPromise = null;
+                });
+            }
+            const refreshedUser = await pendingRefreshPromise;
+            if (refreshedUser) {
+              const u = {
+                name: refreshedUser.name,
+                role: refreshedUser.role,
+                bloodGroup: refreshedUser.bloodGroup,
+              };
+              globalCachedUser = u;
+              setCurrentUser(u);
+              try {
+                localStorage.setItem(
+                  "bloodlife_cached_user",
+                  JSON.stringify({ name: u.name, role: u.role, bloodGroup: u.bloodGroup })
+                );
+              } catch {}
+              return;
+            }
+          }
+
+          globalCachedUser = null;
+          setCurrentUser(null);
+          try {
+            localStorage.removeItem("bloodlife_cached_user");
+          } catch {}
         })
         .catch(() => {
           if (globalCachedUser === null) {
