@@ -175,49 +175,52 @@ export function NotificationBell() {
   return (
     <div className="relative">
       <button
+        type="button"
         onClick={() => {
           setIsOpen(!isOpen);
           if (!isOpen) fetchNotifications();
         }}
-        className="p-2 rounded-xl border border-[var(--border-subtle)] hover:bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:text-red-500 transition-colors relative"
+        className="min-w-[42px] min-h-[42px] rounded-xl border border-[var(--border-subtle)] hover:bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:text-[var(--color-brand-red)] inline-flex items-center justify-center transition-colors relative"
         aria-label="Notifications"
       >
         <Bell size={18} />
         {mounted && unreadCount > 0 && (
-          <span className="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-red-600 text-[9px] font-black text-white animate-pulse">
+          <span className="absolute -top-1 -right-1 flex min-w-[20px] h-5 px-1 items-center justify-center rounded-full bg-[var(--brand-primary)] text-xs font-mono font-bold text-white">
             {unreadCount > 9 ? "9+" : unreadCount}
           </span>
         )}
       </button>
 
       {isOpen && (
-        <div className="absolute right-0 mt-2 w-80 sm:w-96 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] shadow-2xl z-50 overflow-hidden animate-in fade-in slide-in-from-top-2 duration-150">
+        <div className="absolute right-0 mt-2 w-80 sm:w-96 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-strong)] shadow-2xl z-50 overflow-hidden">
           {/* Header */}
-          <div className="p-3.5 border-b border-[var(--border-subtle)] flex items-center justify-between">
+          <div className="p-3.5 border-b border-[var(--border-subtle)] flex items-center justify-between gap-2">
             <div className="flex items-center gap-2">
-              <span className="text-xs font-black uppercase tracking-wider text-[var(--text-primary)]">
+              <span className="text-xs sm:text-sm font-bold text-[var(--text-primary)]">
                 {language === "bn" ? "নোটিফিকেশন সেন্টার" : "Emergency Alerts"}
               </span>
               {unreadCount > 0 && (
-                <span className="px-1.5 py-0.5 rounded-full bg-red-500/10 text-red-500 text-[10px] font-bold">
+                <span className="px-2 py-0.5 rounded-md bg-[var(--brand-primary)]/10 text-[var(--color-brand-red)] text-xs font-semibold">
                   {unreadCount} {language === "bn" ? "নতুন" : "new"}
                 </span>
               )}
             </div>
 
-            <div className="flex items-center gap-2.5">
+            <div className="flex items-center gap-3">
               {unreadCount > 0 && (
                 <button
+                  type="button"
                   onClick={markAllAsRead}
-                  className="text-[11px] font-bold text-red-500 hover:text-red-600 cursor-pointer"
+                  className="text-xs font-semibold text-[var(--color-brand-red)] hover:underline cursor-pointer"
                 >
                   {language === "bn" ? "সবগুলো পড়া" : "Mark read"}
                 </button>
               )}
               {notifications.length > 0 && (
                 <button
+                  type="button"
                   onClick={handleClearAll}
-                  className="text-[11px] font-bold text-[var(--text-muted)] hover:text-red-500 cursor-pointer"
+                  className="text-xs font-semibold text-[var(--text-muted)] hover:text-[var(--color-brand-red)] cursor-pointer"
                 >
                   {language === "bn" ? "সব মুছুন" : "Clear all"}
                 </button>
@@ -229,11 +232,11 @@ export function NotificationBell() {
           <div className="max-h-80 overflow-y-auto divide-y divide-[var(--border-subtle)]">
             {notifications.length === 0 ? (
               <div className="p-8 text-center space-y-2">
-                <CheckCircle2 size={30} className="text-emerald-500/50 mx-auto" />
-                <p className="text-xs font-bold text-[var(--text-primary)]">
+                <CheckCircle2 size={30} className="text-emerald-600/60 dark:text-emerald-400/60 mx-auto" />
+                <p className="text-sm font-bold text-[var(--text-primary)]">
                   {language === "bn" ? "কোন নতুন নোটিফিকেশন নেই" : "No New Notifications"}
                 </p>
-                <p className="text-[11px] text-[var(--text-muted)] max-w-xs mx-auto">
+                <p className="text-xs text-[var(--text-muted)] max-w-xs mx-auto leading-relaxed">
                   {language === "bn"
                     ? "জরুরী রক্তের আবেদন বা অঙ্গীকার সম্পর্কিত সকল আপডেট এখানে প্রদর্শিত হবে।"
                     : "Emergency blood matches, donor pledges, and case updates will appear here."}
@@ -246,38 +249,38 @@ export function NotificationBell() {
                   href={item.link || "/dashboard"}
                   onClick={() => handleNotificationClick(item)}
                   className={`p-3.5 flex items-start gap-3 hover:bg-[var(--bg-main)] transition-colors block ${
-                    !item.isRead ? "bg-red-500/[0.04]" : ""
+                    !item.isRead ? "bg-[var(--brand-primary)]/[0.04]" : ""
                   }`}
                 >
                   <div className="mt-0.5 shrink-0">
                     {item.category === "MATCH" && (
-                      <div className="w-7 h-7 rounded-lg bg-red-500/15 text-red-500 flex items-center justify-center">
-                        <Droplet size={14} />
+                      <div className="w-8 h-8 rounded-lg bg-[var(--brand-primary)]/10 text-[var(--color-brand-red)] flex items-center justify-center">
+                        <Droplet size={15} />
                       </div>
                     )}
                     {item.category === "PLEDGE" && (
-                      <div className="w-7 h-7 rounded-lg bg-emerald-500/15 text-emerald-500 flex items-center justify-center">
-                        <Heart size={14} />
+                      <div className="w-8 h-8 rounded-lg bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
+                        <Heart size={15} />
                       </div>
                     )}
                     {item.category === "VERIFIED" && (
-                      <div className="w-7 h-7 rounded-lg bg-blue-500/15 text-blue-500 flex items-center justify-center">
-                        <ShieldCheck size={14} />
+                      <div className="w-8 h-8 rounded-lg bg-blue-500/15 text-blue-600 dark:text-blue-400 flex items-center justify-center">
+                        <ShieldCheck size={15} />
                       </div>
                     )}
                     {item.category === "COOLDOWN" && (
-                      <div className="w-7 h-7 rounded-lg bg-purple-500/15 text-purple-500 flex items-center justify-center">
-                        <Heart size={14} />
+                      <div className="w-8 h-8 rounded-lg bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
+                        <Heart size={15} />
                       </div>
                     )}
                     {item.category === "SECURITY" && (
-                      <div className="w-7 h-7 rounded-lg bg-amber-500/15 text-amber-500 flex items-center justify-center">
-                        <Lock size={14} />
+                      <div className="w-8 h-8 rounded-lg bg-amber-500/15 text-amber-600 dark:text-amber-400 flex items-center justify-center">
+                        <Lock size={15} />
                       </div>
                     )}
                     {item.category === "SYSTEM" && (
-                      <div className="w-7 h-7 rounded-lg bg-slate-500/15 text-slate-500 flex items-center justify-center">
-                        <Info size={14} />
+                      <div className="w-8 h-8 rounded-lg bg-[var(--bg-main)] text-[var(--text-secondary)] border border-[var(--border-subtle)] flex items-center justify-center">
+                        <Info size={15} />
                       </div>
                     )}
                   </div>
@@ -285,25 +288,26 @@ export function NotificationBell() {
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center justify-between gap-2 mb-0.5">
                       <h5
-                        className={`text-xs truncate ${
+                        className={`text-xs sm:text-sm truncate ${
                           !item.isRead
-                            ? "font-black text-[var(--text-primary)]"
+                            ? "font-bold text-[var(--text-primary)]"
                             : "font-semibold text-[var(--text-secondary)]"
                         }`}
                       >
                         {language === "bn" ? item.titleBn : item.titleEn}
                       </h5>
                       <div className="flex items-center gap-1.5 shrink-0">
-                        <span className="text-[10px] text-[var(--text-muted)] font-medium">
+                        <span className="text-xs text-[var(--text-muted)] font-medium">
                           {formatRelativeTime(item.createdAt, language)}
                         </span>
                         <button
                           type="button"
                           onClick={(e) => handleDeleteOne(e, item.id)}
-                          className="p-0.5 text-[var(--text-muted)] hover:text-red-500 transition-colors"
+                          className="p-1.5 rounded text-[var(--text-muted)] hover:text-[var(--color-brand-red)] transition-colors"
+                          aria-label={language === "bn" ? "মুছে ফেলুন" : "Delete notification"}
                           title={language === "bn" ? "মুছে ফেলুন" : "Delete notification"}
                         >
-                          <Trash2 size={11} />
+                          <Trash2 size={13} />
                         </button>
                       </div>
                     </div>
@@ -316,19 +320,19 @@ export function NotificationBell() {
             )}
           </div>
 
-          <div className="p-2.5 bg-[var(--bg-main)] border-t border-[var(--border-subtle)] flex items-center justify-between gap-2">
+          <div className="p-3 bg-[var(--bg-main)] border-t border-[var(--border-subtle)] flex items-center justify-between gap-2">
             {mounted && isPushSupported() && isAuthenticated ? (
               <button
                 type="button"
                 disabled={pushBusy}
                 onClick={handleTogglePush}
-                className={`text-[11px] font-bold inline-flex items-center gap-1 px-2 py-1 rounded-lg border transition-colors ${
+                className={`min-h-[36px] text-xs font-semibold inline-flex items-center gap-1.5 px-3 rounded-lg border transition-colors ${
                   pushEnabled
-                    ? "bg-emerald-500/10 border-emerald-500/30 text-emerald-600 dark:text-emerald-400"
-                    : "border-[var(--border-subtle)] text-[var(--text-secondary)] hover:text-red-500"
+                    ? "bg-emerald-500/10 border-emerald-500/30 text-emerald-700 dark:text-emerald-400"
+                    : "border-[var(--border-strong)] text-[var(--text-secondary)] hover:text-[var(--color-brand-red)]"
                 }`}
               >
-                <BellRing size={12} />
+                <BellRing size={13} />
                 <span>
                   {pushBusy
                     ? "..."
@@ -343,7 +347,7 @@ export function NotificationBell() {
             <Link
               href="/search"
               onClick={() => setIsOpen(false)}
-              className="text-xs font-bold text-red-500 hover:text-red-400"
+              className="text-xs sm:text-sm font-semibold text-[var(--color-brand-red)] hover:underline"
             >
               {language === "bn" ? "সব জরুরী আবেদন →" : "Emergency Queue →"}
             </Link>
