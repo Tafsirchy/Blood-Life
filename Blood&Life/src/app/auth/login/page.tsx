@@ -165,9 +165,9 @@ function LoginForm() {
         <div className="flex items-center justify-between">
           <Link
             href="/"
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--text-muted)] hover:text-red-500 transition-colors py-1.5 px-3 rounded-xl bg-[var(--surface-card)] border border-[var(--border-subtle)] hover:border-red-500/30 shadow-xs"
+            className="min-h-[40px] inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[var(--text-muted)] hover:text-[var(--color-brand-red)] transition-colors px-3.5 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] hover:border-[var(--brand-primary)]/40"
           >
-            <ArrowLeft size={13} />
+            <ArrowLeft size={14} />
             <span>{language === "bn" ? "হোম পেজে ফিরে যান" : "Back to Home"}</span>
           </Link>
         </div>
@@ -176,24 +176,24 @@ function LoginForm() {
           <div className="flex justify-center">
             <BloodLagbeLogo size="lg" />
           </div>
-          <h1 className="text-xl sm:text-2xl font-black text-[var(--text-primary)]">
+          <h1 className="text-xl sm:text-2xl font-bold text-[var(--text-primary)] tracking-tight">
             {language === "bn" ? "অ্যাকাউন্টে প্রবেশ করুন" : "Sign In to BLOOD&LIFE"}
           </h1>
-          <p className="text-xs text-[var(--text-secondary)]">
+          <p className="text-xs sm:text-sm text-[var(--text-secondary)]">
             {language === "bn"
               ? "জরুরী রক্তদান ও রোগী সেবা পরিচালনা করতে লগইন করুন"
               : "Access your donor health dial, case progress, or volunteer desk"}
           </p>
         </div>
 
-        <div className="card-clinical p-6 border-2 border-[var(--border-subtle)] space-y-4">
+        <div className="rounded-xl bg-[var(--bg-surface)] p-6 border border-[var(--border-strong)] space-y-4">
           {error && (
-            <div className="p-3 rounded-lg bg-red-500/10 border border-red-500/20 text-red-500 text-xs font-bold space-y-1">
+            <div className="p-3.5 rounded-xl bg-[var(--brand-primary)]/10 border border-[var(--brand-primary)]/25 text-[var(--color-brand-red)] text-xs sm:text-sm font-semibold space-y-1.5">
               <div>{error}</div>
               {needsVerification && (
                 <Link
                   href={`/auth/verify-email?email=${encodeURIComponent(email)}`}
-                  className="inline-block text-red-600 dark:text-red-400 underline font-extrabold hover:text-red-700 mt-1"
+                  className="inline-block underline font-bold mt-1"
                 >
                   {language === "bn" ? "ভেরিফিকেশন পেজে যান ও নতুন লিঙ্ক চান →" : "Verify Email Now →"}
                 </Link>
@@ -203,20 +203,20 @@ function LoginForm() {
 
           {refreshingSession ? (
             <div className="py-10 flex flex-col items-center justify-center text-center space-y-3">
-              <Loader2 size={24} className="animate-spin text-red-500" />
-              <p className="text-xs font-bold text-[var(--text-secondary)]">
+              <Loader2 size={24} className="animate-spin text-[var(--color-brand-red)]" />
+              <p className="text-xs sm:text-sm font-semibold text-[var(--text-secondary)]">
                 {language === "bn" ? "সেশন নবায়ন করা হচ্ছে..." : "Refreshing your secure session..."}
               </p>
             </div>
           ) : challengeToken ? (
             <form onSubmit={handleVerifyTwoFactor} className="space-y-4">
-              <div className="p-3 rounded-xl bg-red-500/5 border border-red-500/20 flex items-start gap-2.5">
-                <ShieldCheck size={18} className="text-red-500 shrink-0 mt-0.5" />
+              <div className="p-3.5 rounded-xl bg-[var(--brand-primary)]/5 border border-[var(--brand-primary)]/20 flex items-start gap-2.5">
+                <ShieldCheck size={18} className="text-[var(--color-brand-red)] shrink-0 mt-0.5" />
                 <div className="text-xs">
                   <p className="font-bold text-[var(--text-primary)]">
                     {language === "bn" ? "টু-ফ্যাক্টর ভেরিফিকেশন (2FA)" : "Two-Factor Authentication Required"}
                   </p>
-                  <p className="text-[11px] text-[var(--text-muted)] mt-0.5">
+                  <p className="text-xs text-[var(--text-muted)] mt-0.5 leading-relaxed">
                     {language === "bn"
                       ? "আপনার অথেন্টিকেটর অ্যাপের ৬-ডিজিটের কোড বা একটি ব্যাকআপ রিকভারি কোড দিন।"
                       : "Enter the 6-digit code from your authenticator app, or an unused backup recovery code."}
@@ -225,11 +225,11 @@ function LoginForm() {
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-[var(--text-secondary)] mb-1">
+                <label className="block text-xs font-semibold text-[var(--text-secondary)] mb-1.5">
                   {language === "bn" ? "অথেন্টিকেটর বা ব্যাকআপ কোড" : "6-Digit Code or Backup Code"}
                 </label>
                 <div className="relative">
-                  <KeyRound size={16} className="absolute left-3 top-3 text-[var(--text-muted)]" />
+                  <KeyRound size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[var(--text-muted)]" />
                   <input
                     type="text"
                     required
@@ -237,7 +237,7 @@ function LoginForm() {
                     value={totpCode}
                     onChange={(e) => setTotpCode(e.target.value)}
                     placeholder="123456 or ABCD-EFGH"
-                    className="w-full pl-9 pr-3 py-2.5 rounded-lg bg-[var(--bg-main)] border border-[var(--border-subtle)] text-xs font-mono tracking-wider outline-none focus:border-red-500"
+                    className="w-full min-h-[44px] pl-10 pr-3.5 rounded-xl bg-[var(--bg-main)] border border-[var(--border-subtle)] text-sm font-mono tracking-wider outline-none focus:border-[var(--brand-primary)]"
                   />
                 </div>
               </div>
@@ -245,9 +245,9 @@ function LoginForm() {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full btn-emergency !py-2.5 text-xs font-bold flex items-center justify-center gap-2"
+                className="w-full min-h-[44px] rounded-xl bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-white text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 transition-colors disabled:opacity-50"
               >
-                <ShieldCheck size={14} />
+                <ShieldCheck size={15} />
                 <span>
                   {loading
                     ? language === "bn"
@@ -266,7 +266,7 @@ function LoginForm() {
                   setTotpCode("");
                   setError(null);
                 }}
-                className="w-full py-2 text-xs font-semibold text-[var(--text-muted)] hover:text-[var(--text-primary)]"
+                className="w-full min-h-[40px] text-xs font-semibold text-[var(--text-muted)] hover:text-[var(--text-primary)]"
               >
                 {language === "bn" ? "← ইমেইল/পাসওয়ার্ডে ফিরে যান" : "← Back to Email & Password"}
               </button>
@@ -274,43 +274,43 @@ function LoginForm() {
           ) : (
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
-              <label className="block text-xs font-bold text-[var(--text-secondary)] mb-1">
+              <label className="block text-xs font-semibold text-[var(--text-secondary)] mb-1.5">
                 {language === "bn" ? "ইমেইল এড্রেস" : "Email Address"}
               </label>
               <div className="relative">
-                <Mail size={16} className="absolute left-3 top-3 text-[var(--text-muted)]" />
+                <Mail size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[var(--text-muted)]" />
                 <input
                   type="email"
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="name@example.com"
-                  className="w-full pl-9 pr-3 py-2.5 rounded-lg bg-[var(--bg-main)] border border-[var(--border-subtle)] text-xs font-medium outline-none focus:border-red-500"
+                  className="w-full min-h-[44px] pl-10 pr-3.5 rounded-xl bg-[var(--bg-main)] border border-[var(--border-subtle)] text-sm text-[var(--text-primary)] outline-none focus:border-[var(--brand-primary)] transition-colors"
                 />
               </div>
             </div>
 
             <div>
-              <div className="flex items-center justify-between mb-1">
-                <label className="block text-xs font-bold text-[var(--text-secondary)]">
+              <div className="flex items-center justify-between mb-1.5">
+                <label className="block text-xs font-semibold text-[var(--text-secondary)]">
                   {language === "bn" ? "পাসওয়ার্ড" : "Password"}
                 </label>
                 <Link
                   href="/auth/forgot-password"
-                  className="text-[11px] font-semibold text-red-500 hover:text-red-400"
+                  className="text-xs font-semibold text-[var(--color-brand-red)] hover:underline"
                 >
                   {language === "bn" ? "পাসওয়ার্ড ভুলে গেছেন?" : "Forgot password?"}
                 </Link>
               </div>
               <div className="relative">
-                <Lock size={16} className="absolute left-3 top-3 text-[var(--text-muted)]" />
+                <Lock size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[var(--text-muted)]" />
                 <input
                   type="password"
                   required
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="••••••••"
-                  className="w-full pl-9 pr-3 py-2.5 rounded-lg bg-[var(--bg-main)] border border-[var(--border-subtle)] text-xs font-medium outline-none focus:border-red-500"
+                  className="w-full min-h-[44px] pl-10 pr-3.5 rounded-xl bg-[var(--bg-main)] border border-[var(--border-subtle)] text-sm text-[var(--text-primary)] outline-none focus:border-[var(--brand-primary)] transition-colors"
                 />
               </div>
             </div>
@@ -318,9 +318,9 @@ function LoginForm() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full btn-emergency !py-2.5 text-xs font-bold flex items-center justify-center gap-2"
+              className="w-full min-h-[44px] rounded-xl bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-white text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 transition-colors disabled:opacity-50"
             >
-              <LogIn size={14} />
+              <LogIn size={15} />
               <span>
                 {loading
                   ? language === "bn"
@@ -334,14 +334,14 @@ function LoginForm() {
           </form>
           )}
 
-          <div className="pt-2 text-center border-t border-[var(--border-subtle)] space-y-2">
-            <div>
-              <span className="text-xs text-[var(--text-muted)]">
+          <div className="pt-3 text-center border-t border-[var(--border-subtle)] space-y-2">
+            <div className="text-xs sm:text-sm">
+              <span className="text-[var(--text-muted)]">
                 {language === "bn" ? "অ্যাকাউন্ট নেই? " : "Don't have an account? "}
               </span>
               <Link
                 href="/auth/register"
-                className="text-xs font-bold text-red-500 hover:text-red-400"
+                className="font-semibold text-[var(--color-brand-red)] hover:underline"
               >
                 {language === "bn" ? "নতুন একাউন্ট খুলুন" : "Create Account"}
               </Link>
@@ -349,7 +349,7 @@ function LoginForm() {
             <div>
               <Link
                 href="/"
-                className="inline-flex items-center justify-center gap-1.5 text-xs text-[var(--text-muted)] hover:text-red-500 transition-colors pt-1"
+                className="inline-flex items-center justify-center gap-1.5 text-xs text-[var(--text-muted)] hover:text-[var(--color-brand-red)] transition-colors pt-1"
               >
                 <Home size={13} />
                 <span>{language === "bn" ? "হোম পেজে ফিরে যান" : "Back to Home"}</span>
