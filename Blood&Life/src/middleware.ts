@@ -3,6 +3,7 @@ import type { NextRequest } from "next/server";
 import { verifySessionJWT } from "@/lib/auth/jwt";
 
 export const SESSION_COOKIE_NAME = "blood_lagbe_session";
+export const REFRESH_COOKIE_NAME = "blood_lagbe_refresh";
 
 function getAllowedHosts(request: NextRequest): Set<string> {
   const hosts = new Set<string>();
@@ -111,10 +112,12 @@ export async function middleware(request: NextRequest) {
   // Protected Dashboard Routes
   if (pathname.startsWith("/dashboard")) {
     const token = request.cookies.get(SESSION_COOKIE_NAME)?.value;
+    const refreshToken = request.cookies.get(REFRESH_COOKIE_NAME)?.value;
 
     if (!token) {
       const loginUrl = new URL("/auth/login", request.url);
       loginUrl.searchParams.set("from", pathname);
+      if (refreshToken) loginUrl.searchParams.set("refresh", "1");
       return NextResponse.redirect(loginUrl);
     }
 
@@ -122,6 +125,7 @@ export async function middleware(request: NextRequest) {
     if (!session) {
       const loginUrl = new URL("/auth/login", request.url);
       loginUrl.searchParams.set("from", pathname);
+      if (refreshToken) loginUrl.searchParams.set("refresh", "1");
       return NextResponse.redirect(loginUrl);
     }
 
@@ -143,6 +147,16 @@ export async function middleware(request: NextRequest) {
       session.role !== "Admin"
     ) {
       return NextResponse.redirect(new URL("/dashboard?error=unauthorized", request.url));
+    }
+
+    // Optional strict 2FA requirement for staff consoles when ENFORCE_STAFF_2FA="true"
+    if (
+      process.env.ENFORCE_STAFF_2FA === "true" &&
+      (session.role === "Admin" || session.role === "Volunteer") &&
+      pathname !== "/dashboard/settings" &&
+      !session.twoFactorEnabled
+    ) {
+      return NextResponse.redirect(new URL("/dashboard/settings?setup2fa=1", request.url));
     }
   }
 
