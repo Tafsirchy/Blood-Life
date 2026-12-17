@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import { useLanguage } from "@/lib/i18n/context";
 import { DIVISIONS, DISTRICTS } from "@/lib/geo/bangladeshData";
-import { Lock, MapPin, CheckCircle2, User as UserIcon, KeyRound, Trash2, AlertTriangle, BellRing } from "lucide-react";
+import { Lock, MapPin, CheckCircle2, User as UserIcon, KeyRound, Trash2, AlertTriangle, BellRing, ShieldCheck, Copy, Check } from "lucide-react";
 import {
   isPushSupported,
   getCurrentPushSubscription,
@@ -43,9 +43,33 @@ export default function DashboardSettingsPage() {
   const [pushSubscribed, setPushSubscribed] = useState(false);
   const [pushBusy, setPushBusy] = useState(false);
 
+  // Two-Factor Authentication (TOTP) State
+  const [userRole, setUserRole] = useState<string>("Donor");
+  const [twoFactorEnabled, setTwoFactorEnabled] = useState(false);
+  const [setup2faNotice, setSetup2faNotice] = useState(false);
+  const [tfaSetupData, setTfaSetupData] = useState<{
+    qrDataUrl: string;
+    secret: string;
+    setupToken: string;
+  } | null>(null);
+  const [tfaCode, setTfaCode] = useState("");
+  const [tfaBusy, setTfaBusy] = useState(false);
+  const [tfaMsg, setTfaMsg] = useState<{ type: "ok" | "err"; text: string } | null>(null);
+  const [backupCodes, setBackupCodes] = useState<string[] | null>(null);
+  const [copiedSecret, setCopiedSecret] = useState(false);
+  const [showDisable2fa, setShowDisable2fa] = useState(false);
+  const [disable2faPassword, setDisable2faPassword] = useState("");
+  const [disable2faCode, setDisable2faCode] = useState("");
+
   React.useEffect(() => {
     setPushSupported(isPushSupported());
     getCurrentPushSubscription().then((sub) => setPushSubscribed(Boolean(sub)));
+    if (typeof window !== "undefined") {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get("setup2fa") === "1") {
+        setSetup2faNotice(true);
+      }
+    }
   }, []);
 
   const handleToggleBrowserPush = async () => {
@@ -79,6 +103,8 @@ export default function DashboardSettingsPage() {
           if (d.user.district) setDistrict(d.user.district);
           if (d.user.upazila) setUpazila(d.user.upazila);
           if (d.user.address) setAddress(d.user.address);
+          if (d.user.role) setUserRole(d.user.role);
+          setTwoFactorEnabled(Boolean(d.user.twoFactorEnabled));
           setEmailNotifications(d.user.emailNotifications ?? true);
           if (d.user.privacy) {
             setHidePhone(d.user.privacy.hidePhoneNumber ?? true);
@@ -127,6 +153,104 @@ export default function DashboardSettingsPage() {
     } finally {
       setLoading(false);
     }
+  };
+
+  const handleStart2faSetup = async () => {
+    setTfaBusy(true);
+    setTfaMsg(null);
+    setBackupCodes(null);
+    try {
+      const res = await fetch("/api/auth/2fa/setup", { method: "POST" });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || "Failed to initialize 2FA setup");
+      setTfaSetupData({
+        qrDataUrl: data.qrDataUrl,
+        secret: data.secret,
+        setupToken: data.setupToken,
+      });
+      setTfaCode("");
+    } catch (err: any) {
+      setTfaMsg({ type: "err", text: err.message });
+    } finally {
+      setTfaBusy(false);
+    }
+  };
+
+  const handleEnable2fa = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!tfaSetupData) return;
+    setTfaBusy(true);
+    setTfaMsg(null);
+    try {
+      const res = await fetch("/api/auth/2fa/enable", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          setupToken: tfaSetupData.setupToken,
+          code: tfaCode.trim(),
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || "Failed to enable 2FA");
+      setTwoFactorEnabled(true);
+      setSetup2faNotice(false);
+      setTfaSetupData(null);
+      setTfaCode("");
+      setBackupCodes(Array.isArray(data.backupCodes) ? data.backupCodes : null);
+      setTfaMsg({
+        type: "ok",
+        text:
+          language === "bn"
+            ? "টু-ফ্যাক্টর অথেনটিকেশন (2FA) সফলভাবে চালু হয়েছে!"
+            : data.message || "Two-Factor Authentication enabled!",
+      });
+    } catch (err: any) {
+      setTfaMsg({ type: "err", text: err.message });
+    } finally {
+      setTfaBusy(false);
+    }
+  };
+
+  const handleDisable2fa = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setTfaBusy(true);
+    setTfaMsg(null);
+    try {
+      const res = await fetch("/api/auth/2fa/disable", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          currentPassword: disable2faPassword,
+          code: disable2faCode.trim(),
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || "Failed to disable 2FA");
+      setTwoFactorEnabled(false);
+      setShowDisable2fa(false);
+      setDisable2faPassword("");
+      setDisable2faCode("");
+      setBackupCodes(null);
+      setTfaMsg({
+        type: "ok",
+        text:
+          language === "bn"
+            ? "টু-ফ্যাক্টর অথেনটিকেশন বন্ধ করা হয়েছে।"
+            : data.message || "Two-Factor Authentication disabled.",
+      });
+    } catch (err: any) {
+      setTfaMsg({ type: "err", text: err.message });
+    } finally {
+      setTfaBusy(false);
+    }
+  };
+
+  const handleCopySecret = async (secret: string) => {
+    try {
+      await navigator.clipboard.writeText(secret);
+      setCopiedSecret(true);
+      setTimeout(() => setCopiedSecret(false), 2000);
+    } catch {}
   };
 
   const handleChangePassword = async (e: React.FormEvent) => {
@@ -444,6 +568,232 @@ export default function DashboardSettingsPage() {
             : "Save Preferences"}
         </button>
       </form>
+
+      {/* Two-Factor Authentication (TOTP) Card */}
+      <div className="card-clinical p-6 border border-[var(--border-subtle)] space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-center gap-2 text-[var(--text-primary)] font-bold text-sm">
+            <ShieldCheck size={16} className={twoFactorEnabled ? "text-emerald-500" : "text-red-500"} />
+            <span>
+              {language === "bn" ? "টু-ফ্যাক্টর অথেনটিকেশন (2FA TOTP)" : "Two-Factor Authentication (2FA)"}
+            </span>
+          </div>
+          <span
+            className={`px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${
+              twoFactorEnabled
+                ? "bg-emerald-500/10 border-emerald-500/30 text-emerald-500"
+                : "bg-amber-500/10 border-amber-500/30 text-amber-500"
+            }`}
+          >
+            {twoFactorEnabled
+              ? language === "bn" ? "সক্রিয়" : "Enabled"
+              : language === "bn" ? "নিষ্ক্রিয়" : "Not Enabled"}
+          </span>
+        </div>
+
+        {(setup2faNotice || ((userRole === "Admin" || userRole === "Volunteer") && !twoFactorEnabled)) && (
+          <div className="p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-600 dark:text-amber-400 text-xs font-bold flex items-start gap-2">
+            <AlertTriangle size={15} className="shrink-0 mt-0.5" />
+            <span>
+              {language === "bn"
+                ? `${userRole} অ্যাকাউন্টের অতিরিক্ত নিরাপত্তার জন্য অনুগ্রহ করে TOTP 2FA চালু করুন।`
+                : `Security recommendation for ${userRole} accounts: enable Authenticator App 2FA to protect PII and moderation tools.`}
+            </span>
+          </div>
+        )}
+
+        <p className="text-xs text-[var(--text-secondary)]">
+          {language === "bn"
+            ? "Google Authenticator, Authy বা 1Password ব্যবহার করে ৬-ডিজিটের সময়-ভিত্তিক ওটিপি দিয়ে আপনার অ্যাকাউন্ট সুরক্ষিত করুন।"
+            : "Protect your account with a 6-digit TOTP authenticator app (Google Authenticator, Authy, 1Password) plus single-use recovery codes."}
+        </p>
+
+        {tfaMsg && (
+          <div
+            className={`p-3 rounded-xl text-xs font-bold border ${
+              tfaMsg.type === "ok"
+                ? "bg-emerald-500/10 border-emerald-500/30 text-emerald-500"
+                : "bg-red-500/10 border-red-500/30 text-red-500"
+            }`}
+          >
+            {tfaMsg.text}
+          </div>
+        )}
+
+        {backupCodes && backupCodes.length > 0 && (
+          <div className="p-4 rounded-xl bg-emerald-500/5 border border-emerald-500/30 space-y-2.5">
+            <p className="text-xs font-black text-emerald-600 dark:text-emerald-400">
+              {language === "bn"
+                ? "গুরুত্বপূর্ণ: নিচের এক-ব্যবহারযোগ্য ব্যাকআপ কোডগুলো নিরাপদে সংরক্ষণ করুন (আর দেখানো হবে না):"
+                : "Save these single-use backup recovery codes securely (shown only once):"}
+            </p>
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+              {backupCodes.map((code) => (
+                <div
+                  key={code}
+                  className="px-2.5 py-1.5 rounded-lg bg-[var(--bg-main)] border border-[var(--border-subtle)] text-center font-mono text-xs font-bold text-[var(--text-primary)]"
+                >
+                  {code}
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {!twoFactorEnabled && !tfaSetupData && (
+          <button
+            type="button"
+            disabled={tfaBusy}
+            onClick={handleStart2faSetup}
+            className="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-bold disabled:opacity-50 inline-flex items-center gap-1.5"
+          >
+            <ShieldCheck size={14} />
+            <span>
+              {tfaBusy
+                ? language === "bn" ? "প্রস্তুত হচ্ছে..." : "Preparing..."
+                : language === "bn" ? "2FA সেটআপ শুরু করুন" : "Setup Authenticator App"}
+            </span>
+          </button>
+        )}
+
+        {!twoFactorEnabled && tfaSetupData && (
+          <form onSubmit={handleEnable2fa} className="p-4 rounded-2xl bg-[var(--bg-main)] border border-[var(--border-subtle)] space-y-4">
+            <div className="flex flex-col sm:flex-row gap-4 items-center sm:items-start">
+              <div className="p-2 bg-white rounded-xl border border-slate-200 shrink-0">
+                <img
+                  src={tfaSetupData.qrDataUrl}
+                  alt="2FA QR Code"
+                  width={160}
+                  height={160}
+                  className="w-40 h-40"
+                />
+              </div>
+              <div className="space-y-2.5 flex-1">
+                <p className="text-xs font-bold text-[var(--text-primary)]">
+                  {language === "bn"
+                    ? "১. অথেন্টিকেটর অ্যাপ দিয়ে QR কোড স্ক্যান করুন অথবা নিচের কীটি কপি করুন:"
+                    : "1. Scan the QR code with your authenticator app, or enter this key manually:"}
+                </p>
+                <div className="flex items-center gap-2">
+                  <code className="px-2.5 py-1.5 rounded-lg bg-[var(--bg-surface)] border border-[var(--border-subtle)] text-[11px] font-mono font-bold break-all">
+                    {tfaSetupData.secret}
+                  </code>
+                  <button
+                    type="button"
+                    onClick={() => handleCopySecret(tfaSetupData.secret)}
+                    className="p-1.5 rounded-lg border border-[var(--border-subtle)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] shrink-0"
+                    title="Copy Secret Key"
+                  >
+                    {copiedSecret ? <Check size={14} className="text-emerald-500" /> : <Copy size={14} />}
+                  </button>
+                </div>
+
+                <div>
+                  <label className="block text-xs font-bold text-[var(--text-secondary)] mb-1">
+                    {language === "bn"
+                      ? "২. নিশ্চিত করতে অ্যাপ থেকে ৬-ডিজিটের কোডটি দিন:"
+                      : "2. Enter the 6-digit code from your app to activate:"}
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    maxLength={12}
+                    value={tfaCode}
+                    onChange={(e) => setTfaCode(e.target.value)}
+                    placeholder="123456"
+                    className="w-full sm:w-52 px-3 py-2 rounded-lg bg-[var(--bg-surface)] border border-[var(--border-subtle)] text-xs font-mono tracking-widest outline-none focus:border-red-500"
+                  />
+                </div>
+
+                <div className="flex items-center gap-2 pt-1">
+                  <button
+                    type="submit"
+                    disabled={tfaBusy}
+                    className="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold disabled:opacity-50"
+                  >
+                    {tfaBusy
+                      ? language === "bn" ? "যাচাই হচ্ছে..." : "Verifying..."
+                      : language === "bn" ? "ভেরিফাই ও সক্রিয় করুন" : "Verify & Activate 2FA"}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setTfaSetupData(null);
+                      setTfaCode("");
+                    }}
+                    className="px-3 py-2 rounded-xl border border-[var(--border-subtle)] text-xs font-bold text-[var(--text-secondary)]"
+                  >
+                    {language === "bn" ? "বাতিল" : "Cancel"}
+                  </button>
+                </div>
+              </div>
+            </div>
+          </form>
+        )}
+
+        {twoFactorEnabled && !showDisable2fa && (
+          <button
+            type="button"
+            onClick={() => {
+              setShowDisable2fa(true);
+              setTfaMsg(null);
+            }}
+            className="px-4 py-2 rounded-xl border border-red-500/30 text-red-500 hover:bg-red-500/10 text-xs font-bold"
+          >
+            {language === "bn" ? "2FA বন্ধ করুন" : "Disable Two-Factor Authentication"}
+          </button>
+        )}
+
+        {twoFactorEnabled && showDisable2fa && (
+          <form onSubmit={handleDisable2fa} className="p-4 rounded-xl bg-[var(--bg-main)] border border-red-500/30 space-y-3">
+            <p className="text-xs font-bold text-[var(--text-primary)]">
+              {language === "bn"
+                ? "2FA বন্ধ করতে আপনার পাসওয়ার্ড এবং একটি বৈধ TOTP/ব্যাকআপ কোড দিন:"
+                : "Confirm your current password and a valid TOTP/backup code to disable 2FA:"}
+            </p>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <input
+                type="password"
+                required
+                value={disable2faPassword}
+                onChange={(e) => setDisable2faPassword(e.target.value)}
+                placeholder={language === "bn" ? "বর্তমান পাসওয়ার্ড" : "Current password"}
+                className="px-3 py-2 rounded-lg bg-[var(--bg-surface)] border border-[var(--border-subtle)] text-xs outline-none focus:border-red-500"
+              />
+              <input
+                type="text"
+                required
+                value={disable2faCode}
+                onChange={(e) => setDisable2faCode(e.target.value)}
+                placeholder={language === "bn" ? "৬-ডিজিট বা ব্যাকআপ কোড" : "6-digit or backup code"}
+                className="px-3 py-2 rounded-lg bg-[var(--bg-surface)] border border-[var(--border-subtle)] text-xs font-mono outline-none focus:border-red-500"
+              />
+            </div>
+            <div className="flex items-center gap-2">
+              <button
+                type="submit"
+                disabled={tfaBusy}
+                className="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-bold disabled:opacity-50"
+              >
+                {tfaBusy
+                  ? language === "bn" ? "বন্ধ হচ্ছে..." : "Disabling..."
+                  : language === "bn" ? "2FA বন্ধ নিশ্চিত করুন" : "Confirm Disable 2FA"}
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setShowDisable2fa(false);
+                  setDisable2faPassword("");
+                  setDisable2faCode("");
+                }}
+                className="px-3 py-2 rounded-xl border border-[var(--border-subtle)] text-xs font-bold text-[var(--text-secondary)]"
+              >
+                {language === "bn" ? "বাতিল" : "Cancel"}
+              </button>
+            </div>
+          </form>
+        )}
+      </div>
 
       {/* Change Password Card */}
       <form onSubmit={handleChangePassword} className="card-clinical p-6 border border-[var(--border-subtle)] space-y-4">
