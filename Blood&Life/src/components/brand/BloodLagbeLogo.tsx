@@ -3,6 +3,7 @@
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { usePathname } from "next/navigation";
 
 interface BloodLagbeLogoProps {
   size?: "sm" | "md" | "lg";
@@ -14,6 +15,8 @@ export function BloodLagbeLogo({
   size = "md",
   className = "",
 }: BloodLagbeLogoProps) {
+  const pathname = usePathname();
+
   const heights = {
     sm: "h-7 sm:h-8",
     md: "h-9 sm:h-10",
@@ -26,9 +29,21 @@ export function BloodLagbeLogo({
     lg: { width: 195, height: 65 },
   };
 
+  const handleClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    if (pathname === "/") {
+      e.preventDefault();
+      const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      window.scrollTo({
+        top: 0,
+        behavior: prefersReducedMotion ? "auto" : "smooth",
+      });
+    }
+  };
+
   return (
     <Link
       href="/"
+      onClick={handleClick}
       className={`inline-flex items-center select-none group transition-transform active:scale-[0.98] ${className}`}
       aria-label="BLOOD&LIFE - Return to Homepage"
     >
