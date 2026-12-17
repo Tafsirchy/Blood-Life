@@ -68,18 +68,18 @@ export default function DashboardLayout({
       <div className="border-b border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 sm:px-6 py-2.5">
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           {/* Breadcrumb */}
-          <div className="flex items-center gap-1.5 text-xs text-[var(--text-muted)] font-medium">
-            <Link href="/" className="hover:text-red-500 transition-colors">
+          <div className="flex items-center gap-2 text-xs sm:text-sm text-[var(--text-muted)] font-medium">
+            <Link href="/" className="hover:text-[var(--brand-primary)] transition-colors">
               {language === "bn" ? "হোম" : "Home"}
             </Link>
-            <ChevronRight size={12} />
-            <span className="text-[var(--text-primary)] font-bold">
+            <ChevronRight size={14} />
+            <span className="text-[var(--text-primary)] font-semibold">
               {language === "bn" ? "ড্যাশবোর্ড" : "Dashboard"}
             </span>
           </div>
 
           {/* Quick Tabs */}
-          <div className="flex items-center gap-1 overflow-x-auto">
+          <div className="flex items-center gap-1.5 overflow-x-auto pb-0.5 sm:pb-0">
             {navItems.map((item) => {
               const Icon = item.icon;
               const isActive = pathname === item.href;
@@ -87,13 +87,13 @@ export default function DashboardLayout({
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`px-3 py-1.5 rounded-lg text-xs font-bold inline-flex items-center gap-1.5 transition-colors shrink-0 ${
+                  className={`min-h-[38px] px-3.5 rounded-lg text-xs sm:text-sm font-semibold inline-flex items-center gap-2 transition-colors shrink-0 ${
                     isActive
-                      ? "bg-red-500/10 text-red-500 border border-red-500/20"
-                      : "text-[var(--text-secondary)] hover:bg-[var(--bg-main)]"
+                      ? "bg-[var(--brand-primary)]/10 text-[var(--brand-primary)] border border-[var(--brand-primary)]/25"
+                      : "text-[var(--text-secondary)] hover:bg-[var(--bg-main)] hover:text-[var(--text-primary)] border border-transparent"
                   }`}
                 >
-                  <Icon size={13} />
+                  <Icon size={14} />
                   <span>{language === "bn" ? item.labelBn : item.labelEn}</span>
                 </Link>
               );
