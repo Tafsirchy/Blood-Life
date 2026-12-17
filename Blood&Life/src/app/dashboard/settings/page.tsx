@@ -296,11 +296,17 @@ export default function DashboardSettingsPage() {
 
   return (
     <div className="max-w-3xl mx-auto space-y-6">
-      <div>
-        <h1 className="text-xl sm:text-2xl font-black text-[var(--text-primary)]">
+      <div className="space-y-1.5 pb-4 border-b border-[var(--border-subtle)]">
+        <div className="flex items-center gap-2.5">
+          <span className="editorial-rule-crimson" aria-hidden="true" />
+          <span className="text-xs font-semibold uppercase tracking-wider text-[var(--brand-primary)]">
+            {language === "bn" ? "অ্যাকাউন্ট নিরাপত্তা" : "Account & Privacy"}
+          </span>
+        </div>
+        <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-[var(--text-primary)]">
           {language === "bn" ? "প্রোফাইল ও ডোনার প্রাইভেসি শিল্ড" : "Privacy Shield & Profile Settings"}
         </h1>
-        <p className="text-xs text-[var(--text-secondary)] mt-0.5">
+        <p className="text-xs sm:text-sm text-[var(--text-secondary)]">
           {language === "bn"
             ? "আপনার প্রোফাইল তথ্য, ফোন নম্বরের নিরাপত্তা এবং নোটিফিকেশন অগ্রাধিকার পরিচালনা করুন।"
             : "Manage your personal details, anti-scraping privacy shield, password, and regional coverage."}
@@ -308,7 +314,7 @@ export default function DashboardSettingsPage() {
       </div>
 
       {saved && (
-        <div className="p-3.5 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-500 text-xs font-bold flex items-center gap-2">
+        <div className="p-3.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-700 dark:text-emerald-400 text-xs sm:text-sm font-semibold flex items-center gap-2">
           <CheckCircle2 size={16} />
           <span>
             {language === "bn"
@@ -320,22 +326,22 @@ export default function DashboardSettingsPage() {
 
       <form onSubmit={handleSave} className="space-y-5">
         {/* Basic Personal Details */}
-        <div className="card-clinical p-6 border border-[var(--border-subtle)] space-y-4">
-          <div className="flex items-center gap-2 text-[var(--text-primary)] font-bold text-sm">
-            <UserIcon size={16} className="text-red-500" />
+        <div className="rounded-xl bg-[var(--bg-surface)] p-5 sm:p-6 border border-[var(--border-subtle)] space-y-4">
+          <div className="flex items-center gap-2 text-[var(--text-primary)] font-bold text-sm sm:text-base">
+            <UserIcon size={17} className="text-[var(--brand-primary)]" />
             <span>{language === "bn" ? "ব্যক্তিগত ও যোগাযোগের তথ্য" : "Personal & Contact Details"}</span>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-bold text-[var(--text-secondary)] mb-1">
+              <label className="block text-xs sm:text-sm font-semibold text-[var(--text-secondary)] mb-1.5">
                 {language === "bn" ? "পুরো নাম" : "Full Name"}
               </label>
               <input
                 type="text"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                className="w-full px-3 py-2 rounded-lg bg-[var(--bg-main)] border border-[var(--border-subtle)] text-xs font-bold outline-none focus:border-red-500"
+                className="w-full min-h-[44px] px-3.5 rounded-xl bg-[var(--bg-main)] border border-[var(--border-subtle)] text-sm text-[var(--text-primary)] outline-none focus:border-[var(--brand-primary)] transition-colors"
               />
             </div>
 
@@ -363,10 +369,10 @@ export default function DashboardSettingsPage() {
           <div className="space-y-3">
             <label className="flex items-center justify-between p-3.5 rounded-xl bg-[var(--bg-main)] border border-[var(--border-subtle)] cursor-pointer">
               <div>
-                <span className="text-xs font-bold text-[var(--text-primary)] block">
+                <span className="text-xs font-semibold text-[var(--text-primary)] block">
                   {language === "bn" ? "ফোন নম্বর পাবলিক স্ক্র্যাপার থেকে গোপন রাখুন" : "Mask Phone Number from Public Visitors"}
                 </span>
-                <span className="text-[11px] text-[var(--text-muted)] block">
+                <span className="text-xs text-[var(--text-muted)] block mt-0.5">
                   {language === "bn"
                     ? "শুধুমাত্র যাচাইকৃত রোগী প্রতি ঘন্টায় সর্বোচ্চ ৩ বার কন্টাক্ট রিকোয়েস্ট করতে পারবে।"
                     : "Only verified requesters under strict rate-limits (3/hr) can reveal your telephone link."}
@@ -382,10 +388,10 @@ export default function DashboardSettingsPage() {
 
             <label className="flex items-center justify-between p-3.5 rounded-xl bg-[var(--bg-main)] border border-[var(--border-subtle)] cursor-pointer">
               <div>
-                <span className="text-xs font-bold text-[var(--text-primary)] block">
+                <span className="text-xs font-semibold text-[var(--text-primary)] block">
                   {language === "bn" ? "প্রোফাইল বা কন্টাক্ট কেউ আনলক করলে নোটিফিকেশন দিন" : "Notify Me Whenever My Contact Is Revealed"}
                 </span>
-                <span className="text-[11px] text-[var(--text-muted)] block">
+                <span className="text-xs text-[var(--text-muted)] block mt-0.5">
                   {language === "bn"
                     ? "কোন রোগী আপনার নম্বর দেখেছেন তা জানতে সাথে সাথে নোটিফিকেশন পান।"
                     : "Receive instant notification with requester details when contact is accessed."}
@@ -401,10 +407,10 @@ export default function DashboardSettingsPage() {
 
             <label className="flex items-center justify-between p-3.5 rounded-xl bg-[var(--bg-main)] border border-[var(--border-subtle)] cursor-pointer">
               <div>
-                <span className="text-xs font-bold text-[var(--text-primary)] block">
+                <span className="text-xs font-semibold text-[var(--text-primary)] block">
                   {language === "bn" ? "জরুরি ইমেইল অ্যালার্ট সক্রিয় রাখুন" : "Enable Emergency Email Alerts"}
                 </span>
-                <span className="text-[11px] text-[var(--text-muted)] block">
+                <span className="text-xs text-[var(--text-muted)] block mt-0.5">
                   {language === "bn"
                     ? "আপনার এলাকায় জরুরি রক্তের প্রয়োজন হলে ইমেইলে সতর্কবার্তা পান।"
                     : "Receive emergency blood match notifications in your inbox."}
@@ -421,11 +427,11 @@ export default function DashboardSettingsPage() {
             {pushSupported && (
               <div className="flex items-center justify-between p-3.5 rounded-xl bg-[var(--bg-main)] border border-[var(--border-subtle)]">
                 <div>
-                  <span className="text-xs font-bold text-[var(--text-primary)] flex items-center gap-1.5">
-                    <BellRing size={13} className="text-red-500" />
+                  <span className="text-xs font-semibold text-[var(--text-primary)] flex items-center gap-1.5">
+                    <BellRing size={13} className="text-[var(--color-brand-red)]" />
                     <span>{language === "bn" ? "ব্রাউজার লাইভ পুশ নোটিফিকেশন" : "Browser Live Push Alerts"}</span>
                   </span>
-                  <span className="text-[11px] text-[var(--text-muted)] block">
+                  <span className="text-xs text-[var(--text-muted)] block mt-0.5">
                     {language === "bn"
                       ? "অ্যাপ বন্ধ থাকলেও আপনার জেলায় রক্তের আবেদন আসলে তাৎক্ষণিক পপ-আপ পান।"
                       : "Receive instant device push notifications for urgent matched blood requests even when the tab is closed."}
@@ -579,10 +585,10 @@ export default function DashboardSettingsPage() {
             </span>
           </div>
           <span
-            className={`px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${
+            className={`px-2.5 py-0.5 rounded-md text-xs font-semibold border ${
               twoFactorEnabled
-                ? "bg-emerald-500/10 border-emerald-500/30 text-emerald-500"
-                : "bg-amber-500/10 border-amber-500/30 text-amber-500"
+                ? "bg-emerald-500/10 border-emerald-500/30 text-emerald-700 dark:text-emerald-400"
+                : "bg-amber-500/10 border-amber-500/30 text-amber-700 dark:text-amber-400"
             }`}
           >
             {twoFactorEnabled
@@ -675,7 +681,7 @@ export default function DashboardSettingsPage() {
                     : "1. Scan the QR code with your authenticator app, or enter this key manually:"}
                 </p>
                 <div className="flex items-center gap-2">
-                  <code className="px-2.5 py-1.5 rounded-lg bg-[var(--bg-surface)] border border-[var(--border-subtle)] text-[11px] font-mono font-bold break-all">
+                  <code className="px-3 py-2 rounded-lg bg-[var(--bg-surface)] border border-[var(--border-subtle)] text-xs font-mono font-bold break-all">
                     {tfaSetupData.secret}
                   </code>
                   <button
