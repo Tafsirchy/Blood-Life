@@ -29,18 +29,15 @@ export default function SearchPage() {
       <Navbar onOpenSos={() => setIsSosOpen(true)} />
 
       {/* Main Search Section */}
-      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 lg:py-10">
-        <div className="text-center mb-6 sm:mb-8">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-500/10 border border-red-500/20 text-red-500 text-xs font-bold uppercase tracking-wider mb-3">
-            <Droplet size={13} fill="currentColor" />
-            <span>{language === "bn" ? "লাইভ জাতীয় ডিরেক্টরি" : "Live National Registry"}</span>
-          </div>
-          <h1 className="text-2xl sm:text-4xl font-black tracking-tight text-[var(--text-primary)]">
+      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-7">
+        <div className="space-y-2.5 max-w-2xl">
+          <div className="editorial-rule-crimson" aria-hidden="true" />
+          <h1 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-[var(--text-primary)]">
             {language === "bn" ? "রক্তদাতা ও জরুরী আবেদন খুঁজুন" : "Find Blood Donors & Emergency Cases"}
           </h1>
-          <p className="text-xs sm:text-sm text-[var(--text-secondary)] mt-1.5 max-w-lg mx-auto">
+          <p className="text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed">
             {language === "bn"
-              ? "৬৪ জেলার যাচাইকৃত রক্তদাতা এবং হাসপাতালের জরুরি রোগীদের তাৎক্ষণিক তালিকা।"
+              ? "৬৪ জেলার যাচাইকৃত স্বেচ্ছাসেবী রক্তদাতা এবং হাসপাতালের জরুরি রোগীদের সরাসরি লাইভ তালিকা।"
               : "Search verified voluntary donors and live ICU transfusion cases across Bangladesh."}
           </p>
         </div>
