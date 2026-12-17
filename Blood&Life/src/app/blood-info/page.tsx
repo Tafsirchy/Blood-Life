@@ -98,47 +98,51 @@ export default function BloodInfoPage() {
       <Navbar />
 
       <main className="flex-1">
-        {/* Page Hero Banner - Centered */}
-        <section className="py-12 sm:py-16 border-b border-[var(--border-subtle)] bg-[var(--bg-surface)] text-center">
-          <div className="max-w-4xl mx-auto px-4 sm:px-6 flex flex-col items-center">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-500/10 border border-red-500/20 text-red-600 dark:text-red-400 text-xs font-bold uppercase tracking-wider mb-3">
-              <Droplet size={13} />
-              <span>{language === "bn" ? "রক্ত ও রক্তদান এনসাইক্লোপিডিয়া" : "CLINICAL BLOOD KNOWLEDGE BASE"}</span>
+        {/* Page Hero Banner */}
+        <section className="py-12 sm:py-16 border-b border-[var(--border-subtle)] bg-[var(--bg-surface)]">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 space-y-6">
+            <div className="max-w-3xl space-y-3">
+              <div className="flex items-center gap-2.5">
+                <span className="editorial-rule-crimson" aria-hidden="true" />
+                <span className="text-xs font-semibold uppercase tracking-wider text-[var(--color-brand-red)]">
+                  {language === "bn" ? "রক্ত ও রক্তদান এনসাইক্লোপিডিয়া" : "Clinical Blood Knowledge Base"}
+                </span>
+              </div>
+
+              <h1 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-bold text-[var(--text-primary)] tracking-tight leading-tight">
+                {language === "bn"
+                  ? "রক্তের সামঞ্জস্য, উপাদান ও রক্তদানের সম্পূর্ণ গাইডলাইন"
+                  : "Blood Groups, Compatibility & Lifesaving Donation Guide"}
+              </h1>
+
+              <p className="text-sm sm:text-base text-[var(--text-secondary)] max-w-2xl leading-relaxed">
+                {language === "bn"
+                  ? "কোন গ্রুপের রক্ত কে নিতে পারবে, ১ ব্যাগ রক্তে কীভাবে ৩ জনের জীবন বাঁচে এবং রক্তদান নিয়ে বৈজ্ঞানিক সত্য ও সাধারণ নিয়মাবলী জানুন।"
+                  : "Understand donor-recipient matching, component therapy, donation intervals, and evidence-based clinical facts."}
+              </p>
             </div>
 
-            <h1 className="text-3xl sm:text-5xl font-black text-[var(--text-primary)] tracking-tight leading-tight">
-              {language === "bn"
-                ? "রক্তের সামঞ্জস্য, উপাদান ও রক্তদানের সম্পূর্ণ গাইডলাইন"
-                : "Blood Groups, Compatibility & Lifesaving Donation Guide"}
-            </h1>
-
-            <p className="text-sm sm:text-base text-[var(--text-secondary)] mt-3 max-w-2xl leading-relaxed">
-              {language === "bn"
-                ? "কোন গ্রুপের রক্ত কে নিতে পারবে, ১ ব্যাগ রক্তে কীভাবে ৩ জনের জীবন বাঁচে এবং রক্তদান নিয়ে বৈজ্ঞানিক সত্য ও সাধারণ নিয়মাবলী জানুন।"
-                : "Understand donor-recipient matching, component therapy, donation intervals, and evidence-based clinical facts."}
-            </p>
-
-            {/* Quick Jump Pills - Centered */}
-            <div className="pt-6 flex flex-wrap items-center justify-center gap-2.5 text-xs sm:text-sm">
+            {/* Quick Jump Links */}
+            <div className="flex flex-wrap items-center gap-2.5 text-xs sm:text-sm">
               <a
                 href="#compatibility-matrix"
-                className="px-4 py-2 rounded-xl bg-[var(--bg-main)] border border-[var(--border-subtle)] hover:border-red-500/40 text-[var(--text-primary)] font-bold transition-all shadow-xs inline-flex items-center gap-1.5 hover:scale-102"
+                className="min-h-[40px] px-4 rounded-xl bg-[var(--bg-main)] border border-[var(--border-subtle)] hover:border-[var(--brand-primary)]/40 text-[var(--text-primary)] font-semibold transition-colors inline-flex items-center gap-2"
               >
-                <Droplet size={14} className="text-red-500" />
+                <Droplet size={14} className="text-[var(--color-brand-red)]" />
                 <span>{language === "bn" ? "গ্রুপ সামঞ্জস্য" : "Compatibility"}</span>
               </a>
               <a
                 href="#donation-process"
-                className="px-4 py-2 rounded-xl bg-[var(--bg-main)] border border-[var(--border-subtle)] hover:border-red-500/40 text-[var(--text-primary)] font-bold transition-all shadow-xs inline-flex items-center gap-1.5 hover:scale-102"
+                className="min-h-[40px] px-4 rounded-xl bg-[var(--bg-main)] border border-[var(--border-subtle)] hover:border-[var(--brand-primary)]/40 text-[var(--text-primary)] font-semibold transition-colors inline-flex items-center gap-2"
               >
                 <Clock size={14} className="text-blue-500" />
                 <span>{language === "bn" ? "রক্তদান প্রক্রিয়া" : "Process"}</span>
               </a>
               <a
                 href="#myths-and-facts"
-                className="px-4 py-2 rounded-xl bg-[var(--bg-main)] border border-[var(--border-subtle)] hover:border-red-500/40 text-[var(--text-primary)] font-bold transition-all shadow-xs inline-flex items-center gap-1.5 hover:scale-102"
+                className="min-h-[40px] px-4 rounded-xl bg-[var(--bg-main)] border border-[var(--border-subtle)] hover:border-[var(--brand-primary)]/40 text-[var(--text-primary)] font-semibold transition-colors inline-flex items-center gap-2"
               >
-                <HelpCircle size={14} className="text-emerald-500" />
+                <HelpCircle size={14} className="text-emerald-600 dark:text-emerald-400" />
                 <span>{language === "bn" ? "ভুল ধারণা বনাম সত্য" : "Myths & Facts"}</span>
               </a>
             </div>
@@ -153,35 +157,37 @@ export default function BloodInfoPage() {
         {/* Section: 5-Step Hospital Donation Journey */}
         <section id="donation-process" className="py-12 sm:py-16 border-b border-[var(--border-subtle)] bg-[var(--bg-surface)]">
           <div className="max-w-7xl mx-auto px-4 sm:px-6">
-            <div className="text-center max-w-2xl mx-auto mb-10">
-              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-600 dark:text-blue-400 text-xs font-bold uppercase tracking-wider mb-2">
-                <Clock size={13} />
-                <span>{language === "bn" ? "রক্তদান অভিজ্ঞতা" : "HOSPITAL CLINICAL PROCESS"}</span>
+            <div className="max-w-2xl mb-10 space-y-2">
+              <div className="flex items-center gap-2.5">
+                <span className="editorial-rule-crimson" aria-hidden="true" />
+                <span className="text-xs font-semibold uppercase tracking-wider text-blue-600 dark:text-blue-400">
+                  {language === "bn" ? "রক্তদান অভিজ্ঞতা" : "Hospital Clinical Process"}
+                </span>
               </div>
-              <h2 className="text-2xl sm:text-3xl font-black text-[var(--text-primary)] tracking-tight">
+              <h2 className="text-2xl sm:text-3xl font-bold text-[var(--text-primary)] tracking-tight">
                 {language === "bn" ? "হাসপাতালে রক্তদানের ৫টি সহজ ধাপ" : "The 5-Step Hospital Donation Journey"}
               </h2>
-              <p className="text-xs sm:text-sm text-[var(--text-secondary)] mt-1.5">
+              <p className="text-xs sm:text-sm text-[var(--text-secondary)]">
                 {language === "bn"
                   ? "রক্তদান সম্পূর্ণ নিরাপদ, বেদনাদায়ক নয় এবং মাত্র কয়েক মিনিট সময় নেয়।"
                   : "Safe, confidential, and comfortable. Here is exactly what happens during a certified donation."}
               </p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-4">
+            <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 divide-y md:divide-y-0 md:divide-x divide-[var(--border-subtle)] rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-main)]">
               {donationSteps.map((step, idx) => (
                 <div
                   key={idx}
-                  className="rounded-2xl p-5 bg-[var(--bg-main)] border border-[var(--border-subtle)] flex flex-col justify-between hover:border-blue-500/40 transition-all group"
+                  className="p-5 flex flex-col justify-between"
                 >
                   <div>
-                    <div className="text-2xl font-black text-blue-600 dark:text-blue-400 mb-3 group-hover:scale-105 transition-transform">
+                    <div className="text-2xl font-mono font-bold text-blue-600 dark:text-blue-400 mb-3">
                       {step.step}
                     </div>
-                    <h3 className="text-sm font-bold text-[var(--text-primary)] mb-1.5">
+                    <h3 className="text-sm sm:text-base font-bold text-[var(--text-primary)] mb-1.5">
                       {language === "bn" ? step.titleBn : step.titleEn}
                     </h3>
-                    <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
+                    <p className="text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed">
                       {language === "bn" ? step.descBn : step.descEn}
                     </p>
                   </div>
@@ -194,15 +200,17 @@ export default function BloodInfoPage() {
         {/* Section: Clinical Myths vs Evidence-Based Facts */}
         <section id="myths-and-facts" className="py-12 sm:py-16 border-b border-[var(--border-subtle)] bg-[var(--bg-main)]">
           <div className="max-w-4xl mx-auto px-4 sm:px-6">
-            <div className="text-center mb-8 sm:mb-10">
-              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 dark:text-emerald-400 text-xs font-bold uppercase tracking-wider mb-2">
-                <HelpCircle size={13} />
-                <span>{language === "bn" ? "মেডিকেল ফ্যাক্ট চেক" : "EVIDENCE-BASED MEDICAL TRUTHS"}</span>
+            <div className="mb-8 sm:mb-10 space-y-2">
+              <div className="flex items-center gap-2.5">
+                <span className="editorial-rule-crimson" aria-hidden="true" />
+                <span className="text-xs font-semibold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
+                  {language === "bn" ? "মেডিকেল ফ্যাক্ট চেক" : "Evidence-Based Medical Truths"}
+                </span>
               </div>
-              <h2 className="text-2xl sm:text-3xl font-black text-[var(--text-primary)] tracking-tight">
+              <h2 className="text-2xl sm:text-3xl font-bold text-[var(--text-primary)] tracking-tight">
                 {language === "bn" ? "রক্তদান নিয়ে প্রচলিত ভুল ধারণা বনাম বৈজ্ঞানিক সত্য" : "Common Donation Myths vs Medical Realities"}
               </h2>
-              <p className="text-xs sm:text-sm text-[var(--text-secondary)] mt-1.5">
+              <p className="text-xs sm:text-sm text-[var(--text-secondary)]">
                 {language === "bn"
                   ? "ভুল ধারণার কারণে অনেকে রক্তদানে দ্বিধাবোধ করেন। জেনে নিন চিকিৎসাবিজ্ঞানের সঠিক তথ্য।"
                   : "Debunking common misconceptions that hold compassionate people back from donating."}
@@ -215,24 +223,24 @@ export default function BloodInfoPage() {
                 return (
                   <div
                     key={idx}
-                    className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] overflow-hidden transition-all shadow-xs"
+                    className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] overflow-hidden transition-colors"
                   >
                     <button
                       type="button"
                       onClick={() => setActiveFaq(isOpen ? null : idx)}
-                      className="w-full p-4 sm:p-5 text-left flex items-center justify-between gap-4 font-bold text-sm sm:text-base text-[var(--text-primary)] hover:text-red-500 transition-colors"
+                      className="w-full min-h-[56px] p-4 sm:p-5 text-left flex items-center justify-between gap-4 font-bold text-sm sm:text-base text-[var(--text-primary)] hover:text-[var(--color-brand-red)] transition-colors"
                     >
-                      <span className="flex items-center gap-2">
+                      <span className="flex items-center gap-2.5">
                         <AlertTriangle size={16} className="text-amber-500 shrink-0" />
                         <span>{language === "bn" ? item.mythBn : item.mythEn}</span>
                       </span>
-                      <span className="p-1 rounded-lg bg-[var(--bg-main)] text-[var(--text-muted)] shrink-0">
+                      <span className="p-1.5 rounded-lg bg-[var(--bg-main)] text-[var(--text-muted)] shrink-0">
                         {isOpen ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
                       </span>
                     </button>
 
                     {isOpen && (
-                      <div className="px-4 pb-5 sm:px-5 sm:pb-5 text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed border-t border-[var(--border-subtle)] pt-3.5 bg-emerald-500/5 dark:bg-emerald-950/10">
+                      <div className="px-4 pb-5 sm:px-5 sm:pb-5 text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed border-t border-[var(--border-subtle)] pt-3.5 bg-emerald-500/5">
                         <div className="flex items-start gap-2 text-emerald-800 dark:text-emerald-300 font-medium">
                           <CheckCircle2 size={16} className="text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
                           <div>
@@ -250,12 +258,12 @@ export default function BloodInfoPage() {
             </div>
 
             {/* Bottom Call to Action Card */}
-            <div className="mt-10 p-6 sm:p-8 rounded-3xl bg-gradient-to-r from-red-600 to-rose-700 text-white shadow-xl flex flex-col sm:flex-row items-center justify-between gap-6 text-center sm:text-left">
+            <div className="mt-10 p-6 sm:p-8 rounded-xl bg-[var(--brand-primary)] text-white flex flex-col sm:flex-row items-center justify-between gap-6 text-center sm:text-left">
               <div>
-                <h3 className="text-xl sm:text-2xl font-black">
+                <h3 className="text-xl sm:text-2xl font-bold">
                   {language === "bn" ? "আপনি কি আজই কারো জীবন বাঁচাতে প্রস্তুত?" : "Ready to Save a Life Today?"}
                 </h3>
-                <p className="text-xs sm:text-sm text-red-100/90 mt-1 max-w-xl">
+                <p className="text-xs sm:text-sm text-red-100 mt-1 max-w-xl">
                   {language === "bn"
                     ? "আপনার মাত্র ৮ মিনিটের রক্তদান একটি পরিবারকে তাদের প্রিয়জন হারানোর কান্না থেকে রক্ষা করতে পারে।"
                     : "Join thousands of verified voluntary donors registered across Bangladesh's 64 districts."}
@@ -265,17 +273,17 @@ export default function BloodInfoPage() {
               <div className="flex flex-wrap items-center gap-3 shrink-0">
                 <Link
                   href="/auth/register"
-                  className="px-5 py-2.5 rounded-xl bg-white text-red-600 hover:bg-red-50 text-xs sm:text-sm font-bold shadow-md transition-all inline-flex items-center gap-1.5"
+                  className="min-h-[44px] px-5 rounded-xl bg-white text-[#c8102e] hover:bg-red-50 text-xs sm:text-sm font-semibold transition-colors inline-flex items-center gap-2"
                 >
-                  <Heart size={14} className="fill-current" />
+                  <Heart size={15} className="fill-current" />
                   <span>{language === "bn" ? "রক্তদাতা হোন" : "Register as Donor"}</span>
                 </Link>
                 <Link
                   href="/search"
-                  className="px-5 py-2.5 rounded-xl bg-red-800/80 hover:bg-red-800 text-white border border-white/20 text-xs sm:text-sm font-bold transition-all inline-flex items-center gap-1.5"
+                  className="min-h-[44px] px-5 rounded-xl bg-black/25 hover:bg-black/35 text-white border border-white/25 text-xs sm:text-sm font-semibold transition-colors inline-flex items-center gap-2"
                 >
                   <span>{language === "bn" ? "জরুরি রক্ত খুঁজুন" : "Emergency Search"}</span>
-                  <ArrowRight size={14} />
+                  <ArrowRight size={15} />
                 </Link>
               </div>
             </div>
