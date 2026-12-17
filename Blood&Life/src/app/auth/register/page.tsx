@@ -209,9 +209,9 @@ export default function RegisterPage() {
         <div className="flex items-center justify-between">
           <Link
             href="/"
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--text-muted)] hover:text-red-500 transition-colors py-1.5 px-3 rounded-xl bg-[var(--surface-card)] border border-[var(--border-subtle)] hover:border-red-500/30 shadow-xs"
+            className="min-h-[40px] inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[var(--text-muted)] hover:text-[var(--color-brand-red)] transition-colors px-3.5 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] hover:border-[var(--brand-primary)]/40"
           >
-            <ArrowLeft size={13} />
+            <ArrowLeft size={14} />
             <span>{language === "bn" ? "হোম পেজে ফিরে যান" : "Back to Home"}</span>
           </Link>
         </div>
@@ -221,10 +221,10 @@ export default function RegisterPage() {
           <div className="flex justify-center">
             <BloodLagbeLogo size="lg" />
           </div>
-          <h1 className="text-xl sm:text-2xl font-black text-[var(--text-primary)]">
+          <h1 className="text-xl sm:text-2xl font-bold text-[var(--text-primary)] tracking-tight">
             {language === "bn" ? "জরুরি ব্লাড নেটওয়ার্কে নিবন্ধন করুন" : "Join the Life-Saving Network"}
           </h1>
-          <p className="text-xs text-[var(--text-secondary)]">
+          <p className="text-xs sm:text-sm text-[var(--text-secondary)]">
             {language === "bn"
               ? "রক্তদাতা ও গ্রহীতা উভয় সুবিধা • ফোন নম্বর প্রাইভেসী শিল্ড দ্বারা সুরক্ষিত"
               : "Dual Donor & Requester Access • Phone masked by Privacy Shield"}
@@ -232,18 +232,18 @@ export default function RegisterPage() {
         </div>
 
         {/* Step Indicator Tabs */}
-        <div className="grid grid-cols-2 gap-2 p-1.5 bg-[var(--surface-card)] rounded-2xl border border-[var(--border-subtle)] text-xs font-bold shadow-xs">
+        <div className="grid grid-cols-2 gap-1.5 p-1 bg-[var(--bg-surface)] rounded-xl border border-[var(--border-subtle)] text-xs sm:text-sm font-semibold">
           <button
             type="button"
             onClick={() => setCurrentStep(1)}
-            className={`py-2 px-3 rounded-xl transition-all flex items-center justify-center gap-2 cursor-pointer ${
+            className={`min-h-[42px] px-3 rounded-lg transition-colors flex items-center justify-center gap-2 cursor-pointer ${
               currentStep === 1
-                ? "bg-red-600 text-white shadow-xs font-black"
+                ? "bg-[var(--brand-primary)] text-white"
                 : "text-[var(--text-muted)] hover:text-[var(--text-primary)]"
             }`}
           >
             <span
-              className={`w-5 h-5 rounded-full text-[11px] font-black flex items-center justify-center ${
+              className={`w-6 h-6 rounded-full text-xs font-bold flex items-center justify-center ${
                 currentStep === 1
                   ? "bg-white/20 text-white"
                   : "bg-[var(--bg-main)] text-[var(--text-muted)] border border-[var(--border-subtle)]"
@@ -259,14 +259,14 @@ export default function RegisterPage() {
             onClick={() => {
               if (currentStep === 1) handleNextStep();
             }}
-            className={`py-2 px-3 rounded-xl transition-all flex items-center justify-center gap-2 cursor-pointer ${
+            className={`min-h-[42px] px-3 rounded-lg transition-colors flex items-center justify-center gap-2 cursor-pointer ${
               currentStep === 2
-                ? "bg-red-600 text-white shadow-xs font-black"
+                ? "bg-[var(--brand-primary)] text-white"
                 : "text-[var(--text-muted)] hover:text-[var(--text-primary)]"
             }`}
           >
             <span
-              className={`w-5 h-5 rounded-full text-[11px] font-black flex items-center justify-center ${
+              className={`w-6 h-6 rounded-full text-xs font-bold flex items-center justify-center ${
                 currentStep === 2
                   ? "bg-white/20 text-white"
                   : "bg-[var(--bg-main)] text-[var(--text-muted)] border border-[var(--border-subtle)]"
@@ -279,9 +279,9 @@ export default function RegisterPage() {
         </div>
 
         {/* Form Card */}
-        <div className="card-clinical p-6 border-2 border-[var(--border-subtle)] space-y-4 shadow-xl">
+        <div className="rounded-xl bg-[var(--bg-surface)] p-6 border border-[var(--border-strong)] space-y-4">
           {error && (
-            <div className="p-3 rounded-lg bg-red-500/10 border border-red-500/20 text-red-500 text-xs font-bold animate-in fade-in">
+            <div className="p-3 rounded-xl bg-[var(--brand-primary)]/10 border border-[var(--brand-primary)]/25 text-[var(--color-brand-red)] text-xs sm:text-sm font-semibold">
               {error}
             </div>
           )}
@@ -289,34 +289,34 @@ export default function RegisterPage() {
           <form onSubmit={handleSubmit} className="space-y-4">
             {/* STEP 1: Personal & Security */}
             {currentStep === 1 && (
-              <div className="space-y-3.5 animate-in fade-in">
+              <div className="space-y-4">
                 {/* Full Name & Blood Group */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
-                    <label className="block text-xs font-bold text-[var(--text-secondary)] mb-1">
-                      {language === "bn" ? "পুরো নাম" : "Full Name"} <span className="text-red-500">*</span>
+                    <label className="block text-xs font-semibold text-[var(--text-secondary)] mb-1.5">
+                      {language === "bn" ? "পুরো নাম" : "Full Name"} <span className="text-[var(--color-brand-red)]">*</span>
                     </label>
                     <div className="relative">
-                      <User size={15} className="absolute left-3 top-3 text-[var(--text-muted)]" />
+                      <User size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[var(--text-muted)]" />
                       <input
                         type="text"
                         required
                         value={name}
                         onChange={(e) => setName(e.target.value)}
                         placeholder="Tafsirul Islam"
-                        className="w-full pl-9 pr-3 py-2.5 rounded-lg bg-[var(--bg-main)] border border-[var(--border-subtle)] text-xs font-medium outline-none focus:border-red-500"
+                        className="w-full min-h-[44px] pl-10 pr-3.5 rounded-xl bg-[var(--bg-main)] border border-[var(--border-subtle)] text-sm outline-none focus:border-[var(--brand-primary)]"
                       />
                     </div>
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold text-[var(--text-secondary)] mb-1">
-                      {language === "bn" ? "রক্তের গ্রুপ" : "Blood Group"} <span className="text-red-500">*</span>
+                    <label className="block text-xs font-semibold text-[var(--text-secondary)] mb-1.5">
+                      {language === "bn" ? "রক্তের গ্রুপ" : "Blood Group"} <span className="text-[var(--color-brand-red)]">*</span>
                     </label>
                     <select
                       value={bloodGroup}
                       onChange={(e) => setBloodGroup(e.target.value as BloodGroup)}
-                      className="w-full px-3 py-2.5 rounded-lg bg-[var(--bg-main)] border border-[var(--border-subtle)] text-xs font-bold outline-none cursor-pointer focus:border-red-500"
+                      className="w-full min-h-[44px] px-3.5 rounded-xl bg-[var(--bg-main)] border border-[var(--border-subtle)] text-sm font-mono font-bold outline-none cursor-pointer focus:border-[var(--brand-primary)]"
                     >
                       {bloodGroups.map((bg) => (
                         <option key={bg} value={bg}>
@@ -330,35 +330,35 @@ export default function RegisterPage() {
                 {/* Email & Phone */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
-                    <label className="block text-xs font-bold text-[var(--text-secondary)] mb-1">
-                      {language === "bn" ? "ইমেইল এড্রেস" : "Email Address"} <span className="text-red-500">*</span>
+                    <label className="block text-xs font-semibold text-[var(--text-secondary)] mb-1.5">
+                      {language === "bn" ? "ইমেইল এড্রেস" : "Email Address"} <span className="text-[var(--color-brand-red)]">*</span>
                     </label>
                     <div className="relative">
-                      <Mail size={15} className="absolute left-3 top-3 text-[var(--text-muted)]" />
+                      <Mail size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[var(--text-muted)]" />
                       <input
                         type="email"
                         required
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
                         placeholder="name@example.com"
-                        className="w-full pl-9 pr-3 py-2.5 rounded-lg bg-[var(--bg-main)] border border-[var(--border-subtle)] text-xs font-medium outline-none focus:border-red-500"
+                        className="w-full min-h-[44px] pl-10 pr-3.5 rounded-xl bg-[var(--bg-main)] border border-[var(--border-subtle)] text-sm outline-none focus:border-[var(--brand-primary)]"
                       />
                     </div>
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold text-[var(--text-secondary)] mb-1">
-                      {language === "bn" ? "ফোন নম্বর (সুরক্ষিত)" : "Phone Number"} <span className="text-red-500">*</span>
+                    <label className="block text-xs font-semibold text-[var(--text-secondary)] mb-1.5">
+                      {language === "bn" ? "ফোন নম্বর (সুরক্ষিত)" : "Phone Number"} <span className="text-[var(--color-brand-red)]">*</span>
                     </label>
                     <div className="relative">
-                      <Phone size={15} className="absolute left-3 top-3 text-[var(--text-muted)]" />
+                      <Phone size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[var(--text-muted)]" />
                       <input
                         type="tel"
                         required
                         value={phone}
                         onChange={(e) => setPhone(e.target.value)}
                         placeholder="+880 1711-XXXXXX"
-                        className="w-full pl-9 pr-3 py-2.5 rounded-lg bg-[var(--bg-main)] border border-[var(--border-subtle)] text-xs font-medium outline-none focus:border-red-500"
+                        className="w-full min-h-[44px] pl-10 pr-3.5 rounded-xl bg-[var(--bg-main)] border border-[var(--border-subtle)] text-sm font-mono outline-none focus:border-[var(--brand-primary)]"
                       />
                     </div>
                   </div>
@@ -367,55 +367,57 @@ export default function RegisterPage() {
                 {/* Password & Confirm Password */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
-                    <label className="block text-xs font-bold text-[var(--text-secondary)] mb-1">
-                      {language === "bn" ? "পাসওয়ার্ড" : "Password"} <span className="text-red-500">*</span>
+                    <label className="block text-xs font-semibold text-[var(--text-secondary)] mb-1.5">
+                      {language === "bn" ? "পাসওয়ার্ড" : "Password"} <span className="text-[var(--color-brand-red)]">*</span>
                     </label>
                     <div className="relative">
-                      <Lock size={15} className="absolute left-3 top-3 text-[var(--text-muted)]" />
+                      <Lock size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[var(--text-muted)]" />
                       <input
                         type={showPassword ? "text" : "password"}
                         required
                         value={password}
                         onChange={(e) => setPassword(e.target.value)}
                         placeholder={language === "bn" ? "কমপক্ষে ৮ অক্ষর ও ১ সংখ্যা" : "Min 8 chars with 1 number"}
-                        className="w-full pl-9 pr-9 py-2.5 rounded-lg bg-[var(--bg-main)] border border-[var(--border-subtle)] text-xs font-medium outline-none focus:border-red-500"
+                        className="w-full min-h-[44px] pl-10 pr-10 rounded-xl bg-[var(--bg-main)] border border-[var(--border-subtle)] text-sm outline-none focus:border-[var(--brand-primary)]"
                       />
                       <button
                         type="button"
                         onClick={() => setShowPassword(!showPassword)}
-                        className="absolute right-3 top-3 text-[var(--text-muted)] hover:text-red-500 cursor-pointer"
+                        className="absolute right-1.5 top-1/2 -translate-y-1/2 min-w-[36px] min-h-[36px] inline-flex items-center justify-center text-[var(--text-muted)] hover:text-[var(--color-brand-red)] cursor-pointer"
+                        aria-label={showPassword ? "Hide password" : "Show password"}
                       >
-                        {showPassword ? <EyeOff size={15} /> : <Eye size={15} />}
+                        {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
                       </button>
                     </div>
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold text-[var(--text-secondary)] mb-1">
-                      {language === "bn" ? "পাসওয়ার্ড নিশ্চিত করুন" : "Confirm Password"} <span className="text-red-500">*</span>
+                    <label className="block text-xs font-semibold text-[var(--text-secondary)] mb-1.5">
+                      {language === "bn" ? "পাসওয়ার্ড নিশ্চিত করুন" : "Confirm Password"} <span className="text-[var(--color-brand-red)]">*</span>
                     </label>
                     <div className="relative">
-                      <Lock size={15} className="absolute left-3 top-3 text-[var(--text-muted)]" />
+                      <Lock size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[var(--text-muted)]" />
                       <input
                         type={showConfirmPassword ? "text" : "password"}
                         required
                         value={confirmPassword}
                         onChange={(e) => setConfirmPassword(e.target.value)}
                         placeholder={language === "bn" ? "একই পাসওয়ার্ড পুনরায় লিখুন" : "Re-enter password"}
-                        className={`w-full pl-9 pr-9 py-2.5 rounded-lg bg-[var(--bg-main)] border text-xs font-medium outline-none transition-all ${
+                        className={`w-full min-h-[44px] pl-10 pr-10 rounded-xl bg-[var(--bg-main)] border text-sm outline-none transition-colors ${
                           isPasswordMismatch
-                            ? "border-red-500 ring-1 ring-red-500/20"
+                            ? "border-[var(--brand-primary)] ring-1 ring-[var(--brand-primary)]/20"
                             : isPasswordMatch
                             ? "border-emerald-500 ring-1 ring-emerald-500/20"
-                            : "border-[var(--border-subtle)] focus:border-red-500"
+                            : "border-[var(--border-subtle)] focus:border-[var(--brand-primary)]"
                         }`}
                       />
                       <button
                         type="button"
                         onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-                        className="absolute right-3 top-3 text-[var(--text-muted)] hover:text-red-500 cursor-pointer"
+                        className="absolute right-1.5 top-1/2 -translate-y-1/2 min-w-[36px] min-h-[36px] inline-flex items-center justify-center text-[var(--text-muted)] hover:text-[var(--color-brand-red)] cursor-pointer"
+                        aria-label={showConfirmPassword ? "Hide confirm password" : "Show confirm password"}
                       >
-                        {showConfirmPassword ? <EyeOff size={15} /> : <Eye size={15} />}
+                        {showConfirmPassword ? <EyeOff size={16} /> : <Eye size={16} />}
                       </button>
                     </div>
                   </div>
@@ -423,13 +425,13 @@ export default function RegisterPage() {
 
                 {/* Live Password Match Feedback */}
                 {isPasswordMismatch && (
-                  <p className="text-[11px] text-red-500 font-bold flex items-center gap-1">
-                    <span>⚠️ {language === "bn" ? "পাসওয়ার্ড দুটি মিলছে না।" : "Passwords do not match."}</span>
+                  <p className="text-xs text-[var(--color-brand-red)] font-semibold">
+                    {language === "bn" ? "পাসওয়ার্ড দুটি মিলছে না।" : "Passwords do not match."}
                   </p>
                 )}
                 {isPasswordMatch && (
-                  <p className="text-[11px] text-emerald-600 dark:text-emerald-400 font-bold flex items-center gap-1">
-                    <CheckCircle2 size={13} />
+                  <p className="text-xs text-emerald-600 dark:text-emerald-400 font-semibold flex items-center gap-1.5">
+                    <CheckCircle2 size={14} />
                     <span>{language === "bn" ? "পাসওয়ার্ড মিলেছে।" : "Passwords match perfectly."}</span>
                   </p>
                 )}
@@ -438,7 +440,7 @@ export default function RegisterPage() {
                 <button
                   type="button"
                   onClick={handleNextStep}
-                  className="w-full btn-emergency !py-3 text-xs font-bold flex items-center justify-center gap-2 mt-2 shadow-md cursor-pointer"
+                  className="w-full min-h-[44px] rounded-xl bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-white text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 mt-1 transition-colors cursor-pointer"
                 >
                   <span>{language === "bn" ? "পরবর্তী ধাপ: অবস্থান ও ঠিকানা" : "Next: Location & Address"}</span>
                   <ArrowRight size={15} />
@@ -448,10 +450,10 @@ export default function RegisterPage() {
 
             {/* STEP 2: Location & Address */}
             {currentStep === 2 && (
-              <div className="space-y-3.5 animate-in fade-in">
+              <div className="space-y-4">
                 <div>
-                  <label className="text-xs font-bold text-[var(--text-primary)] flex items-center gap-1.5">
-                    <MapPin size={14} className="text-red-500" />
+                  <label className="text-xs sm:text-sm font-semibold text-[var(--text-primary)] flex items-center gap-1.5">
+                    <MapPin size={15} className="text-[var(--color-brand-red)]" />
                     <span>
                       {language === "bn"
                         ? "অবস্থান নির্বাচন (ড্রপডাউন থেকে নির্বাচন আবশ্যক)"
@@ -463,15 +465,15 @@ export default function RegisterPage() {
                 {/* Tier 1 & Tier 2: Division & District */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
-                    <label className="block text-[11px] font-bold text-[var(--text-secondary)] mb-1 flex items-center gap-1">
-                      <Building2 size={12} className="text-[var(--text-muted)]" />
-                      <span>{language === "bn" ? "১. বিভাগ (Division)" : "1. Division"} <span className="text-red-500">*</span></span>
+                    <label className="block text-xs font-semibold text-[var(--text-secondary)] mb-1.5 flex items-center gap-1">
+                      <Building2 size={13} className="text-[var(--text-muted)]" />
+                      <span>{language === "bn" ? "১. বিভাগ" : "1. Division"} <span className="text-[var(--color-brand-red)]">*</span></span>
                     </label>
                     <select
                       value={selectedDivId}
                       onChange={(e) => handleDivisionChange(e.target.value)}
                       required
-                      className="w-full px-3 py-2 rounded-lg bg-[var(--bg-main)] border border-[var(--border-subtle)] text-xs font-bold outline-none cursor-pointer focus:border-red-500"
+                      className="w-full min-h-[44px] px-3.5 rounded-xl bg-[var(--bg-main)] border border-[var(--border-subtle)] text-sm font-medium outline-none cursor-pointer focus:border-[var(--brand-primary)]"
                     >
                       {BD_DIVISIONS.map((d) => (
                         <option key={d.id} value={d.id}>
@@ -482,15 +484,15 @@ export default function RegisterPage() {
                   </div>
 
                   <div>
-                    <label className="block text-[11px] font-bold text-[var(--text-secondary)] mb-1 flex items-center gap-1">
-                      <MapPin size={12} className="text-[var(--text-muted)]" />
-                      <span>{language === "bn" ? "২. জেলা (District)" : "2. District"} <span className="text-red-500">*</span></span>
+                    <label className="block text-xs font-semibold text-[var(--text-secondary)] mb-1.5 flex items-center gap-1">
+                      <MapPin size={13} className="text-[var(--text-muted)]" />
+                      <span>{language === "bn" ? "২. জেলা" : "2. District"} <span className="text-[var(--color-brand-red)]">*</span></span>
                     </label>
                     <select
                       value={selectedDistId}
                       onChange={(e) => handleDistrictChange(e.target.value)}
                       required
-                      className="w-full px-3 py-2 rounded-lg bg-[var(--bg-main)] border border-[var(--border-subtle)] text-xs font-bold outline-none cursor-pointer focus:border-red-500"
+                      className="w-full min-h-[44px] px-3.5 rounded-xl bg-[var(--bg-main)] border border-[var(--border-subtle)] text-sm font-medium outline-none cursor-pointer focus:border-[var(--brand-primary)]"
                     >
                       {availableDistricts.map((d) => (
                         <option key={d.id} value={d.id}>
@@ -503,15 +505,15 @@ export default function RegisterPage() {
 
                 {/* 3. Upazila / Thana */}
                 <div>
-                  <label className="block text-[11px] font-bold text-[var(--text-secondary)] mb-1 flex items-center gap-1">
-                    <Navigation size={12} className="text-[var(--text-muted)]" />
-                    <span>{language === "bn" ? "৩. উপজেলা / থানা (Upazila/Thana)" : "3. Upazila / Thana"} <span className="text-red-500">*</span></span>
+                  <label className="block text-xs font-semibold text-[var(--text-secondary)] mb-1.5 flex items-center gap-1">
+                    <Navigation size={13} className="text-[var(--text-muted)]" />
+                    <span>{language === "bn" ? "৩. উপজেলা / থানা" : "3. Upazila / Thana"} <span className="text-[var(--color-brand-red)]">*</span></span>
                   </label>
                   <select
                     value={selectedUpazilaId}
                     onChange={(e) => handleUpazilaChange(e.target.value)}
                     required
-                    className="w-full px-3 py-2 rounded-lg bg-[var(--bg-main)] border border-[var(--border-subtle)] text-xs font-bold outline-none cursor-pointer focus:border-red-500"
+                    className="w-full min-h-[44px] px-3.5 rounded-xl bg-[var(--bg-main)] border border-[var(--border-subtle)] text-sm font-medium outline-none cursor-pointer focus:border-[var(--brand-primary)]"
                   >
                     {availableUpazilas.map((u) => (
                       <option key={u.id} value={u.id}>
@@ -521,11 +523,11 @@ export default function RegisterPage() {
                   </select>
                 </div>
 
-                {/* Free-Text Detailed Address (House, Road, Village, Area, Landmark) */}
+                {/* Free-Text Detailed Address */}
                 <div>
-                  <label className="block text-[11px] font-bold text-[var(--text-secondary)] mb-1 flex items-center gap-1">
-                    <Home size={12} className="text-[var(--text-muted)]" />
-                    <span>{language === "bn" ? "বিস্তারিত ঠিকানা (বাড়ি, রোড, গ্রাম, এলাকা বা ল্যান্ডমার্ক)" : "Detailed Address (House, Road, Village, Area)"}</span>
+                  <label className="block text-xs font-semibold text-[var(--text-secondary)] mb-1.5 flex items-center gap-1">
+                    <Home size={13} className="text-[var(--text-muted)]" />
+                    <span>{language === "bn" ? "বিস্তারিত ঠিকানা (বাড়ি, রোড, গ্রাম, এলাকা)" : "Detailed Address (House, Road, Area)"}</span>
                   </label>
                   <input
                     type="text"
@@ -536,38 +538,38 @@ export default function RegisterPage() {
                         ? "যেমন: বাড়ি নং ১২, রোড নং ৪, সেক্টর ৩, ফ্ল্যাট ৫বি..."
                         : "e.g. House 12, Road 4, Sector 3, Flat 5B..."
                     }
-                    className="w-full px-3 py-2 rounded-lg bg-[var(--bg-main)] border border-[var(--border-subtle)] text-xs font-medium outline-none focus:border-red-500"
+                    className="w-full min-h-[44px] px-3.5 rounded-xl bg-[var(--bg-main)] border border-[var(--border-subtle)] text-sm outline-none focus:border-[var(--brand-primary)]"
                   />
                 </div>
 
                 {/* Unified Dual-Role Service Indicator */}
-                <div className="p-3 rounded-xl bg-red-500/5 border border-red-500/15 flex items-center gap-2.5 text-left">
-                  <Sparkles size={16} className="text-red-500 shrink-0" />
-                  <p className="text-[11px] text-[var(--text-secondary)] leading-relaxed">
+                <div className="p-3.5 rounded-xl bg-[var(--brand-primary)]/5 border border-[var(--brand-primary)]/15 flex items-center gap-2.5 text-left">
+                  <Sparkles size={16} className="text-[var(--color-brand-red)] shrink-0" />
+                  <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
                     {language === "bn"
-                      ? "💡 আপনার একাউন্টে রক্তদান (Donor) এবং রক্ত আবেদন (Requester) উভয় সেবাই সার্বক্ষণিক সক্রিয় থাকবে।"
-                      : "💡 Your account automatically includes full access to both Blood Donor and Requester services."}
+                      ? "আপনার একাউন্টে রক্তদান (Donor) এবং রক্ত আবেদন (Requester) উভয় সেবাই সার্বক্ষণিক সক্রিয় থাকবে।"
+                      : "Your account automatically includes full access to both Blood Donor and Requester services."}
                   </p>
                 </div>
 
                 {/* Step 2 Back & Submit Buttons */}
-                <div className="flex items-center gap-2 pt-1">
+                <div className="flex items-center gap-2.5 pt-1">
                   <button
                     type="button"
                     onClick={() => {
                       setError(null);
                       setCurrentStep(1);
                     }}
-                    className="px-4 py-3 rounded-xl border border-[var(--border-subtle)] hover:bg-[var(--bg-main)] text-xs font-bold flex items-center justify-center gap-1.5 transition-all text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer"
+                    className="min-h-[44px] px-4 rounded-xl border border-[var(--border-strong)] hover:bg-[var(--bg-main)] text-xs sm:text-sm font-semibold flex items-center justify-center gap-1.5 transition-colors text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer"
                   >
-                    <ArrowLeft size={14} />
+                    <ArrowLeft size={15} />
                     <span>{language === "bn" ? "পূর্ববর্তী" : "Back"}</span>
                   </button>
 
                   <button
                     type="submit"
                     disabled={loading || isPasswordMismatch}
-                    className="flex-1 btn-emergency !py-3 text-xs font-bold flex items-center justify-center gap-2 disabled:opacity-50 transition-all shadow-md cursor-pointer"
+                    className="flex-1 min-h-[44px] rounded-xl bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-white text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 disabled:opacity-50 transition-colors cursor-pointer"
                   >
                     <UserPlus size={15} />
                     <span>
@@ -586,14 +588,14 @@ export default function RegisterPage() {
           </form>
 
           {/* Login & Home Link */}
-          <div className="pt-2 text-center border-t border-[var(--border-subtle)] space-y-2">
-            <div>
-              <span className="text-xs text-[var(--text-muted)]">
+          <div className="pt-3 text-center border-t border-[var(--border-subtle)] space-y-2">
+            <div className="text-xs sm:text-sm">
+              <span className="text-[var(--text-muted)]">
                 {language === "bn" ? "ইতিমধ্যে অ্যাকাউন্ট আছে? " : "Already registered? "}
               </span>
               <Link
                 href="/auth/login"
-                className="text-xs font-bold text-red-500 hover:text-red-400"
+                className="font-semibold text-[var(--color-brand-red)] hover:underline"
               >
                 {language === "bn" ? "লগইন করুন" : "Sign In"}
               </Link>
@@ -601,7 +603,7 @@ export default function RegisterPage() {
             <div>
               <Link
                 href="/"
-                className="inline-flex items-center justify-center gap-1.5 text-xs text-[var(--text-muted)] hover:text-red-500 transition-colors pt-1"
+                className="inline-flex items-center justify-center gap-1.5 text-xs text-[var(--text-muted)] hover:text-[var(--color-brand-red)] transition-colors pt-1"
               >
                 <Home size={13} />
                 <span>{language === "bn" ? "হোম পেজে ফিরে যান" : "Back to Home"}</span>
