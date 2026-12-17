@@ -70,53 +70,55 @@ export default function DashboardPage() {
   return (
     <div className="space-y-6">
       {/* Prominent Multi-Role Switcher Header */}
-      <div className="card-clinical p-5 sm:p-6 border-2 border-[var(--border-subtle)] bg-[var(--bg-surface)] shadow-xs space-y-4">
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-          <div>
-            <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-red-500/10 border border-red-500/20 text-red-600 dark:text-red-400 text-[10px] font-bold uppercase tracking-wider mb-1.5">
-              <Sparkles size={11} />
-              <span>{language === "bn" ? "ব্যবহারকারী মাল্টি-রোল কন্ট্রোল" : "DUAL-ROLE COMMAND CENTER"}</span>
+      <div className="rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] p-5 sm:p-6 space-y-5">
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div className="space-y-1.5">
+            <div className="flex items-center gap-2.5">
+              <span className="editorial-rule-crimson" aria-hidden="true" />
+              <span className="text-xs font-semibold uppercase tracking-wider text-[var(--brand-primary)]">
+                {language === "bn" ? "মাল্টি-রোল কন্ট্রোল" : "Multi-Role Control"}
+              </span>
             </div>
-            <h1 className="text-xl sm:text-2xl font-black text-[var(--text-primary)]">
+            <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-[var(--text-primary)]">
               {userName
-                ? language === "bn" ? `স্বাগতম, ${userName}!` : `Welcome, ${userName}!`
+                ? language === "bn" ? `স্বাগতম, ${userName}` : `Welcome, ${userName}`
                 : language === "bn" ? "ইউজার কমান্ড সেন্টার" : "User Command Center"}
             </h1>
-            <p className="text-xs text-[var(--text-secondary)] mt-0.5">
+            <p className="text-xs sm:text-sm text-[var(--text-secondary)] max-w-2xl">
               {language === "bn"
-                ? "একই একাউন্ট থেকে যেকোনো সময় রক্তদাতা এবং রক্তগ্রহীতা হিসেবে ভূমিকা পরিবর্তন করুন ও আলাদা ইতিহাস দেখুন।"
-                : "Seamlessly switch between Blood Donor and Blood Requester modes with independent activity ledgers."}
+                ? "একই একাউন্ট থেকে রক্তদাতা ও রক্তগ্রহীতা হিসেবে ভূমিকা পরিবর্তন করুন এবং আলাদা ইতিহাস দেখুন।"
+                : "Switch seamlessly between Blood Donor and Blood Requester modes with independent activity ledgers."}
             </p>
           </div>
 
           {/* Primary Role Switcher Toggle */}
-          <div className="inline-flex p-1 rounded-2xl bg-[var(--bg-main)] border border-[var(--border-subtle)] shadow-2xs self-start md:self-auto">
+          <div className="inline-flex flex-wrap items-center gap-1 p-1 rounded-xl bg-[var(--bg-main)] border border-[var(--border-subtle)] self-start lg:self-auto">
             {/* Donor Mode Tab */}
             <button
               type="button"
               onClick={() => handleRoleSwitch("donor")}
-              className={`px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center gap-2 ${
+              className={`min-h-[42px] px-4 sm:px-5 rounded-lg text-xs sm:text-sm font-semibold transition-colors flex items-center gap-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--brand-primary)] ${
                 activeTab === "donor"
-                  ? "bg-red-600 text-white shadow-md scale-102"
-                  : "text-[var(--text-secondary)] hover:text-red-500"
+                  ? "bg-[var(--brand-primary)] text-white"
+                  : "text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface)]"
               }`}
             >
               <Heart size={15} className={activeTab === "donor" ? "fill-current" : ""} />
-              <span>{language === "bn" ? "রক্তদাতা মোড (Donor)" : "Donor Mode"}</span>
+              <span>{language === "bn" ? "রক্তদাতা মোড" : "Donor Mode"}</span>
             </button>
 
             {/* Requester Mode Tab */}
             <button
               type="button"
               onClick={() => handleRoleSwitch("requester")}
-              className={`px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center gap-2 ${
+              className={`min-h-[42px] px-4 sm:px-5 rounded-lg text-xs sm:text-sm font-semibold transition-colors flex items-center gap-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--brand-primary)] ${
                 activeTab === "requester"
-                  ? "bg-red-600 text-white shadow-md scale-102"
-                  : "text-[var(--text-secondary)] hover:text-red-500"
+                  ? "bg-[var(--brand-primary)] text-white"
+                  : "text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface)]"
               }`}
             >
               <FileText size={15} />
-              <span>{language === "bn" ? "গ্রহীতা মোড (Requester)" : "Requester Mode"}</span>
+              <span>{language === "bn" ? "গ্রহীতা মোড" : "Requester Mode"}</span>
             </button>
 
             {/* Staff / Volunteer Tab if permitted */}
@@ -124,10 +126,10 @@ export default function DashboardPage() {
               <button
                 type="button"
                 onClick={() => handleRoleSwitch("volunteer")}
-                className={`px-3 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 ${
+                className={`min-h-[42px] px-3.5 rounded-lg text-xs sm:text-sm font-semibold transition-colors flex items-center gap-1.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600 ${
                   activeTab === "volunteer"
-                    ? "bg-emerald-600 text-white shadow-md"
-                    : "text-[var(--text-secondary)] hover:text-emerald-500"
+                    ? "bg-emerald-600 text-white"
+                    : "text-[var(--text-secondary)] hover:text-emerald-600 dark:hover:text-emerald-400 hover:bg-[var(--bg-surface)]"
                 }`}
               >
                 <ShieldCheck size={14} />
@@ -140,10 +142,10 @@ export default function DashboardPage() {
               <button
                 type="button"
                 onClick={() => handleRoleSwitch("admin")}
-                className={`px-3 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 ${
+                className={`min-h-[42px] px-3.5 rounded-lg text-xs sm:text-sm font-semibold transition-colors flex items-center gap-1.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-700 ${
                   activeTab === "admin"
-                    ? "bg-zinc-800 text-white shadow-md"
-                    : "text-[var(--text-secondary)] hover:text-zinc-400"
+                    ? "bg-zinc-800 dark:bg-zinc-700 text-white"
+                    : "text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface)]"
                 }`}
               >
                 <ShieldAlert size={14} />
@@ -154,9 +156,9 @@ export default function DashboardPage() {
         </div>
 
         {/* Informative Active State Ribbon with Quick-Switch Action */}
-        <div className="pt-2 border-t border-[var(--border-subtle)] flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
-          <div className="flex items-center gap-2 text-[var(--text-secondary)]">
-            <span className="w-2 h-2 rounded-full bg-emerald-500 animate-ping shrink-0" />
+        <div className="pt-3.5 border-t border-[var(--border-subtle)] flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs sm:text-sm">
+          <div className="flex items-center gap-2.5 text-[var(--text-secondary)]">
+            <span className="w-2 h-2 rounded-full bg-emerald-600 dark:bg-emerald-400 shrink-0" />
             <span>
               {activeTab === "donor"
                 ? language === "bn"
@@ -176,13 +178,13 @@ export default function DashboardPage() {
             <button
               type="button"
               onClick={() => handleRoleSwitch(activeTab === "donor" ? "requester" : "donor")}
-              className="inline-flex items-center gap-1.5 font-bold text-red-600 dark:text-red-400 hover:underline shrink-0"
+              className="min-h-[36px] inline-flex items-center gap-1.5 font-semibold text-[var(--brand-primary)] hover:underline shrink-0"
             >
-              <ArrowLeftRight size={12} />
+              <ArrowLeftRight size={13} />
               <span>
                 {activeTab === "donor"
-                  ? language === "bn" ? "গ্রহীতা মোডে যেতে ক্লিক করুন" : "Switch to Requester Mode"
-                  : language === "bn" ? "রক্তদাতা মোডে যেতে ক্লিক করুন" : "Switch to Donor Mode"}
+                  ? language === "bn" ? "গ্রহীতা মোডে যান" : "Switch to Requester"
+                  : language === "bn" ? "রক্তদাতা মোডে যান" : "Switch to Donor"}
               </span>
             </button>
           )}
