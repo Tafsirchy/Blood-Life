@@ -17,6 +17,7 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import Link from "next/link";
+import { ClinicalDialog } from "@/components/ui/ClinicalDialog";
 import { useEmergencyCountdown } from "@/lib/hooks/useEmergencyCountdown";
 import {
   getPersistentEmergencyDeadline,
@@ -182,135 +183,137 @@ export function EmergencyEntryModal() {
   if (!isOpen || !activeCase || countdown.isExpired) return null;
 
   return (
-    <div
-      role="dialog"
-      aria-modal="true"
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-md animate-in fade-in duration-200"
+    <ClinicalDialog
+      isOpen={isOpen}
+      onClose={handleDismiss}
+      size="lg"
+      ariaLabelledBy="emergency-alert-title"
+      backdropClassName="bg-black/75"
     >
-      <div className="relative w-full max-w-lg bg-white dark:bg-zinc-950 rounded-2xl border-2 border-red-600 shadow-2xl shadow-red-600/30 overflow-hidden animate-in zoom-in-95 duration-200">
-        {/* Urgent Header Tier Banner */}
-        <div className="bg-gradient-to-r from-red-600 via-red-600 to-rose-700 text-white px-5 py-3.5 flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <span className="flex h-3 w-3 relative">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-75" />
-              <span className="relative inline-flex rounded-full h-3 w-3 bg-white" />
+      {/* Urgent Header Tier Banner */}
+      <div className="bg-[var(--brand-primary)] text-white px-5 py-3 flex items-center justify-between gap-3">
+        <div className="flex items-center gap-2.5 min-w-0">
+          <AlertTriangle size={16} className="shrink-0" />
+          <span
+            id="emergency-alert-title"
+            className="text-xs sm:text-sm font-bold uppercase tracking-wider truncate"
+          >
+            {language === "bn" ? "লাইভ কোড-রেড ইমার্জেন্সি অ্যালার্ট" : "Live Code-Red Surgery Alert"}
+          </span>
+        </div>
+
+        <div className="flex items-center gap-1 shrink-0">
+          <button
+            onClick={handleToggleAudio}
+            type="button"
+            className="min-w-[40px] min-h-[40px] rounded-lg text-white/90 hover:text-white hover:bg-white/15 inline-flex items-center justify-center transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            aria-label={isAudioEnabled ? "Mute alert audio" : "Enable heartbeat chime"}
+            title={isAudioEnabled ? "Mute alert audio" : "Enable heartbeat chime"}
+          >
+            {isAudioEnabled ? <Volume2 size={17} /> : <VolumeX size={17} />}
+          </button>
+          <button
+            onClick={handleDismiss}
+            type="button"
+            className="min-w-[40px] min-h-[40px] -mr-1.5 rounded-lg text-white/90 hover:text-white hover:bg-white/15 inline-flex items-center justify-center transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            aria-label="Dismiss alert"
+          >
+            <X size={18} />
+          </button>
+        </div>
+      </div>
+
+      {/* Modal Body */}
+      <div className="p-5 sm:p-6 space-y-5">
+        {/* Top Countdown & Blood Group Highlight */}
+        <div className="flex items-center justify-between gap-4 p-4 rounded-xl bg-[var(--brand-primary)]/10 border border-[var(--brand-primary)]/25">
+          <div className="space-y-1">
+            <span className="text-xs font-semibold uppercase tracking-wider text-[var(--color-brand-red)] block">
+              {language === "bn" ? "অপারেশন বা ট্রান্সফিউশন বাকি" : "Surgical Deadline Remaining"}
             </span>
-            <span className="text-xs font-black uppercase tracking-wider">
-              {language === "bn" ? "🚨 লাইভ কোড-রেড ইমার্জেন্সি অ্যালার্ট" : "🚨 LIVE CODE-RED SURGERY ALERT"}
-            </span>
+            <div className="flex items-center gap-2 text-xl sm:text-2xl font-mono font-bold text-[var(--color-brand-red)]">
+              <Clock size={20} className="shrink-0" />
+              <span className="tabular-nums" suppressHydrationWarning>{countdown.formattedCountdown}</span>
+            </div>
           </div>
 
-          <div className="flex items-center gap-1.5">
+          <div className="flex flex-col items-center justify-center shrink-0 w-16 h-16 sm:w-20 sm:h-20 rounded-xl bg-[var(--brand-primary)] text-white border border-[var(--border-strong)]">
+            <span className="text-2xl sm:text-3xl font-mono font-bold leading-none">{activeCase.bloodGroup}</span>
+            <span className="text-xs font-semibold opacity-95 mt-1">
+              {activeCase.unitsNeeded} {language === "bn" ? "ব্যাগ" : "Unit(s)"}
+            </span>
+          </div>
+        </div>
+
+        {/* Patient & Hospital Info */}
+        <div className="space-y-2.5 text-xs sm:text-sm">
+          <div>
+            <span className="text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)] block">
+              {language === "bn" ? "রোগীর নাম ও ক্লিনিক্যাল অবস্থা" : "Patient & Clinical Condition"}
+            </span>
+            <h3 className="text-base sm:text-lg font-bold text-[var(--text-primary)] mt-0.5">
+              {activeCase.patientName}
+            </h3>
+            <p className="text-xs sm:text-sm text-[var(--color-brand-red)] font-semibold mt-0.5">
+              {activeCase.medicalReason}
+            </p>
+          </div>
+
+          <div className="pt-2.5 border-t border-[var(--border-subtle)] space-y-1.5">
+            <div className="flex items-start gap-2 text-[var(--text-primary)]">
+              <Building2 size={15} className="text-[var(--color-brand-red)] shrink-0 mt-0.5" />
+              <span className="font-semibold">{activeCase.hospital}</span>
+            </div>
+            <div className="flex items-center gap-2 text-[var(--text-secondary)] text-xs sm:text-sm">
+              <MapPin size={14} className="shrink-0" />
+              <span>{activeCase.district}, Bangladesh</span>
+            </div>
+          </div>
+        </div>
+
+        {/* Fulfillment Tracking Status */}
+        <div className="p-3.5 rounded-xl bg-[var(--bg-main)] border border-[var(--border-subtle)] text-xs sm:text-sm flex items-center justify-between">
+          <span className="text-[var(--text-secondary)] font-medium">
+            {language === "bn" ? "রক্ত পাওয়ার অগ্রগতি:" : "Fulfillment Progress:"}
+          </span>
+          <span className="font-mono font-bold tabular-nums text-[var(--text-primary)]">
+            {activeCase.pledgedUnits} / {activeCase.unitsNeeded}{" "}
+            <span className="font-sans">{language === "bn" ? "ব্যাগ নিশ্চিত" : "Bags Pledged"}</span>
+          </span>
+        </div>
+
+        {/* Action CTAs */}
+        <div className="space-y-2.5 pt-1">
+          <Link
+            href={`/requests/${activeCase.id}`}
+            onClick={() => setIsOpen(false)}
+            className="w-full min-h-[46px] px-4 rounded-xl bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-white font-semibold text-sm flex items-center justify-center gap-2 transition-colors"
+          >
+            <Droplet size={16} fill="currentColor" />
+            <span>{language === "bn" ? "আমি রক্ত দিতে প্রস্তুত" : "I Can Donate Blood (View Case)"}</span>
+            <ArrowRight size={16} />
+          </Link>
+
+          <div className="grid grid-cols-2 gap-2.5">
             <button
-              onClick={handleToggleAudio}
+              onClick={handleWhatsAppShare}
               type="button"
-              className="p-1 rounded-md text-white/80 hover:text-white hover:bg-white/10 transition-colors"
-              title={isAudioEnabled ? "Mute alert audio" : "Enable heartbeat chime"}
+              className="min-h-[44px] px-3 rounded-xl bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-700 dark:text-emerald-400 border border-emerald-500/30 font-semibold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition-colors"
             >
-              {isAudioEnabled ? <Volume2 size={16} /> : <VolumeX size={16} />}
+              <Share2 size={14} />
+              <span>{hasShared ? (language === "bn" ? "শেয়ার করা হয়েছে" : "Shared!") : (language === "bn" ? "হোয়াটসঅ্যাপে শেয়ার" : "WhatsApp Share")}</span>
             </button>
+
             <button
               onClick={handleDismiss}
               type="button"
-              className="p-1 rounded-md text-white/80 hover:text-white hover:bg-white/10 transition-colors"
-              aria-label="Dismiss alert"
+              className="min-h-[44px] px-3 rounded-xl bg-[var(--bg-main)] hover:bg-[var(--surface-card)] border border-[var(--border-subtle)] text-[var(--text-secondary)] font-semibold text-xs sm:text-sm transition-colors text-center"
             >
-              <X size={18} />
+              {language === "bn" ? "পরে সহযোগিতা করব" : "Dismiss For Now"}
             </button>
           </div>
         </div>
-
-        {/* Modal Body */}
-        <div className="p-5 sm:p-6 space-y-5">
-          {/* Top Countdown & Blood Group Highlight */}
-          <div className="flex items-center justify-between gap-4 p-4 rounded-xl bg-red-50/70 dark:bg-red-950/30 border border-red-200 dark:border-red-900/50">
-            <div className="space-y-1">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-red-600 dark:text-red-400 block">
-                {language === "bn" ? "অপারেশন বা ট্রান্সফিউশন বাকি:" : "SURGICAL DEADLINE REMAINING:"}
-              </span>
-              <div className="flex items-center gap-1.5 text-xl sm:text-2xl font-black text-red-600 dark:text-red-400">
-                <Clock size={20} className="animate-pulse shrink-0" />
-                <span className="tabular-nums" suppressHydrationWarning>{countdown.formattedCountdown}</span>
-              </div>
-            </div>
-
-            <div className="flex flex-col items-center justify-center shrink-0 w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-gradient-to-br from-red-600 to-rose-700 text-white shadow-lg shadow-red-600/30 border-2 border-white dark:border-zinc-900">
-              <span className="text-2xl sm:text-3xl font-black leading-none">{activeCase.bloodGroup}</span>
-              <span className="text-[9px] font-bold uppercase tracking-wider opacity-90 mt-0.5">
-                {activeCase.unitsNeeded} {language === "bn" ? "ব্যাগ" : "Unit(s)"}
-              </span>
-            </div>
-          </div>
-
-          {/* Patient & Hospital Info */}
-          <div className="space-y-2 text-xs sm:text-sm">
-            <div>
-              <span className="text-[10px] font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 block">
-                {language === "bn" ? "রোগীর নাম ও ক্লিনিক্যাল অবস্থা:" : "PATIENT & CLINICAL CONDITION:"}
-              </span>
-              <h3 className="text-base sm:text-lg font-black text-zinc-900 dark:text-zinc-100">
-                {activeCase.patientName}
-              </h3>
-              <p className="text-xs text-red-600 dark:text-red-400 font-semibold mt-0.5">
-                • {activeCase.medicalReason}
-              </p>
-            </div>
-
-            <div className="pt-2 border-t border-zinc-100 dark:border-zinc-800 space-y-1">
-              <div className="flex items-start gap-1.5 text-zinc-700 dark:text-zinc-300">
-                <Building2 size={14} className="text-red-500 shrink-0 mt-0.5" />
-                <span className="font-bold">{activeCase.hospital}</span>
-              </div>
-              <div className="flex items-center gap-1.5 text-zinc-500 dark:text-zinc-400 text-xs">
-                <MapPin size={13} className="shrink-0" />
-                <span>{activeCase.district}, Bangladesh</span>
-              </div>
-            </div>
-          </div>
-
-          {/* Fulfillment Tracking Status */}
-          <div className="p-3 rounded-lg bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-xs flex items-center justify-between">
-            <span className="text-zinc-600 dark:text-zinc-400 font-medium">
-              {language === "bn" ? "রক্ত পাওয়ার অগ্রগতি:" : "Fulfillment Progress:"}
-            </span>
-            <span className="font-extrabold text-zinc-900 dark:text-zinc-100">
-              {activeCase.pledgedUnits} / {activeCase.unitsNeeded} {language === "bn" ? "ব্যাগ নিশ্চিত" : "Bags Pledged"}
-            </span>
-          </div>
-
-          {/* Action CTAs */}
-          <div className="space-y-2 pt-1">
-            <Link
-              href={`/requests/${activeCase.id}`}
-              onClick={() => setIsOpen(false)}
-              className="w-full py-3 px-4 rounded-xl bg-red-600 hover:bg-red-700 text-white font-extrabold text-sm flex items-center justify-center gap-2 shadow-md shadow-red-600/30 transition-all active:scale-[0.98]"
-            >
-              <Droplet size={16} fill="currentColor" />
-              <span>{language === "bn" ? "আমি রক্ত দিতে প্রস্তুত (Commit to Donate)" : "I Can Donate Blood (View Case)"}</span>
-              <ArrowRight size={16} />
-            </Link>
-
-            <div className="grid grid-cols-2 gap-2">
-              <button
-                onClick={handleWhatsAppShare}
-                type="button"
-                className="py-2.5 px-3 rounded-xl bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-700 dark:text-emerald-400 border border-emerald-500/30 font-bold text-xs flex items-center justify-center gap-1.5 transition-colors"
-              >
-                <Share2 size={14} />
-                <span>{hasShared ? (language === "bn" ? "শেয়ার করা হয়েছে" : "Shared!") : (language === "bn" ? "হোয়াটসঅ্যাপে শেয়ার" : "WhatsApp Share")}</span>
-              </button>
-
-              <button
-                onClick={handleDismiss}
-                type="button"
-                className="py-2.5 px-3 rounded-xl bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-700 text-zinc-700 dark:text-zinc-300 font-bold text-xs transition-colors text-center"
-              >
-                {language === "bn" ? "পরে সহযোগিতা করব" : "Dismiss For Now"}
-              </button>
-            </div>
-          </div>
-        </div>
       </div>
-    </div>
+    </ClinicalDialog>
   );
 }
