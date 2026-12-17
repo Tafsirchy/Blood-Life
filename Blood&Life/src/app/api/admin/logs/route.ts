@@ -14,25 +14,29 @@ export async function GET(req: NextRequest) {
     const { searchParams } = new URL(req.url);
     const action = searchParams.get("action");
     const targetType = searchParams.get("targetType");
+    const severity = searchParams.get("severity");
     const page = Math.max(1, Number(searchParams.get("page")) || 1);
-    const limit = Math.min(100, Math.max(1, Number(searchParams.get("limit")) || 30));
+    const limit = Math.min(100, Math.max(1, Number(searchParams.get("limit")) || 40));
 
     const filter: Record<string, unknown> = {};
     if (action && action !== "all") filter.action = action;
     if (targetType && targetType !== "all") filter.targetType = targetType;
+    if (severity && severity !== "all") filter.severity = severity;
 
-    const [logs, total] = await Promise.all([
+    const [logs, total, criticalCount] = await Promise.all([
       AuditLog.find(filter)
         .sort({ createdAt: -1 })
         .skip((page - 1) * limit)
         .limit(limit)
         .lean(),
       AuditLog.countDocuments(filter),
+      AuditLog.countDocuments({ severity: "critical" }),
     ]);
 
     return NextResponse.json({
       logs,
       total,
+      criticalCount,
       page,
       totalPages: Math.max(1, Math.ceil(total / limit)),
     });
