@@ -2,7 +2,13 @@ import { NextRequest, NextResponse } from "next/server";
 import { connectDB } from "@/lib/db";
 import { User } from "@/models/User";
 import { AuditLog } from "@/models/AuditLog";
-import { getValidatedSession, SESSION_COOKIE_NAME } from "@/lib/auth/session";
+import {
+  getValidatedSession,
+  clearAuthCookies,
+  revokeAllUserRefreshTokens,
+} from "@/lib/auth/session";
+import { recordSecurityEvent } from "@/lib/security/securityMonitor";
+import { getClientIp } from "@/lib/security/rateLimiter";
 import { sanitizeText } from "@/lib/security/sanitize";
 import bcrypt from "bcryptjs";
 import { z } from "zod";
@@ -142,23 +148,27 @@ export async function DELETE(req: NextRequest) {
     }
 
     await User.findByIdAndDelete(session.userId);
+    await revokeAllUserRefreshTokens(session.userId);
 
-    await AuditLog.create({
+    await recordSecurityEvent({
       action: "ACCOUNT_DELETED",
+      severity: "warn",
       performedBy: session.userId,
       targetId: session.userId,
       targetType: "USER",
+      ipAddress: getClientIp(req),
+      userAgent: req.headers.get("user-agent") || "unknown",
       metadata: {
         email: user.email,
         role: user.role,
       },
-    }).catch(() => {});
+    });
 
     const response = NextResponse.json({
       success: true,
       message: "Your account has been permanently deleted.",
     });
-    response.cookies.delete(SESSION_COOKIE_NAME);
+    clearAuthCookies(response);
     return response;
   } catch {
     return NextResponse.json({ error: "Failed to delete account" }, { status: 500 });
