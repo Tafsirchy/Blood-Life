@@ -1,8 +1,12 @@
 import { NextRequest, NextResponse } from "next/server";
 import { connectDB } from "@/lib/db";
 import { User } from "@/models/User";
-import { getValidatedSession, SESSION_COOKIE_NAME } from "@/lib/auth/session";
-import { signSessionJWT } from "@/lib/auth/jwt";
+import {
+  getValidatedSession,
+  issueSessionTokens,
+  setAuthCookies,
+  revokeAllUserRefreshTokens,
+} from "@/lib/auth/session";
 import { sendTransactionalEmail } from "@/lib/notifications/email";
 import { buildPasswordChangeAlertEmailTemplate } from "@/lib/notifications/emailTemplates";
 import { checkRateLimit, getClientIp } from "@/lib/security/rateLimiter";
@@ -50,6 +54,8 @@ export async function POST(req: NextRequest) {
     user.tokenVersion = (user.tokenVersion || 0) + 1;
     await user.save();
 
+    await revokeAllUserRefreshTokens(String(user._id));
+
     const alertContent = buildPasswordChangeAlertEmailTemplate({
       name: user.name,
       timestamp: new Date().toLocaleString("en-GB", { timeZone: "Asia/Dhaka" }),
@@ -62,16 +68,12 @@ export async function POST(req: NextRequest) {
       text: alertContent.text,
     }).catch((e) => console.error("Password change alert email error:", e));
 
-    // Re-issue active session token with incremented tokenVersion so this device stays signed in
-    const freshToken = await signSessionJWT({
-      userId: String(user._id),
-      email: user.email,
-      name: user.name,
-      role: user.role,
-      bloodGroup: user.bloodGroup,
-      district: user.district,
-      isEmailVerified: user.isEmailVerified ?? true,
-      tokenVersion: user.tokenVersion,
+    // Re-issue fresh Access + Refresh tokens for current device while revoking all other devices
+    const tokens = await issueSessionTokens({
+      user,
+      twoFactorVerified: true,
+      ipAddress: getClientIp(req),
+      userAgent: req.headers.get("user-agent") || "unknown",
     });
 
     const response = NextResponse.json(
@@ -82,13 +84,7 @@ export async function POST(req: NextRequest) {
       { headers: NO_STORE }
     );
 
-    response.cookies.set(SESSION_COOKIE_NAME, freshToken, {
-      httpOnly: true,
-      secure: process.env.NODE_ENV === "production",
-      sameSite: "lax",
-      maxAge: 7 * 24 * 60 * 60,
-      path: "/",
-    });
+    setAuthCookies(response, tokens);
 
     return response;
   } catch (error) {
