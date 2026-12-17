@@ -1,8 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { connectDB } from "@/lib/db";
 import { User } from "@/models/User";
-import { signSessionJWT } from "@/lib/auth/jwt";
-import { SESSION_COOKIE_NAME } from "@/lib/auth/session";
+import { issueSessionTokens, setAuthCookies } from "@/lib/auth/session";
 import { sendTransactionalEmail } from "@/lib/notifications/email";
 import { buildWelcomeEmailTemplate } from "@/lib/notifications/emailTemplates";
 import { hashVerificationCode } from "@/lib/security/otp";
@@ -93,16 +92,12 @@ export async function POST(req: NextRequest) {
       text: welcomeContent.text,
     });
 
-    // Generate authenticated session JWT for immediate seamless sign-in
-    const sessionToken = await signSessionJWT({
-      userId: String(user._id),
-      email: user.email,
-      name: user.name,
-      role: user.role,
-      bloodGroup: user.bloodGroup,
-      district: user.district,
-      isEmailVerified: true,
-      tokenVersion: user.tokenVersion || 0,
+    // Issue short-lived Access JWT + rotating Refresh Token cookies
+    const tokens = await issueSessionTokens({
+      user,
+      twoFactorVerified: true,
+      ipAddress: ip,
+      userAgent: req.headers.get("user-agent") || "unknown",
     });
 
     const response = NextResponse.json(
@@ -115,18 +110,13 @@ export async function POST(req: NextRequest) {
           role: user.role,
           bloodGroup: user.bloodGroup,
           district: user.district,
+          twoFactorEnabled: Boolean(user.twoFactorEnabled),
         },
       },
       { headers: NO_STORE }
     );
 
-    response.cookies.set(SESSION_COOKIE_NAME, sessionToken, {
-      httpOnly: true,
-      secure: process.env.NODE_ENV === "production",
-      sameSite: "lax",
-      maxAge: 7 * 24 * 60 * 60,
-      path: "/",
-    });
+    setAuthCookies(response, tokens);
 
     return response;
   } catch (error) {
