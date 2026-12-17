@@ -31,9 +31,11 @@ interface AdminUser {
 interface AuditLogItem {
   _id: string;
   action: string;
+  severity?: "info" | "warn" | "critical";
   performedBy: string;
   targetId: string;
   targetType: string;
+  ipAddress?: string;
   createdAt: string;
   metadata?: Record<string, unknown>;
 }
@@ -45,6 +47,9 @@ export function AdminCommandCenter() {
   const [totalUsers, setTotalUsers] = useState(0);
   const [volunteerCount, setVolunteerCount] = useState(0);
   const [logs, setLogs] = useState<AuditLogItem[]>([]);
+  const [criticalCount, setCriticalCount] = useState(0);
+  const [severityFilter, setSeverityFilter] = useState("all");
+  const [actionFilter, setActionFilter] = useState("all");
   const [loading, setLoading] = useState(true);
   const [actionLoading, setActionLoading] = useState<string | null>(null);
   const [searchTerm, setSearchTerm] = useState("");
@@ -102,11 +107,18 @@ export function AdminCommandCenter() {
     }
   };
 
-  const loadLogs = async () => {
+  const loadLogs = async (overrideSeverity?: string, overrideAction?: string) => {
     try {
-      const res = await fetch("/api/admin/logs?limit=40");
+      const sev = overrideSeverity !== undefined ? overrideSeverity : severityFilter;
+      const act = overrideAction !== undefined ? overrideAction : actionFilter;
+      const params = new URLSearchParams({ limit: "40" });
+      if (sev !== "all") params.set("severity", sev);
+      if (act !== "all") params.set("action", act);
+
+      const res = await fetch(`/api/admin/logs?${params.toString()}`);
       const data = await res.json();
       if (data.logs) setLogs(data.logs);
+      if (typeof data.criticalCount === "number") setCriticalCount(data.criticalCount);
     } catch (e) {
       console.error("Failed to load audit logs:", e);
     }
@@ -118,7 +130,7 @@ export function AdminCommandCenter() {
 
   React.useEffect(() => {
     if (activeTab === "logs") loadLogs();
-  }, [activeTab]);
+  }, [activeTab, severityFilter, actionFilter]);
 
   const handleToggleStatus = async (userId: string) => {
     const target = users.find((u) => u.id === userId);
@@ -303,6 +315,11 @@ export function AdminCommandCenter() {
           >
             <FileClock size={14} />
             <span>{language === "bn" ? "সিকিউরিটি অডিট লগ" : "Audit Logs"}</span>
+            {criticalCount > 0 && (
+              <span className="ml-1 px-1.5 py-0.5 rounded-full bg-red-500 text-white text-[10px] font-black">
+                {criticalCount}
+              </span>
+            )}
           </button>
         </div>
 
@@ -442,30 +459,88 @@ export function AdminCommandCenter() {
         </div>
       ) : (
         <div className="card-clinical p-6 border border-[var(--border-subtle)] space-y-4">
-          <h3 className="text-base font-black text-[var(--text-primary)]">
-            {language === "bn" ? "সিস্টেম সিকিউরিটি ও অ্যাকশন অডিট লগ" : "Recent Security & CRUD Audit Logs"}
-          </h3>
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h3 className="text-base font-black text-[var(--text-primary)]">
+                {language === "bn" ? "সিস্টেম সিকিউরিটি ও অ্যাকশন অডিট লগ" : "Recent Security & CRUD Audit Logs"}
+              </h3>
+              <p className="text-[11px] text-[var(--text-muted)]">
+                {language === "bn"
+                  ? `মোট ক্রিটিক্যাল ইভেন্ট: ${criticalCount}`
+                  : `Critical security events recorded: ${criticalCount}`}
+              </p>
+            </div>
+            <div className="flex flex-wrap items-center gap-2">
+              <select
+                value={severityFilter}
+                onChange={(e) => setSeverityFilter(e.target.value)}
+                className="px-3 py-1.5 rounded-xl bg-[var(--bg-main)] border border-[var(--border-subtle)] text-xs font-bold outline-none"
+              >
+                <option value="all">{language === "bn" ? "সব মাত্রা" : "All Severities"}</option>
+                <option value="critical">Critical</option>
+                <option value="warn">Warn</option>
+                <option value="info">Info</option>
+              </select>
+              <select
+                value={actionFilter}
+                onChange={(e) => setActionFilter(e.target.value)}
+                className="px-3 py-1.5 rounded-xl bg-[var(--bg-main)] border border-[var(--border-subtle)] text-xs font-bold outline-none"
+              >
+                <option value="all">{language === "bn" ? "সব ইভেন্ট" : "All Actions"}</option>
+                <option value="TOKEN_REUSE_DETECTED">TOKEN_REUSE_DETECTED</option>
+                <option value="BRUTE_FORCE_BLOCKED">BRUTE_FORCE_BLOCKED</option>
+                <option value="LOGIN_FAILED">LOGIN_FAILED</option>
+                <option value="LOGIN_SUCCESS">LOGIN_SUCCESS</option>
+                <option value="TWO_FACTOR_ENABLED">TWO_FACTOR_ENABLED</option>
+                <option value="TWO_FACTOR_DISABLED">TWO_FACTOR_DISABLED</option>
+                <option value="ROLE_CHANGE">ROLE_CHANGE</option>
+                <option value="ACCOUNT_STATUS_CHANGE">ACCOUNT_STATUS_CHANGE</option>
+                <option value="FRAUD_REVIEWED">FRAUD_REVIEWED</option>
+                <option value="CONTACT_REVEAL">CONTACT_REVEAL</option>
+                <option value="DONATION_VERIFIED">DONATION_VERIFIED</option>
+                <option value="ADMIN_CREATE_USER">ADMIN_CREATE_USER</option>
+                <option value="ADMIN_DELETE_USER">ADMIN_DELETE_USER</option>
+              </select>
+            </div>
+          </div>
           <div className="space-y-2 max-h-96 overflow-y-auto">
             {logs.length === 0 ? (
               <p className="text-xs text-[var(--text-muted)] py-6 text-center">No audit logs recorded yet.</p>
             ) : (
-              logs.map((log) => (
-                <div
-                  key={log._id}
-                  className="p-3 rounded-xl bg-[var(--bg-main)] border border-[var(--border-subtle)] flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs"
-                >
-                  <div>
-                    <span className="px-2 py-0.5 rounded bg-red-500/10 text-red-500 font-mono font-bold text-[10px] mr-2">
-                      {log.action}
+              logs.map((log) => {
+                const sev = log.severity || "info";
+                const sevStyle =
+                  sev === "critical"
+                    ? "bg-red-600 text-white"
+                    : sev === "warn"
+                    ? "bg-amber-500/15 text-amber-500 border border-amber-500/30"
+                    : "bg-slate-500/15 text-slate-400";
+                return (
+                  <div
+                    key={log._id}
+                    className="p-3 rounded-xl bg-[var(--bg-main)] border border-[var(--border-subtle)] flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs"
+                  >
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <span className={`px-1.5 py-0.5 rounded font-mono font-black uppercase text-[9px] ${sevStyle}`}>
+                        {sev}
+                      </span>
+                      <span className="px-2 py-0.5 rounded bg-red-500/10 text-red-500 font-mono font-bold text-[10px]">
+                        {log.action}
+                      </span>
+                      <span className="font-bold text-[var(--text-primary)]">{log.targetType}</span>
+                      <span className="text-[var(--text-muted)] font-mono text-[11px]">#{log.targetId.slice(-6)}</span>
+                      {log.ipAddress && (
+                        <span className="text-[10px] font-mono text-[var(--text-muted)] bg-[var(--bg-surface)] px-1.5 py-0.5 rounded">
+                          IP: {log.ipAddress}
+                        </span>
+                      )}
+                    </div>
+                    <span className="text-[11px] text-[var(--text-muted)] shrink-0">
+                      {new Date(log.createdAt).toLocaleString()}
                     </span>
-                    <span className="font-bold text-[var(--text-primary)]">{log.targetType}</span>
-                    <span className="text-[var(--text-muted)] ml-1.5 font-mono text-[11px]">#{log.targetId.slice(-6)}</span>
                   </div>
-                  <span className="text-[11px] text-[var(--text-muted)]">
-                    {new Date(log.createdAt).toLocaleString()}
-                  </span>
-                </div>
-              ))
+                );
+              })
             )}
           </div>
         </div>
