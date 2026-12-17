@@ -87,23 +87,23 @@ function ResetPasswordForm() {
   };
 
   return (
-    <div className="card-clinical p-6 border-2 border-[var(--border-subtle)] space-y-4">
+    <div className="rounded-xl bg-[var(--bg-surface)] p-6 border border-[var(--border-strong)] space-y-4">
       {error && (
-        <div className="p-3 rounded-lg bg-red-500/10 border border-red-500/20 text-red-500 text-xs font-bold">
+        <div className="p-3 rounded-xl bg-[var(--brand-primary)]/10 border border-[var(--brand-primary)]/25 text-[var(--color-brand-red)] text-xs sm:text-sm font-semibold">
           {error}
         </div>
       )}
 
       {success ? (
         <div className="space-y-4 text-center py-4">
-          <div className="w-12 h-12 rounded-full bg-emerald-500/10 text-emerald-500 flex items-center justify-center mx-auto">
+          <div className="w-12 h-12 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 flex items-center justify-center mx-auto">
             <CheckCircle2 size={24} />
           </div>
-          <div className="space-y-1">
-            <h3 className="text-sm font-bold text-[var(--text-primary)]">
+          <div className="space-y-1.5">
+            <h3 className="text-base font-bold text-[var(--text-primary)]">
               {language === "bn" ? "পাসওয়ার্ড সফলভাবে পরিবর্তিত হয়েছে!" : "Password Reset Successfully!"}
             </h3>
-            <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
+            <p className="text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed">
               {language === "bn"
                 ? "আপনার সমস্ত পূর্ববর্তী সেশন বন্ধ করা হয়েছে। আপনাকে কয়েক সেকেন্ডের মধ্যে লগইন পেজে নিয়ে যাওয়া হচ্ছে..."
                 : "All prior sessions have been securely invalidated. Redirecting you to the sign-in page..."}
@@ -111,7 +111,7 @@ function ResetPasswordForm() {
           </div>
           <Link
             href="/auth/login"
-            className="inline-flex items-center justify-center gap-2 text-xs font-bold text-red-500 hover:text-red-400 pt-2"
+            className="min-h-[40px] inline-flex items-center justify-center gap-2 text-xs sm:text-sm font-semibold text-[var(--color-brand-red)] hover:underline pt-1"
           >
             <span>{language === "bn" ? "এখনই লগইন করুন" : "Sign In Now"}</span>
             <ArrowRight size={14} />
@@ -120,21 +120,21 @@ function ResetPasswordForm() {
       ) : (
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label className="block text-xs font-bold text-[var(--text-secondary)] mb-1">
+            <label className="block text-xs font-semibold text-[var(--text-secondary)] mb-1.5">
               {language === "bn" ? "নতুন পাসওয়ার্ড" : "New Password"}
             </label>
             <div className="relative">
-              <Lock size={16} className="absolute left-3 top-3 text-[var(--text-muted)]" />
+              <Lock size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[var(--text-muted)]" />
               <input
                 type="password"
                 required
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="••••••••"
-                className="w-full pl-9 pr-3 py-2.5 rounded-lg bg-[var(--bg-main)] border border-[var(--border-subtle)] text-xs font-medium outline-none focus:border-red-500"
+                className="w-full min-h-[44px] pl-10 pr-3.5 rounded-xl bg-[var(--bg-main)] border border-[var(--border-subtle)] text-sm text-[var(--text-primary)] outline-none focus:border-[var(--brand-primary)] transition-colors"
               />
             </div>
-            <span className="text-[10px] text-[var(--text-muted)] mt-1 block">
+            <span className="text-xs text-[var(--text-muted)] mt-1.5 block">
               {language === "bn"
                 ? "কমপক্ষে ৮ অক্ষর (অক্ষর ও সংখ্যা সংমিশ্রণ)"
                 : "Minimum 8 characters with letters & numbers"}
@@ -142,18 +142,18 @@ function ResetPasswordForm() {
           </div>
 
           <div>
-            <label className="block text-xs font-bold text-[var(--text-secondary)] mb-1">
+            <label className="block text-xs font-semibold text-[var(--text-secondary)] mb-1.5">
               {language === "bn" ? "পাসওয়ার্ড নিশ্চিত করুন" : "Confirm New Password"}
             </label>
             <div className="relative">
-              <ShieldCheck size={16} className="absolute left-3 top-3 text-[var(--text-muted)]" />
+              <ShieldCheck size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[var(--text-muted)]" />
               <input
                 type="password"
                 required
                 value={confirmPassword}
                 onChange={(e) => setConfirmPassword(e.target.value)}
                 placeholder="••••••••"
-                className="w-full pl-9 pr-3 py-2.5 rounded-lg bg-[var(--bg-main)] border border-[var(--border-subtle)] text-xs font-medium outline-none focus:border-red-500"
+                className="w-full min-h-[44px] pl-10 pr-3.5 rounded-xl bg-[var(--bg-main)] border border-[var(--border-subtle)] text-sm text-[var(--text-primary)] outline-none focus:border-[var(--brand-primary)] transition-colors"
               />
             </div>
           </div>
@@ -161,9 +161,9 @@ function ResetPasswordForm() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full btn-emergency !py-2.5 text-xs font-bold flex items-center justify-center gap-2"
+            className="w-full min-h-[44px] rounded-xl bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-white text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 transition-colors disabled:opacity-50"
           >
-            <Lock size={14} />
+            <Lock size={15} />
             <span>
               {loading
                 ? language === "bn"
@@ -190,10 +190,10 @@ export default function ResetPasswordPage() {
           <div className="flex justify-center">
             <BloodLagbeLogo size="lg" />
           </div>
-          <h1 className="text-xl sm:text-2xl font-black text-[var(--text-primary)]">
+          <h1 className="text-xl sm:text-2xl font-bold text-[var(--text-primary)] tracking-tight">
             {language === "bn" ? "নতুন পাসওয়ার্ড নির্ধারণ" : "Create New Password"}
           </h1>
-          <p className="text-xs text-[var(--text-secondary)]">
+          <p className="text-xs sm:text-sm text-[var(--text-secondary)]">
             {language === "bn"
               ? "একটি শক্তিশালী এবং নিরাপদ পাসওয়ার্ড নির্বাচন করুন।"
               : "Choose a strong, unique password to protect your account."}
@@ -202,7 +202,7 @@ export default function ResetPasswordPage() {
 
         <Suspense
           fallback={
-            <div className="card-clinical p-8 text-center text-xs text-[var(--text-muted)]">
+            <div className="rounded-xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] p-8 text-center text-sm text-[var(--text-muted)]">
               Loading recovery details...
             </div>
           }
