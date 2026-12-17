@@ -1,19 +1,34 @@
 import type { Metadata, Viewport } from "next";
 import { cookies } from "next/headers";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Plus_Jakarta_Sans, Newsreader, Hind_Siliguri, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/theme/ThemeProvider";
 import { LanguageProvider } from "@/lib/i18n/context";
 import { Language } from "@/lib/i18n/dictionaries";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const plusJakarta = Plus_Jakarta_Sans({
+  variable: "--font-jakarta",
   subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const newsreader = Newsreader({
+  variable: "--font-newsreader",
   subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  style: ["normal", "italic"],
+});
+
+const hindSiliguri = Hind_Siliguri({
+  variable: "--font-hind-siliguri",
+  subsets: ["bengali", "latin"],
+  weight: ["400", "500", "600", "700"],
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  variable: "--font-jetbrains",
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
 });
 
 export const viewport: Viewport = {
@@ -72,7 +87,11 @@ export default async function RootLayout({
   const initialLanguage: Language = savedLang === "en" || savedLang === "bn" ? savedLang : "bn";
 
   return (
-    <html lang={initialLanguage} suppressHydrationWarning className={`${geistSans.variable} ${geistMono.variable}`}>
+    <html
+      lang={initialLanguage}
+      suppressHydrationWarning
+      className={`${plusJakarta.variable} ${newsreader.variable} ${hindSiliguri.variable} ${jetbrainsMono.variable}`}
+    >
       <body className="min-h-screen flex flex-col font-sans transition-colors duration-200">
         <ThemeProvider>
           <LanguageProvider initialLanguage={initialLanguage}>
