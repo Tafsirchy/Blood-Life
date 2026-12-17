@@ -147,9 +147,9 @@ export default function RequestDetailContent({
   if (!request) {
     return (
       <div className="min-h-screen flex flex-col items-center justify-center bg-[var(--bg-main)] p-4 text-center">
-        <AlertCircle size={40} className="text-red-500 mb-3" />
+        <AlertCircle size={40} className="text-[var(--color-brand-red)] mb-3" />
         <h2 className="text-lg font-bold text-[var(--text-primary)]">Emergency Case Not Found</h2>
-        <Link href="/search" className="mt-4 px-4 py-2 rounded-xl bg-red-600 text-white text-xs font-bold">
+        <Link href="/search" className="mt-4 min-h-[44px] px-5 rounded-xl bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-white text-xs sm:text-sm font-semibold inline-flex items-center">
           Back to Feed
         </Link>
       </div>
@@ -164,28 +164,28 @@ export default function RequestDetailContent({
       <main className="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-10">
         <Link
           href="/search"
-          className="inline-flex items-center gap-1.5 text-xs font-bold text-[var(--text-muted)] hover:text-red-500 transition-colors mb-6"
+          className="min-h-[40px] inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[var(--text-muted)] hover:text-[var(--color-brand-red)] transition-colors mb-5"
         >
-          <ArrowLeft size={14} />
+          <ArrowLeft size={15} />
           <span>{language === "bn" ? "আবেদন তালিকায় ফিরে যান" : "Back to Emergency Feed"}</span>
         </Link>
 
-        <div className="p-6 sm:p-8 rounded-3xl border border-[var(--border-subtle)] bg-[var(--surface-card)] shadow-md space-y-6">
+        <div className="p-6 sm:p-8 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] space-y-6">
           {/* Header Card */}
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-6 border-b border-[var(--border-subtle)]">
             <div className="flex items-center gap-4">
-              <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-red-600 to-red-700 text-white font-black text-2xl flex items-center justify-center shadow-lg shadow-red-600/25 shrink-0">
+              <div className="w-16 h-16 rounded-xl bg-[var(--brand-primary)] text-white font-mono font-bold text-2xl flex items-center justify-center shrink-0">
                 {request.bloodGroup}
               </div>
-              <div>
-                <span className="text-[10px] font-bold uppercase tracking-wider text-red-500 block">
+              <div className="space-y-1">
+                <span className="text-xs font-semibold uppercase tracking-wider text-[var(--color-brand-red)] block">
                   {request.urgency.toUpperCase()} EMERGENCY CASE
                 </span>
-                <h1 className="text-xl sm:text-2xl font-black text-[var(--text-primary)]">
+                <h1 className="text-xl sm:text-2xl font-bold text-[var(--text-primary)]">
                   {request.recipientName}
                 </h1>
-                <div className="flex items-center gap-1.5 text-xs text-[var(--text-muted)] mt-1">
-                  <Hospital size={13} className="text-red-500 shrink-0" />
+                <div className="flex items-center gap-1.5 text-xs sm:text-sm text-[var(--text-secondary)]">
+                  <Hospital size={14} className="text-[var(--color-brand-red)] shrink-0" />
                   <span>{request.hospital} ({request.district}, {request.upazila})</span>
                 </div>
               </div>
@@ -194,17 +194,17 @@ export default function RequestDetailContent({
             <div className="flex flex-wrap items-center gap-2">
               <span
                 suppressHydrationWarning
-                className={`px-3 py-1 rounded-full text-xs font-bold uppercase flex items-center gap-1.5 border ${countdown.badgeClass}`}
+                className={`px-3 py-1 rounded-md text-xs font-semibold uppercase flex items-center gap-1.5 border ${countdown.badgeClass}`}
               >
-                <Clock size={12} className={countdown.isCodeRed ? "animate-pulse" : ""} />
-                <span className="tabular-nums" suppressHydrationWarning>
+                <Clock size={12} />
+                <span className="tabular-nums font-mono" suppressHydrationWarning>
                   {countdown.isExpired ? (language === "bn" ? "সময় শেষ" : "Expired") : countdown.formattedCountdown}
                 </span>
               </span>
-              <span className={`px-3 py-1 rounded-full text-xs font-bold uppercase ${
+              <span className={`px-3 py-1 rounded-md text-xs font-semibold uppercase ${
                 request.status === "pending"
-                  ? "bg-red-500/10 text-red-600 border border-red-500/20"
-                  : "bg-emerald-500/10 text-emerald-600 border border-emerald-500/20"
+                  ? "bg-[var(--brand-primary)]/10 text-[var(--color-brand-red)] border border-[var(--brand-primary)]/20"
+                  : "bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20"
               }`}>
                 {request.status}
               </span>
@@ -212,42 +212,42 @@ export default function RequestDetailContent({
           </div>
 
           {/* Details Grid */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-            <div className="p-3.5 rounded-xl bg-[var(--bg-main)] border border-[var(--border-subtle)]">
-              <span className="text-[10px] font-bold text-[var(--text-muted)] uppercase block mb-1">
+          <div className="grid grid-cols-2 sm:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-[var(--border-subtle)] rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-main)]">
+            <div className="p-4">
+              <span className="text-xs font-semibold text-[var(--text-muted)] block mb-1">
                 Units Needed
               </span>
-              <span className="text-base font-black text-[var(--text-primary)] block">
+              <span className="text-base font-mono font-bold text-[var(--text-primary)] block">
                 {request.unitsNeeded} Bag(s)
               </span>
-              <span className="text-[10.5px] font-semibold text-emerald-600 dark:text-emerald-400 block mt-0.5">
+              <span className="text-xs font-semibold text-emerald-600 dark:text-emerald-400 block mt-0.5">
                 {request.pledgedUnits || 0} / {request.unitsNeeded} Pledged
               </span>
             </div>
 
-            <div className="p-3.5 rounded-xl bg-[var(--bg-main)] border border-[var(--border-subtle)]">
-              <span className="text-[10px] font-bold text-[var(--text-muted)] uppercase block mb-1">
+            <div className="p-4">
+              <span className="text-xs font-semibold text-[var(--text-muted)] block mb-1">
                 Schedule Date
               </span>
-              <span className="text-xs sm:text-sm font-bold text-[var(--text-primary)]">
+              <span className="text-xs sm:text-sm font-semibold text-[var(--text-primary)]">
                 {request.scheduledDate}
               </span>
             </div>
 
-            <div className="p-3.5 rounded-xl bg-[var(--bg-main)] border border-[var(--border-subtle)]">
-              <span className="text-[10px] font-bold text-[var(--text-muted)] uppercase block mb-1">
+            <div className="p-4">
+              <span className="text-xs font-semibold text-[var(--text-muted)] block mb-1">
                 Required Time
               </span>
-              <span className="text-xs sm:text-sm font-bold text-[var(--text-primary)]">
+              <span className="text-xs sm:text-sm font-mono font-semibold text-[var(--text-primary)]">
                 {request.scheduledTime}
               </span>
             </div>
 
-            <div className="p-3.5 rounded-xl bg-[var(--bg-main)] border border-[var(--border-subtle)]">
-              <span className="text-[10px] font-bold text-[var(--text-muted)] uppercase block mb-1">
+            <div className="p-4">
+              <span className="text-xs font-semibold text-[var(--text-muted)] block mb-1">
                 Hospital Ward
               </span>
-              <span className="text-xs sm:text-sm font-bold text-[var(--text-primary)] truncate block">
+              <span className="text-xs sm:text-sm font-semibold text-[var(--text-primary)] truncate block">
                 {request.hospital}
               </span>
             </div>
@@ -255,21 +255,21 @@ export default function RequestDetailContent({
 
           {/* Message Context */}
           {request.message && (
-            <div className="p-4 rounded-2xl bg-[var(--bg-main)] border border-[var(--border-subtle)] text-xs text-[var(--text-secondary)] italic leading-relaxed">
-              "{request.message}"
+            <div className="p-4 rounded-xl bg-[var(--bg-main)] border border-[var(--border-subtle)] text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed">
+              {request.message}
             </div>
           )}
 
           {/* Feedback Messages */}
           {pledgeSuccess && (
-            <div className="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 text-xs font-bold flex items-center gap-2">
+            <div className="p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/25 text-emerald-700 dark:text-emerald-400 text-xs sm:text-sm font-semibold flex items-center gap-2">
               <CheckCircle2 size={18} className="shrink-0" />
               <span>{pledgeSuccess}</span>
             </div>
           )}
 
           {pledgeError && (
-            <div className="p-4 rounded-2xl bg-red-500/10 border border-red-500/20 text-red-600 text-xs font-bold flex items-center gap-2">
+            <div className="p-4 rounded-xl bg-[var(--brand-primary)]/10 border border-[var(--brand-primary)]/25 text-[var(--color-brand-red)] text-xs sm:text-sm font-semibold flex items-center gap-2">
               <AlertCircle size={18} className="shrink-0" />
               <span>{pledgeError}</span>
             </div>
@@ -280,7 +280,7 @@ export default function RequestDetailContent({
             <button
               onClick={handlePledge}
               disabled={pledging || request.status !== "pending"}
-              className="w-full sm:w-2/3 py-3.5 px-6 rounded-2xl bg-gradient-to-r from-red-600 to-red-700 hover:from-red-700 hover:to-red-800 text-white font-bold text-xs uppercase tracking-wider shadow-md shadow-red-600/25 flex items-center justify-center gap-2 disabled:opacity-50 transition-all"
+              className="w-full sm:w-2/3 min-h-[46px] px-6 rounded-xl bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-white font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 disabled:opacity-50 transition-colors"
             >
               <Heart size={16} />
               <span>{pledging ? "Pledging..." : "Commit to Donate Blood"}</span>
@@ -288,7 +288,7 @@ export default function RequestDetailContent({
 
             <a
               href={`tel:${request.requesterPhone}`}
-              className="w-full sm:w-1/3 py-3.5 px-6 rounded-2xl border border-[var(--border-subtle)] hover:border-red-500 bg-[var(--surface-card)] text-[var(--text-primary)] font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition-colors"
+              className="w-full sm:w-1/3 min-h-[46px] px-6 rounded-xl border border-[var(--border-strong)] hover:border-[var(--brand-primary)] bg-[var(--bg-main)] text-[var(--text-primary)] font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 transition-colors"
             >
               <Phone size={15} />
               <span>Call Requester</span>
