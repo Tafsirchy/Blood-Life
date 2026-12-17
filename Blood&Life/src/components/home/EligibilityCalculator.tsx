@@ -2,7 +2,8 @@
 
 import React, { useState } from "react";
 import { useLanguage } from "@/lib/i18n/context";
-import { Calculator, Calendar, Heart, ShieldCheck, AlertCircle, CheckCircle2 } from "lucide-react";
+import { AlertCircle, CheckCircle2, ArrowRight } from "lucide-react";
+import Link from "next/link";
 
 export function EligibilityCalculator() {
   const { language } = useLanguage();
@@ -11,9 +12,8 @@ export function EligibilityCalculator() {
   const [ageYears, setAgeYears] = useState<number>(24);
   const [hasTattooOrSurgery, setHasTattooOrSurgery] = useState<boolean>(false);
 
-  // Calculation logic
   const calculateEligibility = () => {
-    const minWeight = 48; // WHO / Red Crescent standard for Bangladesh
+    const minWeight = 48;
     const minAge = 18;
     const maxAge = 65;
 
@@ -43,8 +43,8 @@ export function EligibilityCalculator() {
       eligible = false;
       reasons.push(
         language === "bn"
-          ? "গত ৬ মাসের মধ্যে ট্যাটু বা বড় কোনো সার্জারি থাকলে রক্তদান করা যাবে না"
-          : "Tattoo, piercing, or major surgery within the last 6 months is a temporary deferral"
+          ? "গত ৬ মাসের মধ্যে ট্যাটু বা বড় কোনো সার্জারি থাকলে সাময়িক বিরতি প্রয়োজন"
+          : "Tattoo, piercing, or major surgery within the last 6 months requires temporary deferral"
       );
     }
 
@@ -66,153 +66,206 @@ export function EligibilityCalculator() {
         );
         reasons.push(
           language === "bn"
-            ? `রক্তদানের মধ্যে ৯০ দিনের বিরতি আবশ্যক। আরও ${daysRemaining} দিন পর (${nextEligibleDateString}) রক্তদান করতে পারবেন।`
-            : `A 90-day cooldown between donations is required. You can donate in ${daysRemaining} days (${nextEligibleDateString}).`
+            ? `৯০ দিনের বিরতি আবশ্যক। আরও ${daysRemaining} দিন পর (${nextEligibleDateString}) রক্তদান করতে পারবেন।`
+            : `A 90-day cooldown is required. Eligible again in ${daysRemaining} days (${nextEligibleDateString}).`
         );
       }
     }
 
-    return { eligible, reasons, nextEligibleDateString };
+    return { eligible, reasons };
   };
 
   const result = calculateEligibility();
 
-  return (
-    <section className="py-12 sm:py-16 border-b border-[var(--border-subtle)] bg-gradient-to-b from-white via-zinc-50/50 to-white dark:from-zinc-900/60 dark:via-zinc-950 dark:to-zinc-900/60 relative">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-          {/* Left Column: Context & Guidelines */}
-          <div className="lg:col-span-5 space-y-4">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 dark:text-emerald-400 text-[11px] font-bold uppercase tracking-wider shadow-2xs">
-              <ShieldCheck size={13} className="text-emerald-500" />
-              <span>{language === "bn" ? "নিরাপদ রক্তদান গাইড" : "SAFETY & ELIGIBILITY"}</span>
-            </div>
+  const whoStandards = [
+    {
+      labelEn: "Age Range",
+      labelBn: "বয়সের সীমা",
+      valEn: "18 – 65 Years",
+      valBn: "১৮ – ৬৫ বছর",
+    },
+    {
+      labelEn: "Minimum Weight",
+      labelBn: "ন্যূনতম ওজন",
+      valEn: "48 kg+",
+      valBn: "৪৮+ কেজি",
+    },
+    {
+      labelEn: "Hemoglobin Threshold",
+      labelBn: "হিমোগ্লোবিন মাত্রা",
+      valEn: "≥ 12.5 g/dL",
+      valBn: "≥ ১২.৫ g/dL",
+    },
+    {
+      labelEn: "Recovery Cooldown",
+      labelBn: "নিরাপদ বিরতি",
+      valEn: "90 Days",
+      valBn: "৯০ দিন",
+    },
+  ];
 
-            <h2 className="text-2xl sm:text-4xl font-black text-[var(--text-primary)] tracking-tight">
-              {language === "bn" ? "আপনি কি আজ রক্তদান করতে প্রস্তুত?" : "Are You Eligible to Donate Blood Today?"}
+  return (
+    <section className="py-12 sm:py-16 border-b border-[var(--border-subtle)] bg-[var(--bg-main)]">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+          {/* Left Column (5 cols): Editorial Guidelines + WHO Standard Ledger */}
+          <div className="lg:col-span-5 space-y-5">
+            <div className="editorial-rule-crimson" aria-hidden="true" />
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-[var(--text-primary)] tracking-tight leading-tight">
+              {language === "bn" ? "আপনি কি আজ রক্তদান করতে প্রস্তুত?" : "Are You Ready to Donate Today?"}
             </h2>
 
-            <p className="text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed">
+            <p className="text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed">
               {language === "bn"
-                ? "রক্তদাতার শারীরিক সুস্থতা আমাদের সর্বোচ্চ অগ্রাধিকার। রক্তদানের ৯০ দিনের বৈজ্ঞানিক বিরতি এবং মানসম্মত স্বাস্থ্য সূচক যাচাই করে নিন।"
-                : "Donor health and patient safety are our top priorities. Check your biological readiness and 90-day safe cooldown instantly."}
+                ? "রক্তদাতার শারীরিক সুস্থতা আমাদের সর্বোচ্চ অগ্রাধিকার। আন্তর্জাতিক স্বাস্থ্য মানদণ্ড অনুযায়ী তাৎক্ষণিক আপনার উপযুক্ততা যাচাই করুন।"
+                : "Donor health comes first. Verify your biological readiness against clinical WHO and Red Crescent benchmarks."}
             </p>
 
-            <div className="p-4 rounded-2xl bg-zinc-50 dark:bg-zinc-850 border border-zinc-200/80 dark:border-zinc-800 space-y-2 text-xs">
-              <div className="flex items-center gap-2 font-bold text-[var(--text-primary)]">
-                <ShieldCheck size={16} className="text-emerald-500" />
-                <span>{language === "bn" ? "আন্তর্জাতিক রক্তদান মানদণ্ড:" : "Standard WHO Guidelines:"}</span>
+            {/* Clean Typographic Reference Ledger (no nested card inside a card) */}
+            <div className="pt-2">
+              <div className="text-xs font-bold uppercase tracking-wider text-[var(--text-muted)] pb-2">
+                {language === "bn" ? "WHO ও মেডিকেল মানদণ্ড" : "Clinical Reference Standards"}
               </div>
-              <ul className="space-y-1.5 text-[var(--text-secondary)] pl-5 list-disc font-medium">
-                <li>{language === "bn" ? "পুরুষ ও নারী উভয়ের ক্ষেত্রে ৯০ দিনের বিরতি" : "90-day interval between donations"}</li>
-                <li>{language === "bn" ? "হিমোগ্লোবিন লেভেল ন্যূনতম ১২.৫ g/dL" : "Minimum hemoglobin 12.5 g/dL"}</li>
-                <li>{language === "bn" ? "শরীরের ওজন ন্যূনতম ৪৮ কেজি" : "Minimum weight of 48 kg"}</li>
-              </ul>
+              <dl className="border-y border-[var(--border-subtle)] divide-y divide-[var(--border-subtle)]">
+                {whoStandards.map((item) => (
+                  <div key={item.labelEn} className="py-3 flex items-center justify-between text-sm">
+                    <dt className="font-medium text-[var(--text-secondary)]">
+                      {language === "bn" ? item.labelBn : item.labelEn}
+                    </dt>
+                    <dd className={`${language === "en" ? "font-mono" : "font-sans"} font-bold text-[var(--text-primary)] tabular-nums`}>
+                      {language === "bn" ? item.valBn : item.valEn}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
             </div>
           </div>
 
-          {/* Right Column: Interactive Calculator Box */}
+          {/* Right Column (7 cols): Interactive Diagnostic Form */}
           <div className="lg:col-span-7">
-            <div className="bg-white dark:bg-zinc-900 rounded-3xl p-6 sm:p-8 border border-zinc-200/90 dark:border-zinc-800 shadow-md space-y-5">
+            <div className="rounded-xl bg-[var(--bg-surface)] p-6 sm:p-8 border border-[var(--border-subtle)] space-y-5">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                {/* Age Input */}
                 <div>
-                  <label className="block text-xs font-bold text-[var(--text-secondary)] mb-1">
+                  <label
+                    htmlFor="eligibility-age"
+                    className="block text-xs sm:text-sm font-bold text-[var(--text-secondary)] mb-1.5"
+                  >
                     {language === "bn" ? "আপনার বয়স (বছর)" : "Your Age (Years)"}
                   </label>
                   <input
+                    id="eligibility-age"
                     type="number"
                     min={15}
                     max={80}
                     value={ageYears}
                     onChange={(e) => setAgeYears(Number(e.target.value))}
-                    className="w-full px-3 py-2 rounded-lg bg-[var(--bg-main)] border border-[var(--border-subtle)] text-sm font-bold focus:border-red-500 outline-none"
+                    className="w-full min-h-[46px] px-3.5 py-2.5 rounded-lg bg-[var(--bg-main)] border border-[var(--border-subtle)] font-mono text-base font-bold text-[var(--text-primary)] focus:border-[#c8102e] outline-none"
                   />
                 </div>
 
-                {/* Weight Input */}
                 <div>
-                  <label className="block text-xs font-bold text-[var(--text-secondary)] mb-1">
+                  <label
+                    htmlFor="eligibility-weight"
+                    className="block text-xs sm:text-sm font-bold text-[var(--text-secondary)] mb-1.5"
+                  >
                     {language === "bn" ? "শারীরিক ওজন (কেজি)" : "Body Weight (kg)"}
                   </label>
                   <input
+                    id="eligibility-weight"
                     type="number"
                     min={35}
                     max={150}
                     value={weightKg}
                     onChange={(e) => setWeightKg(Number(e.target.value))}
-                    className="w-full px-3 py-2 rounded-lg bg-[var(--bg-main)] border border-[var(--border-subtle)] text-sm font-bold focus:border-red-500 outline-none"
+                    className="w-full min-h-[46px] px-3.5 py-2.5 rounded-lg bg-[var(--bg-main)] border border-[var(--border-subtle)] font-mono text-base font-bold text-[var(--text-primary)] focus:border-[#c8102e] outline-none"
                   />
                 </div>
               </div>
 
-              {/* Last Donation Date */}
               <div>
-                <label className="block text-xs font-bold text-[var(--text-secondary)] mb-1">
-                  {language === "bn" ? "সর্বশেষ রক্তদানের তারিখ (যদি পূর্বে দিয়ে থাকেন)" : "Last Donation Date (if applicable)"}
+                <label
+                  htmlFor="eligibility-last-donation"
+                  className="block text-xs sm:text-sm font-bold text-[var(--text-secondary)] mb-1.5"
+                >
+                  {language === "bn"
+                    ? "সর্বশেষ রক্তদানের তারিখ (যদি পূর্বে দিয়ে থাকেন)"
+                    : "Last Donation Date (leave blank if first time)"}
                 </label>
                 <input
+                  id="eligibility-last-donation"
                   type="date"
                   value={lastDonationDate}
                   onChange={(e) => setLastDonationDate(e.target.value)}
-                  className="w-full px-3 py-2 rounded-lg bg-[var(--bg-main)] border border-[var(--border-subtle)] text-sm font-bold focus:border-red-500 outline-none"
+                  className="w-full min-h-[46px] px-3.5 py-2.5 rounded-lg bg-[var(--bg-main)] border border-[var(--border-subtle)] font-mono text-base font-bold text-[var(--text-primary)] focus:border-[#c8102e] outline-none"
                 />
               </div>
 
-              {/* Tattoo / Surgery Toggle */}
-              <label className="flex items-center gap-3 cursor-pointer p-3 rounded-lg bg-[var(--bg-main)] border border-[var(--border-subtle)]">
+              <label className="flex items-start sm:items-center gap-3 cursor-pointer p-3.5 rounded-lg bg-[var(--bg-main)] border border-[var(--border-subtle)] hover:border-[var(--border-strong)] transition-colors">
                 <input
                   type="checkbox"
                   checked={hasTattooOrSurgery}
                   onChange={(e) => setHasTattooOrSurgery(e.target.checked)}
-                  className="w-4 h-4 rounded text-red-600 focus:ring-red-500 border-gray-300"
+                  className="w-4 h-4 mt-1 sm:mt-0 rounded accent-[#c8102e] shrink-0"
                 />
-                <span className="text-xs text-[var(--text-secondary)] font-medium">
+                <span className="text-xs sm:text-sm text-[var(--text-secondary)] font-medium leading-snug">
                   {language === "bn"
-                    ? "গত ৬ মাসে কি কোনো ট্যাটু, পাইয়ার্সিং বা বড় ধরনের অপারেশন করিয়েছেন?"
-                    : "Have you had a tattoo, piercing, or major surgical operation in the last 6 months?"}
+                    ? "গত ৬ মাসে কোনো ট্যাটু, পাইয়ার্সিং বা বড় ধরনের সার্জারি করিয়েছেন?"
+                    : "Had a tattoo, piercing, or major surgical procedure in the last 6 months?"}
                 </span>
               </label>
 
-              {/* Live Eligibility Result Display */}
+              {/* Diagnostic Result */}
               <div
-                className={`p-4 rounded-xl border flex items-start gap-3 transition-colors ${
+                aria-live="polite"
+                className={`p-4 sm:p-5 rounded-lg border flex flex-col sm:flex-row sm:items-center justify-between gap-4 transition-colors ${
                   result.eligible
-                    ? "bg-emerald-500/10 border-emerald-500/30 text-emerald-700 dark:text-emerald-300"
-                    : "bg-amber-500/10 border-amber-500/30 text-amber-700 dark:text-amber-300"
+                    ? "bg-emerald-500/8 border-emerald-600/30 text-emerald-900 dark:text-emerald-200"
+                    : "bg-amber-500/8 border-amber-600/30 text-amber-900 dark:text-amber-200"
                 }`}
               >
-                {result.eligible ? (
-                  <CheckCircle2 size={20} className="shrink-0 text-emerald-500 mt-0.5" />
-                ) : (
-                  <AlertCircle size={20} className="shrink-0 text-amber-500 mt-0.5" />
-                )}
-
-                <div className="space-y-1">
-                  <h4 className="text-sm font-black">
-                    {result.eligible
-                      ? language === "bn"
-                        ? "অভিনন্দন! আপনি রক্তদানের জন্য সম্পূর্ণ উপযুক্ত।"
-                        : "Ready to Donate! You meet all health criteria."
-                      : language === "bn"
-                      ? "সাময়িক বিরতি বা পর্যবেক্ষণ প্রয়োজন"
-                      : "Temporary Deferral or Attention Needed"}
-                  </h4>
-
+                <div className="flex items-start gap-3">
                   {result.eligible ? (
-                    <p className="text-xs font-medium">
-                      {language === "bn"
-                        ? "আপনার এক ব্যাগ রক্ত ৩ জন মুমূর্ষু রোগীর জীবন বাঁচাতে পারে। এখুনি রক্তদাতা হিসেবে যুক্ত হন।"
-                        : "One unit of your blood can save up to three lives. Search for urgent cases or register as a hero."}
-                    </p>
+                    <CheckCircle2 size={20} className="shrink-0 text-[#047857] dark:text-[#34d399] mt-0.5" aria-hidden="true" />
                   ) : (
-                    <ul className="text-xs list-disc pl-4 space-y-1 font-medium">
-                      {result.reasons.map((reason, i) => (
-                        <li key={i}>{reason}</li>
-                      ))}
-                    </ul>
+                    <AlertCircle size={20} className="shrink-0 text-[#b45309] dark:text-[#fbbf24] mt-0.5" aria-hidden="true" />
                   )}
+
+                  <div className="space-y-1">
+                    <h3 className="text-sm sm:text-base font-extrabold">
+                      {result.eligible
+                        ? language === "bn"
+                          ? "অভিনন্দন! আপনি রক্তদানের জন্য সম্পূর্ণ উপযুক্ত।"
+                          : "Eligible to Donate — All WHO Criteria Met"
+                        : language === "bn"
+                        ? "সাময়িক বিরতি বা পর্যবেক্ষণ প্রয়োজন"
+                        : "Temporary Deferral Applies"}
+                    </h3>
+
+                    {result.eligible ? (
+                      <p className="text-xs sm:text-sm font-medium opacity-90">
+                        {language === "bn"
+                          ? "আপনার এক ব্যাগ রক্ত ৩ জন মুমূর্ষু রোগীর জীবন বাঁচাতে পারে।"
+                          : "One 450ml donation can help save up to three hospital patients."}
+                      </p>
+                    ) : (
+                      <ul className="text-xs sm:text-sm list-disc pl-4 space-y-1 font-medium opacity-90">
+                        {result.reasons.map((reason, i) => (
+                          <li key={i}>{reason}</li>
+                        ))}
+                      </ul>
+                    )}
+                  </div>
                 </div>
+
+                {result.eligible && (
+                  <Link
+                    href="/donate"
+                    className="min-h-[42px] px-4 py-2 rounded-lg bg-[#047857] hover:bg-[#065f46] text-white text-xs sm:text-sm font-bold inline-flex items-center gap-1.5 shrink-0 transition-colors self-start sm:self-center"
+                  >
+                    <span>{language === "bn" ? "রক্তদাতা হোন" : "Register Now"}</span>
+                    <ArrowRight size={14} aria-hidden="true" />
+                  </Link>
+                )}
               </div>
             </div>
           </div>
