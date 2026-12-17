@@ -24,6 +24,7 @@ import {
 import Link from "next/link";
 import { getDonorTier, getNextTierProgress } from "@/lib/badges";
 import { ProfessionalCertificate } from "@/components/certificate/ProfessionalCertificate";
+import { ClinicalDialog, ClinicalDialogClose } from "@/components/ui/ClinicalDialog";
 
 interface TransfusionRecord {
   id: string;
@@ -279,16 +280,16 @@ export function DonorCockpit() {
       {/* Top Hero Cards: 90-Day Cooldown Dial + Lifetime Impact */}
       <div className="grid grid-cols-1 md:grid-cols-12 gap-6">
         {/* Cooldown Circular Dial (6 cols) */}
-        <div className="md:col-span-6 card-clinical p-6 flex flex-col sm:flex-row items-center gap-6 justify-between border-2 border-amber-500/30">
+        <div className="md:col-span-6 rounded-xl bg-[var(--bg-surface)] p-6 flex flex-col sm:flex-row items-center gap-6 justify-between border border-[var(--border-strong)]">
           <div className="space-y-2 text-center sm:text-left">
-            <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-500/10 border border-amber-500/20 text-amber-500 text-[10px] font-bold uppercase tracking-wider">
-              <Clock size={11} className={remainingDays > 0 ? "animate-spin" : ""} />
-              <span>{language === "bn" ? "স্বাস্থ্য বিরতি প্রটোকল" : "SAFE COOLDOWN ENGINE"}</span>
+            <div className="inline-flex items-center gap-1.5 text-amber-700 dark:text-amber-400 text-xs font-semibold uppercase tracking-wider">
+              <Clock size={13} />
+              <span>{language === "bn" ? "স্বাস্থ্য বিরতি প্রটোকল" : "Safe Cooldown Engine"}</span>
             </div>
-            <h3 className="text-lg font-black text-[var(--text-primary)]">
+            <h3 className="text-lg sm:text-xl font-bold text-[var(--text-primary)]">
               {language === "bn" ? "৯০ দিনের বৈজ্ঞানিক বিরতি" : "90-Day Biological Cooldown"}
             </h3>
-            <p className="text-xs text-[var(--text-secondary)] leading-relaxed max-w-xs">
+            <p className="text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed max-w-xs">
               {remainingDays > 0
                 ? language === "bn"
                   ? `আপনার শরীরের হিমোগ্লোবিন ও আয়রন সম্পূর্ণ স্বাভাবিক হতে আর ${remainingDays} দিন বাকি।`
@@ -297,8 +298,8 @@ export function DonorCockpit() {
                 ? "আপনি শারীরিক ও ক্লিনিক্যালি সম্পূর্ণ সুস্থ এবং রক্তদানের জন্য প্রস্তুত!"
                 : "You have completed the cooldown and are medically eligible to donate blood today!"}
             </p>
-            <div className="pt-2 text-xs font-bold text-amber-500 flex items-center gap-1.5">
-              <ShieldCheck size={14} />
+            <div className="pt-1.5 text-xs sm:text-sm font-semibold text-amber-700 dark:text-amber-400 flex items-center justify-center sm:justify-start gap-1.5">
+              <ShieldCheck size={15} />
               <span>{language === "bn" ? `পরবর্তী রক্তদান: ${nextEligibleDate}` : `Next Eligible: ${nextEligibleDate}`}</span>
             </div>
           </div>
@@ -327,49 +328,49 @@ export function DonorCockpit() {
               />
             </svg>
             <div className="absolute flex flex-col items-center justify-center text-center">
-              <span className="text-2xl font-black text-[var(--text-primary)]">
+              <span className="text-2xl font-mono font-bold tabular-nums text-[var(--text-primary)]">
                 {remainingDays > 0 ? `${remainingDays}d` : "READY"}
               </span>
-              <span className="text-[10px] font-bold text-[var(--text-muted)] uppercase">
-                {remainingDays > 0 ? (language === "bn" ? "বাকি আছে" : "remaining") : (language === "bn" ? "প্রস্তুত" : "Eligible")}
+              <span className="text-xs font-semibold text-[var(--text-muted)] uppercase">
+                {remainingDays > 0 ? (language === "bn" ? "বাকি" : "remaining") : (language === "bn" ? "প্রস্তুত" : "Eligible")}
               </span>
             </div>
           </div>
         </div>
 
         {/* Lifetime Impact Statistics (6 cols) */}
-        <div className="md:col-span-6 card-clinical p-6 flex flex-col justify-between border-2 border-red-500/30">
+        <div className="md:col-span-6 rounded-xl bg-[var(--bg-surface)] p-6 flex flex-col justify-between border border-[var(--border-strong)] space-y-5">
           <div>
-            <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-red-500/10 border border-red-500/20 text-red-500 text-[10px] font-bold uppercase tracking-wider mb-2">
-              <Award size={12} />
-              <span>{language === "bn" ? "লাইফ সেভার অনার রোল" : "DONOR HONOR ROLL"}</span>
+            <div className="flex items-center gap-2 text-[var(--brand-primary)] text-xs font-semibold uppercase tracking-wider mb-1.5">
+              <Award size={14} />
+              <span>{language === "bn" ? "লাইফ সেভার অনার রোল" : "Donor Honor Roll"}</span>
             </div>
-            <h3 className="text-lg font-black text-[var(--text-primary)] mb-1">
+            <h3 className="text-lg sm:text-xl font-bold text-[var(--text-primary)] mb-1">
               {language === "bn" ? "আপনার রক্তদান ও জীবনরক্ষার পরিসংখ্যান" : "Your Lifetime Blood Impact"}
             </h3>
-            <p className="text-xs text-[var(--text-secondary)]">
+            <p className="text-xs sm:text-sm text-[var(--text-secondary)]">
               {language === "bn"
                 ? `স্বেচ্ছায় রক্তদানে আপনার অবদানে সরাসরি রক্ষা পেয়েছে ${livesSaved} জন মুমূর্ষু রোগীর অমূল্য জীবন।`
                 : `Your voluntary donations have directly helped preserve the lives of ${livesSaved} critical surgery patients.`}
             </p>
           </div>
 
-          <div className="grid grid-cols-3 gap-3 pt-4 border-t border-[var(--border-subtle)]">
-            <div className="p-2.5 rounded-xl bg-[var(--bg-main)] text-center">
-              <span className="text-xl font-black text-red-500 block">{totalDonations}</span>
-              <span className="text-[10px] font-bold text-[var(--text-muted)]">
+          <div className="grid grid-cols-3 divide-x divide-[var(--border-subtle)] rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-main)]">
+            <div className="p-3 text-center">
+              <span className="text-xl sm:text-2xl font-mono font-bold tabular-nums text-[var(--brand-primary)] block">{totalDonations}</span>
+              <span className="text-xs font-medium text-[var(--text-muted)]">
                 {language === "bn" ? "বার রক্তদান" : "Donations"}
               </span>
             </div>
-            <div className="p-2.5 rounded-xl bg-[var(--bg-main)] text-center">
-              <span className="text-xl font-black text-emerald-500 block">{livesSaved}</span>
-              <span className="text-[10px] font-bold text-[var(--text-muted)]">
+            <div className="p-3 text-center">
+              <span className="text-xl sm:text-2xl font-mono font-bold tabular-nums text-emerald-600 dark:text-emerald-400 block">{livesSaved}</span>
+              <span className="text-xs font-medium text-[var(--text-muted)]">
                 {language === "bn" ? "জীবন রক্ষা" : "Lives Saved"}
               </span>
             </div>
-            <div className="p-2.5 rounded-xl bg-[var(--bg-main)] text-center">
-              <span className="text-xl font-black text-blue-500 block">{userProfile?.bloodGroup || "O+"}</span>
-              <span className="text-[10px] font-bold text-[var(--text-muted)]">
+            <div className="p-3 text-center">
+              <span className="text-xl sm:text-2xl font-mono font-bold text-blue-600 dark:text-blue-400 block">{userProfile?.bloodGroup || "O+"}</span>
+              <span className="text-xs font-medium text-[var(--text-muted)]">
                 {language === "bn" ? "ব্লাড গ্রুপ" : "Blood Group"}
               </span>
             </div>
@@ -378,21 +379,21 @@ export function DonorCockpit() {
       </div>
 
       {/* Milestone Tier & Digital Membership Banner */}
-      <div className="card-clinical p-5 sm:p-6 border-2 border-amber-500/30 bg-linear-to-r from-amber-500/5 via-[var(--bg-surface)] to-red-500/5 flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="rounded-xl p-5 sm:p-6 border border-[var(--border-subtle)] bg-[var(--bg-surface)] flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div className="flex items-center gap-4">
-          <div className="w-12 h-12 rounded-2xl bg-amber-500/20 text-amber-500 border border-amber-500/30 flex items-center justify-center shrink-0 shadow-md">
-            <Sparkles size={24} />
+          <div className="w-12 h-12 rounded-xl bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/25 flex items-center justify-center shrink-0">
+            <Sparkles size={22} />
           </div>
           <div>
             <div className="flex flex-wrap items-center gap-2">
-              <span className="text-xs font-black uppercase tracking-wider text-[var(--text-muted)]">
-                {language === "bn" ? "বর্তমান সম্মাননা টায়ার:" : "CURRENT MILESTONE TIER:"}
+              <span className="text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
+                {language === "bn" ? "বর্তমান সম্মাননা টায়ার:" : "Current Milestone Tier:"}
               </span>
-              <span className="px-2.5 py-0.5 rounded-full text-xs font-black bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/30">
+              <span className="px-2.5 py-0.5 rounded-md text-xs font-bold bg-amber-500/15 text-amber-700 dark:text-amber-400 border border-amber-500/30">
                 {currentTier?.nameBn || (language === "bn" ? "১ম রক্তদান সম্পন্ন করুন" : "Donate 1 Time to Unlock")}
               </span>
             </div>
-            <p className="text-xs text-[var(--text-secondary)] mt-1 leading-relaxed">
+            <p className="text-xs sm:text-sm text-[var(--text-secondary)] mt-1 leading-relaxed">
               {tierProgress.nextTier ? (
                 language === "bn"
                   ? `পরবর্তী সম্মাননা টায়ার (${tierProgress.nextTier.nameBn}) আনলক করতে আর মাত্র ${tierProgress.donationsRemaining}টি রক্তদান প্রয়োজন।`
@@ -418,21 +419,21 @@ export function DonorCockpit() {
       </div>
 
       {/* Donor Tabs: Donation History vs Active Pledges */}
-      <div className="card-clinical p-6 border border-[var(--border-subtle)] space-y-5">
+      <div className="rounded-xl bg-[var(--bg-surface)] p-5 sm:p-6 border border-[var(--border-subtle)] space-y-5">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[var(--border-subtle)] pb-4">
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <button
               type="button"
               onClick={() => setActiveSubTab("history")}
-              className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 ${
+              className={`min-h-[42px] px-4 rounded-xl text-xs sm:text-sm font-semibold transition-colors flex items-center gap-2 ${
                 activeSubTab === "history"
-                  ? "bg-red-600 text-white shadow-xs"
-                  : "bg-[var(--bg-main)] text-[var(--text-secondary)] hover:text-red-500 border border-[var(--border-subtle)]"
+                  ? "bg-[var(--brand-primary)] text-white"
+                  : "bg-[var(--bg-main)] text-[var(--text-secondary)] hover:text-[var(--color-brand-red)] border border-[var(--border-subtle)]"
               }`}
             >
-              <Award size={13} />
+              <Award size={14} />
               <span>{language === "bn" ? "রক্তদানের ইতিহাস ও সার্টিফিকেট" : "Donation History & Certificates"}</span>
-              <span className="px-1.5 py-0.2 rounded-full text-[10px] bg-white/20">
+              <span className="px-2 py-0.5 rounded-md text-xs font-mono bg-white/15">
                 {donations.length}
               </span>
             </button>
@@ -440,15 +441,15 @@ export function DonorCockpit() {
             <button
               type="button"
               onClick={() => setActiveSubTab("pledges")}
-              className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 ${
+              className={`min-h-[42px] px-4 rounded-xl text-xs sm:text-sm font-semibold transition-colors flex items-center gap-2 ${
                 activeSubTab === "pledges"
-                  ? "bg-red-600 text-white shadow-xs"
-                  : "bg-[var(--bg-main)] text-[var(--text-secondary)] hover:text-red-500 border border-[var(--border-subtle)]"
+                  ? "bg-[var(--brand-primary)] text-white"
+                  : "bg-[var(--bg-main)] text-[var(--text-secondary)] hover:text-[var(--color-brand-red)] border border-[var(--border-subtle)]"
               }`}
             >
-              <Heart size={13} />
+              <Heart size={14} />
               <span>{language === "bn" ? "আমার অঙ্গীকারসমূহ" : "My Active Pledges"}</span>
-              <span className="px-1.5 py-0.2 rounded-full text-[10px] bg-white/20">
+              <span className="px-2 py-0.5 rounded-md text-xs font-mono bg-white/15">
                 {pledges.length}
               </span>
             </button>
@@ -457,10 +458,10 @@ export function DonorCockpit() {
           <button
             type="button"
             onClick={() => setIsLogModalOpen(true)}
-            className="px-3.5 py-1.5 rounded-xl bg-[var(--bg-main)] hover:bg-red-500/10 border border-red-500/30 text-red-600 dark:text-red-400 text-xs font-bold inline-flex items-center gap-1.5 transition-all self-start sm:self-auto"
+            className="min-h-[42px] px-4 rounded-xl bg-[var(--bg-main)] hover:bg-[var(--brand-primary)]/10 border border-[var(--border-strong)] hover:border-[var(--brand-primary)]/40 text-[var(--color-brand-red)] text-xs sm:text-sm font-semibold inline-flex items-center gap-2 transition-colors self-start sm:self-auto"
           >
-            <PlusCircle size={14} />
-            <span>{language === "bn" ? "নতুন রক্তদানের রেকর্ড যোগ করুন" : "+ Log Past Donation"}</span>
+            <PlusCircle size={15} />
+            <span>{language === "bn" ? "নতুন রক্তদানের রেকর্ড যোগ করুন" : "Log Past Donation"}</span>
           </button>
         </div>
 
@@ -468,82 +469,83 @@ export function DonorCockpit() {
         {activeSubTab === "history" && (
           <div className="space-y-3">
             {loading ? (
-              <div className="p-8 text-center text-xs text-[var(--text-muted)]">
+              <div className="p-8 text-center text-sm text-[var(--text-muted)]">
                 Loading donation history...
               </div>
             ) : donations.length === 0 ? (
-              <div className="p-8 text-center rounded-2xl bg-[var(--bg-main)] border border-[var(--border-subtle)] space-y-2">
-                <Award size={32} className="text-[var(--text-muted)] mx-auto opacity-40" />
-                <h4 className="text-xs font-bold text-[var(--text-primary)]">
+              <div className="p-8 text-center rounded-xl bg-[var(--bg-main)] border border-[var(--border-subtle)] space-y-2.5">
+                <Award size={32} className="text-[var(--text-muted)] mx-auto opacity-50" />
+                <h4 className="text-sm font-bold text-[var(--text-primary)]">
                   {language === "bn" ? "এখনও কোনো রক্তদান রেকর্ড যুক্ত করা হয়নি" : "No Completed Donations Logged Yet"}
                 </h4>
-                <p className="text-[11px] text-[var(--text-muted)] max-w-sm mx-auto">
+                <p className="text-xs sm:text-sm text-[var(--text-muted)] max-w-sm mx-auto leading-relaxed">
                   {language === "bn"
-                    ? "আপনি পূর্বে হাসপাতালে রক্তদান করে থাকলে উপরের '+ নতুন রক্তদানের রেকর্ড যোগ করুন' বাটনে ক্লিক করে তা যুক্ত করুন।"
-                    : "If you have donated blood before, click '+ Log Past Donation' above to track your history and generate official certificates."}
+                    ? "আপনি পূর্বে হাসপাতালে রক্তদান করে থাকলে উপরের 'নতুন রক্তদানের রেকর্ড যোগ করুন' বাটনে ক্লিক করে তা যুক্ত করুন।"
+                    : "If you have donated blood before, click 'Log Past Donation' above to track your history and generate official certificates."}
                 </p>
               </div>
             ) : (
               donations.map((item) => (
                 <div
                   key={item.id}
-                  className="p-4 rounded-2xl bg-[var(--bg-main)] border border-[var(--border-subtle)] flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:border-red-500/40 transition-all"
+                  className="p-4 rounded-xl bg-[var(--bg-main)] border border-[var(--border-subtle)] flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:border-[var(--brand-primary)]/40 transition-colors"
                 >
                   <div className="flex items-start gap-3">
-                    <div className="w-9 h-9 rounded-xl bg-red-500/10 text-red-600 dark:text-red-400 flex items-center justify-center shrink-0 mt-0.5">
+                    <div className="w-10 h-10 rounded-xl bg-[var(--brand-primary)]/10 text-[var(--color-brand-red)] flex items-center justify-center shrink-0 mt-0.5">
                       <Heart size={18} fill="currentColor" />
                     </div>
                     <div>
-                      <h4 className="text-xs sm:text-sm font-bold text-[var(--text-primary)]">
+                      <h4 className="text-sm font-bold text-[var(--text-primary)]">
                         {item.patientName} • {item.hospital}
                       </h4>
-                      <p className="text-[11px] text-[var(--text-muted)] flex flex-wrap items-center gap-2 mt-0.5 font-medium">
+                      <div className="text-xs text-[var(--text-muted)] flex flex-wrap items-center gap-2 mt-1 font-medium">
                         <span>{item.date}</span>
                         <span>•</span>
                         <span>{item.district}</span>
                         <span>•</span>
-                        <span className="text-emerald-500 font-bold flex items-center gap-1">
-                          <CheckCircle2 size={11} />
+                        <span className="text-emerald-600 dark:text-emerald-400 font-semibold flex items-center gap-1">
+                          <CheckCircle2 size={12} />
                           {language === "bn" ? "ভেরিফাইড রক্তদান" : "Verified Donation"}
                         </span>
                         <span>•</span>
-                        <span className="font-mono text-[10px] text-[var(--text-muted)]">
+                        <span className="font-mono text-xs text-[var(--text-muted)]">
                           #{item.certificateId}
                         </span>
                         {item.recipientVerified && (
                           <>
                             <span>•</span>
-                            <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/15 text-amber-700 dark:text-amber-400 border border-amber-500/30 flex items-center gap-1">
-                              <span>★</span>
-                              <span>{language === "bn" ? `গ্রহীতা ভেরিফাইড (${item.rating || 5}★)` : `Recipient Verified (${item.rating || 5}★)`}</span>
+                            <span className="px-2 py-0.5 rounded-md text-xs font-semibold bg-amber-500/15 text-amber-700 dark:text-amber-400 border border-amber-500/30 flex items-center gap-1">
+                              <Star size={11} className="fill-current" />
+                              <span>{language === "bn" ? `গ্রহীতা ভেরিফাইড (${item.rating || 5})` : `Recipient Verified (${item.rating || 5})`}</span>
                             </span>
                           </>
                         )}
-                      </p>
+                      </div>
                       {item.recipientFeedback && (
-                        <p className="text-[11px] text-[var(--text-secondary)] italic mt-1.5 bg-[var(--bg-surface)] px-2.5 py-1 rounded-lg border border-[var(--border-subtle)] inline-block">
-                          "{item.recipientFeedback}"
+                        <p className="text-xs text-[var(--text-secondary)] mt-2 bg-[var(--bg-surface)] px-3 py-1.5 rounded-lg border border-[var(--border-subtle)] inline-block">
+                          {item.recipientFeedback}
                         </p>
                       )}
                     </div>
                   </div>
 
-                  <div className="flex items-center gap-2 self-start sm:self-auto">
+                  <div className="flex items-center gap-2 self-start sm:self-auto shrink-0">
                     <button
                       onClick={() => setSelectedCert(item)}
-                      className="px-3 py-1.5 rounded-xl bg-[var(--bg-surface)] hover:bg-red-500/10 border border-[var(--border-subtle)] text-xs font-bold text-red-500 inline-flex items-center gap-1.5 transition-colors"
+                      className="min-h-[40px] px-3.5 rounded-xl bg-[var(--bg-surface)] hover:bg-[var(--brand-primary)]/10 border border-[var(--border-subtle)] text-xs font-semibold text-[var(--color-brand-red)] inline-flex items-center gap-1.5 transition-colors"
                     >
-                      <Award size={13} />
+                      <Award size={14} />
                       <span>{language === "bn" ? "সার্টিফিকেট দেখুন" : "View Certificate"}</span>
                     </button>
                     {item.canDelete && (
                       <button
                         type="button"
                         onClick={() => handleDeleteDonationLog(item.id)}
-                        className="p-2 rounded-xl border border-[var(--border-subtle)] hover:bg-red-500/10 text-[var(--text-muted)] hover:text-red-500 transition-colors"
+                        className="min-w-[40px] min-h-[40px] rounded-xl border border-[var(--border-subtle)] hover:bg-[var(--brand-primary)]/10 text-[var(--text-muted)] hover:text-[var(--color-brand-red)] inline-flex items-center justify-center transition-colors"
+                        aria-label={language === "bn" ? "রেকর্ড মুছুন" : "Delete Log"}
                         title={language === "bn" ? "রেকর্ড মুছুন" : "Delete Log"}
                       >
-                        <Trash2 size={13} />
+                        <Trash2 size={14} />
                       </button>
                     )}
                   </div>
@@ -562,7 +564,7 @@ export function DonorCockpit() {
                 <h4 className="text-xs font-bold text-[var(--text-primary)]">
                   {language === "bn" ? "কোন সক্রিয় অঙ্গীকার নেই" : "No Active Pledges Right Now"}
                 </h4>
-                <p className="text-[11px] text-[var(--text-muted)] max-w-sm mx-auto mb-2">
+                <p className="text-xs sm:text-sm text-[var(--text-muted)] max-w-sm mx-auto mb-2">
                   {language === "bn"
                     ? "জরুরি রক্তের আবেদন তালিকায় গিয়ে যে কোনো রোগীকে রক্তদানের অঙ্গীকার করতে পারেন।"
                     : "Visit the live emergency transfusion queue to pledge blood for patients in critical need."}
@@ -588,7 +590,7 @@ export function DonorCockpit() {
                       <h4 className="text-xs sm:text-sm font-bold text-[var(--text-primary)]">
                         {req.recipientName} ({req.unitsNeeded} {language === "bn" ? "ব্যাগ প্রয়োজন" : "Units"})
                       </h4>
-                      <p className="text-[11px] text-[var(--text-muted)] flex items-center gap-2 mt-0.5">
+                      <p className="text-xs text-[var(--text-muted)] flex items-center gap-2 mt-0.5">
                         <span>{req.hospital}</span>
                         <span>•</span>
                         <span>{req.district}</span>
@@ -621,134 +623,140 @@ export function DonorCockpit() {
       </div>
 
       {/* Log Past Donation Modal */}
-      {isLogModalOpen && (
-        <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="card-clinical max-w-lg w-full p-6 space-y-4 relative border-2 border-red-500/30 animate-in fade-in zoom-in-95">
-            <div className="flex items-center justify-between border-b border-[var(--border-subtle)] pb-3">
-              <div className="flex items-center gap-2">
-                <Heart size={18} className="text-red-500" />
-                <h3 className="text-sm font-black text-[var(--text-primary)]">
-                  {language === "bn" ? "পূর্ববর্তী রক্তদানের তথ্য সংরক্ষণ" : "Log a Past Blood Donation"}
-                </h3>
-              </div>
-              <button
-                onClick={() => setIsLogModalOpen(false)}
-                className="p-1 rounded-lg hover:bg-[var(--bg-main)] text-[var(--text-muted)]"
-              >
-                <X size={16} />
-              </button>
+      <ClinicalDialog
+        isOpen={isLogModalOpen}
+        onClose={() => setIsLogModalOpen(false)}
+        size="lg"
+        ariaLabelledBy="log-donation-modal-title"
+        backdropClassName="bg-black/75"
+        panelClassName="p-5 sm:p-6 space-y-4"
+      >
+        <div className="flex items-center justify-between border-b border-[var(--border-subtle)] pb-3.5">
+          <div className="flex items-center gap-2.5">
+            <Heart size={18} className="text-[var(--color-brand-red)]" />
+            <h3 id="log-donation-modal-title" className="text-base sm:text-lg font-bold text-[var(--text-primary)]">
+              {language === "bn" ? "পূর্ববর্তী রক্তদানের তথ্য সংরক্ষণ" : "Log a Past Blood Donation"}
+            </h3>
+          </div>
+          <ClinicalDialogClose onClick={() => setIsLogModalOpen(false)} ariaLabel="Close log donation dialog" />
+        </div>
+
+        <form onSubmit={handleLogDonationSubmit} className="space-y-4">
+          <div>
+            <label className="block text-xs font-semibold text-[var(--text-secondary)] mb-1.5">
+              {language === "bn" ? "রোগীর নাম বা ক্ষেত্র" : "Recipient Name / Note"}
+            </label>
+            <input
+              type="text"
+              required
+              placeholder="e.g. Surgery Patient or Relative"
+              value={logForm.recipientName}
+              onChange={(e) => setLogForm({ ...logForm, recipientName: e.target.value })}
+              className="w-full min-h-[44px] px-3.5 rounded-xl bg-[var(--bg-main)] border border-[var(--border-subtle)] text-sm text-[var(--text-primary)] outline-none focus:border-[var(--brand-primary)]"
+            />
+          </div>
+
+          <div>
+            <label className="block text-xs font-semibold text-[var(--text-secondary)] mb-1.5">
+              {language === "bn" ? "হাসপাতাল বা ব্লাড ব্যাংক" : "Hospital or Blood Bank"}
+            </label>
+            <input
+              type="text"
+              required
+              placeholder="e.g. Dhaka Medical College Hospital"
+              value={logForm.hospital}
+              onChange={(e) => setLogForm({ ...logForm, hospital: e.target.value })}
+              className="w-full min-h-[44px] px-3.5 rounded-xl bg-[var(--bg-main)] border border-[var(--border-subtle)] text-sm text-[var(--text-primary)] outline-none focus:border-[var(--brand-primary)]"
+            />
+          </div>
+
+          <div className="grid grid-cols-2 gap-3">
+            <div>
+              <label className="block text-xs font-semibold text-[var(--text-secondary)] mb-1.5">
+                {language === "bn" ? "রক্তদানের তারিখ" : "Donation Date"}
+              </label>
+              <input
+                type="date"
+                required
+                value={logForm.completedAt}
+                onChange={(e) => setLogForm({ ...logForm, completedAt: e.target.value })}
+                className="w-full min-h-[44px] px-3.5 rounded-xl bg-[var(--bg-main)] border border-[var(--border-subtle)] text-sm text-[var(--text-primary)] outline-none focus:border-[var(--brand-primary)]"
+              />
             </div>
 
-            <form onSubmit={handleLogDonationSubmit} className="space-y-3">
-              <div>
-                <label className="block text-xs font-bold text-[var(--text-secondary)] mb-1">
-                  {language === "bn" ? "রোগীর নাম বা ক্ষেত্র" : "Recipient Name / Note"}
-                </label>
-                <input
-                  type="text"
-                  required
-                  placeholder="e.g. Surgery Patient or Relative"
-                  value={logForm.recipientName}
-                  onChange={(e) => setLogForm({ ...logForm, recipientName: e.target.value })}
-                  className="w-full px-3 py-2 rounded-xl bg-[var(--bg-main)] border border-[var(--border-subtle)] text-xs font-medium outline-none focus:border-red-500"
-                />
-              </div>
-
-              <div>
-                <label className="block text-xs font-bold text-[var(--text-secondary)] mb-1">
-                  {language === "bn" ? "হাসপাতাল বা ব্লাড ব্যাংক" : "Hospital or Blood Bank"}
-                </label>
-                <input
-                  type="text"
-                  required
-                  placeholder="e.g. Dhaka Medical College Hospital"
-                  value={logForm.hospital}
-                  onChange={(e) => setLogForm({ ...logForm, hospital: e.target.value })}
-                  className="w-full px-3 py-2 rounded-xl bg-[var(--bg-main)] border border-[var(--border-subtle)] text-xs font-medium outline-none focus:border-red-500"
-                />
-              </div>
-
-              <div className="grid grid-cols-2 gap-3">
-                <div>
-                  <label className="block text-xs font-bold text-[var(--text-secondary)] mb-1">
-                    {language === "bn" ? "রক্তদানের তারিখ" : "Donation Date"}
-                  </label>
-                  <input
-                    type="date"
-                    required
-                    value={logForm.completedAt}
-                    onChange={(e) => setLogForm({ ...logForm, completedAt: e.target.value })}
-                    className="w-full px-3 py-2 rounded-xl bg-[var(--bg-main)] border border-[var(--border-subtle)] text-xs font-bold outline-none"
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-xs font-bold text-[var(--text-secondary)] mb-1">
-                    {language === "bn" ? "রক্তের পরিমাণ (ব্যাগ)" : "Units Donated"}
-                  </label>
-                  <select
-                    value={logForm.units}
-                    onChange={(e) => setLogForm({ ...logForm, units: Number(e.target.value) })}
-                    className="w-full px-3 py-2 rounded-xl bg-[var(--bg-main)] border border-[var(--border-subtle)] text-xs font-bold outline-none"
-                  >
-                    <option value={1}>1 Unit (450ml)</option>
-                    <option value={2}>2 Units (Apheresis)</option>
-                  </select>
-                </div>
-              </div>
-
-              <p className="text-[11px] text-[var(--text-muted)] pt-1">
-                {language === "bn"
-                  ? "💡 রেকর্ড সেভ করার সাথে সাথে আপনার মোট রক্তদান সংখ্যা বাড়বে এবং ৯০ দিনের বিরতি স্বয়ংক্রিয়ভাবে আপডেট হবে।"
-                  : "💡 Logging this donation updates your lifetime stats and recalculates your 90-day cooldown dial automatically."}
-              </p>
-
-              <div className="flex items-center justify-end gap-2 pt-2">
-                <button
-                  type="button"
-                  onClick={() => setIsLogModalOpen(false)}
-                  className="px-3.5 py-2 rounded-xl text-xs font-bold text-[var(--text-secondary)] hover:bg-[var(--bg-main)]"
-                >
-                  {language === "bn" ? "বাতিল" : "Cancel"}
-                </button>
-                <button
-                  type="submit"
-                  disabled={submittingLog}
-                  className="btn-emergency !py-2 !px-4 text-xs font-bold"
-                >
-                  {submittingLog
-                    ? language === "bn" ? "সংরক্ষণ হচ্ছে..." : "Saving..."
-                    : language === "bn" ? "রেকর্ড যুক্ত করুন" : "Save Record"}
-                </button>
-              </div>
-            </form>
+            <div>
+              <label className="block text-xs font-semibold text-[var(--text-secondary)] mb-1.5">
+                {language === "bn" ? "রক্তের পরিমাণ (ব্যাগ)" : "Units Donated"}
+              </label>
+              <select
+                value={logForm.units}
+                onChange={(e) => setLogForm({ ...logForm, units: Number(e.target.value) })}
+                className="w-full min-h-[44px] px-3.5 rounded-xl bg-[var(--bg-main)] border border-[var(--border-subtle)] text-sm font-semibold text-[var(--text-primary)] outline-none focus:border-[var(--brand-primary)]"
+              >
+                <option value={1}>1 Unit (450ml)</option>
+                <option value={2}>2 Units (Apheresis)</option>
+              </select>
+            </div>
           </div>
-        </div>
-      )}
+
+          <p className="text-xs text-[var(--text-muted)] leading-relaxed pt-0.5">
+            {language === "bn"
+              ? "রেকর্ড সেভ করার সাথে সাথে আপনার মোট রক্তদান সংখ্যা বাড়বে এবং ৯০ দিনের বিরতি স্বয়ংক্রিয়ভাবে আপডেট হবে।"
+              : "Logging this donation updates your lifetime stats and recalculates your 90-day cooldown dial automatically."}
+          </p>
+
+          <div className="flex items-center justify-end gap-2.5 pt-1">
+            <button
+              type="button"
+              onClick={() => setIsLogModalOpen(false)}
+              className="min-h-[44px] px-4 rounded-xl border border-[var(--border-strong)] text-xs sm:text-sm font-semibold text-[var(--text-secondary)] hover:bg-[var(--bg-main)] transition-colors"
+            >
+              {language === "bn" ? "বাতিল" : "Cancel"}
+            </button>
+            <button
+              type="submit"
+              disabled={submittingLog}
+              className="min-h-[44px] px-5 rounded-xl bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-white text-xs sm:text-sm font-semibold transition-colors disabled:opacity-50"
+            >
+              {submittingLog
+                ? language === "bn" ? "সংরক্ষণ হচ্ছে..." : "Saving..."
+                : language === "bn" ? "রেকর্ড যুক্ত করুন" : "Save Record"}
+            </button>
+          </div>
+        </form>
+      </ClinicalDialog>
 
       {/* Professional Printable Certificate Modal */}
-      {selectedCert && (
-        <div className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
-          <div className="max-w-4xl w-full space-y-4 relative my-auto">
+      <ClinicalDialog
+        isOpen={Boolean(selectedCert)}
+        onClose={() => setSelectedCert(null)}
+        size="4xl"
+        barePanel
+        ariaLabel={language === "bn" ? "অফিসিয়াল সম্মাননা সনদপত্র প্রিভিউ" : "Official Recognition Certificate Preview"}
+        backdropClassName="bg-black/80 sm:p-6"
+        panelClassName="space-y-4"
+      >
+        {selectedCert && (
+          <>
             {/* Modal Controls (Hidden in Print) */}
-            <div className="no-print flex items-center justify-between bg-[var(--bg-surface)] p-3 rounded-2xl border border-[var(--border-subtle)] shadow-lg">
-              <span className="text-xs font-bold text-[var(--text-secondary)]">
+            <div className="no-print flex flex-wrap items-center justify-between gap-3 bg-[var(--bg-surface)] px-4 py-3 rounded-xl border border-[var(--border-strong)] shadow-lg">
+              <span className="text-xs sm:text-sm font-semibold text-[var(--text-secondary)]">
                 {language === "bn" ? "অফিসিয়াল সম্মাননা সনদপত্র প্রিভিউ" : "Official Recognition Certificate Preview"}
               </span>
               <div className="flex items-center gap-2">
                 <button
                   type="button"
                   onClick={() => setSelectedCert(null)}
-                  className="px-3 py-1.5 rounded-xl text-xs font-bold text-[var(--text-secondary)] hover:bg-[var(--bg-main)] border border-[var(--border-subtle)]"
+                  className="min-h-[44px] px-4 rounded-xl text-xs sm:text-sm font-semibold text-[var(--text-secondary)] hover:bg-[var(--bg-main)] border border-[var(--border-strong)] transition-colors"
                 >
                   {language === "bn" ? "বন্ধ করুন" : "Close"}
                 </button>
                 <button
                   type="button"
                   onClick={handlePrintCertificate}
-                  className="btn-emergency !py-1.5 !px-4 text-xs font-bold inline-flex items-center gap-1.5"
+                  className="min-h-[44px] px-5 rounded-xl bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-white text-xs sm:text-sm font-semibold inline-flex items-center gap-2 transition-colors"
                 >
-                  <Printer size={14} />
+                  <Printer size={15} />
                   <span>{language === "bn" ? "প্রিন্ট / পিডিএফ সেভ" : "Print / Save PDF"}</span>
                 </button>
               </div>
@@ -771,9 +779,9 @@ export function DonorCockpit() {
               }}
               language={language as "bn" | "en"}
             />
-          </div>
-        </div>
-      )}
+          </>
+        )}
+      </ClinicalDialog>
     </div>
   );
 }
