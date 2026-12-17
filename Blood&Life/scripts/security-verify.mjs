@@ -241,6 +241,82 @@ async function run() {
     );
   }
 
+  // 8. Refresh Token Rotation & Two-Factor Auth (2FA) Endpoints Enforcement
+  {
+    const refreshMissingRes = await fetch(`${BASE_URL}/api/auth/refresh`, {
+      method: "POST",
+    });
+    assertCheck(
+      "POST /api/auth/refresh rejects missing refresh cookie",
+      refreshMissingRes.status === 401,
+      `HTTP ${refreshMissingRes.status} (expected 401)`
+    );
+
+    const refreshBogusRes = await fetch(`${BASE_URL}/api/auth/refresh`, {
+      method: "POST",
+      headers: { Cookie: "blood_lagbe_refresh=bogus.invalid.token" },
+    });
+    assertCheck(
+      "POST /api/auth/refresh rejects forged refresh token",
+      refreshBogusRes.status === 401,
+      `HTTP ${refreshBogusRes.status} (expected 401)`
+    );
+
+    const setup2faRes = await fetch(`${BASE_URL}/api/auth/2fa/setup`, {
+      method: "POST",
+    });
+    assertCheck(
+      "POST /api/auth/2fa/setup requires valid authenticated session",
+      setup2faRes.status === 401,
+      `HTTP ${setup2faRes.status} (expected 401)`
+    );
+
+    const enable2faRes = await fetch(`${BASE_URL}/api/auth/2fa/enable`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ setupToken: "fake-setup-token", code: "123456" }),
+    });
+    assertCheck(
+      "POST /api/auth/2fa/enable requires valid authenticated session",
+      enable2faRes.status === 401,
+      `HTTP ${enable2faRes.status} (expected 401)`
+    );
+
+    const verify2faRes = await fetch(`${BASE_URL}/api/auth/2fa/verify-login`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ challengeToken: "bogus.challenge.jwt", code: "123456" }),
+    });
+    assertCheck(
+      "POST /api/auth/2fa/verify-login rejects invalid 2FA challenge token",
+      verify2faRes.status === 401,
+      `HTTP ${verify2faRes.status} (expected 401)`
+    );
+
+    const meNoCookie = await (await fetch(`${BASE_URL}/api/auth/me`)).json();
+    const meWithRefreshCookie = await (
+      await fetch(`${BASE_URL}/api/auth/me`, {
+        headers: { Cookie: "blood_lagbe_refresh=dummy-refresh-token" },
+      })
+    ).json();
+    assertCheck(
+      "/api/auth/me signals canRefresh accurately based on refresh cookie presence",
+      meNoCookie.canRefresh === false && meWithRefreshCookie.canRefresh === true,
+      `noCookie=${meNoCookie.canRefresh}, withRefreshCookie=${meWithRefreshCookie.canRefresh}`
+    );
+
+    const dashRefreshRes = await fetch(`${BASE_URL}/dashboard`, {
+      redirect: "manual",
+      headers: { Cookie: "blood_lagbe_refresh=dummy-refresh-token" },
+    });
+    const dashRefreshLoc = dashRefreshRes.headers.get("location") || "";
+    assertCheck(
+      "Middleware passes refresh=1 hint when access token missing but refresh cookie exists",
+      dashRefreshRes.status >= 300 && dashRefreshLoc.includes("refresh=1"),
+      `HTTP ${dashRefreshRes.status} -> Location: ${dashRefreshLoc}`
+    );
+  }
+
   const failed = results.filter((r) => !r.passed).length;
   console.log(`\nSummary: ${results.length - failed}/${results.length} security checks passed.\n`);
   if (failed > 0) process.exit(1);
