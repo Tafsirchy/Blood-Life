@@ -16,12 +16,14 @@ export default function PrivacyPage() {
       <main className="flex-1 py-8 sm:py-12">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 space-y-8">
           {/* Header */}
-          <div className="space-y-2">
-            <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-red-500/10 border border-red-500/20 text-red-500 text-[11px] font-bold uppercase tracking-wider">
-              <Lock size={12} />
-              <span>{language === "bn" ? "ডোনার প্রাইভেসি শিল্ড" : "DATA SECURITY & PRIVACY POLICY"}</span>
+          <div className="space-y-2.5 pb-4 border-b border-[var(--border-subtle)]">
+            <div className="flex items-center gap-2.5">
+              <span className="editorial-rule-crimson" aria-hidden="true" />
+              <span className="text-xs font-semibold uppercase tracking-wider text-[var(--color-brand-red)]">
+                {language === "bn" ? "ডোনার প্রাইভেসি শিল্ড" : "Data Security & Privacy Policy"}
+              </span>
             </div>
-            <h1 className="text-2xl sm:text-4xl font-black text-[var(--text-primary)] tracking-tight">
+            <h1 className="text-2xl sm:text-4xl font-bold text-[var(--text-primary)] tracking-tight">
               {language === "bn"
                 ? "BLOOD&LIFE ডোনার প্রাইভেসি শিল্ড ও তথ্য সুরক্ষা নীতিমালা"
                 : "BLOOD&LIFE Donor Privacy Shield & Data Protection Standards"}
@@ -34,11 +36,11 @@ export default function PrivacyPage() {
           </div>
 
           {/* Privacy Articles */}
-          <div className="space-y-6 text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed">
-            <div className="card-clinical p-6 border border-[var(--border-subtle)] space-y-3">
-              <div className="flex items-center gap-2 text-red-500 font-bold">
+          <div className="space-y-5 text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed">
+            <div className="rounded-xl bg-[var(--bg-surface)] p-6 border border-[var(--border-subtle)] space-y-2.5">
+              <div className="flex items-center gap-2 text-[var(--color-brand-red)] font-semibold">
                 <EyeOff size={18} />
-                <h2 className="text-sm sm:text-base font-black text-[var(--text-primary)]">
+                <h2 className="text-base sm:text-lg font-bold text-[var(--text-primary)]">
                   {language === "bn" ? "১. ফোন নম্বর প্রকাশ না করার নীতি" : "1. Zero Public Phone Number Exposure"}
                 </h2>
               </div>
@@ -49,10 +51,10 @@ export default function PrivacyPage() {
               </p>
             </div>
 
-            <div className="card-clinical p-6 border border-[var(--border-subtle)] space-y-3">
-              <div className="flex items-center gap-2 text-amber-500 font-bold">
+            <div className="rounded-xl bg-[var(--bg-surface)] p-6 border border-[var(--border-subtle)] space-y-2.5">
+              <div className="flex items-center gap-2 text-amber-600 dark:text-amber-400 font-semibold">
                 <ShieldAlert size={18} />
-                <h2 className="text-sm sm:text-base font-black text-[var(--text-primary)]">
+                <h2 className="text-base sm:text-lg font-bold text-[var(--text-primary)]">
                   {language === "bn" ? "২. রেট-লিমিটেড কন্টাক্ট অ্যাক্সেস" : "2. Rate-Limited Emergency Access (3 / hour)"}
                 </h2>
               </div>
@@ -63,10 +65,10 @@ export default function PrivacyPage() {
               </p>
             </div>
 
-            <div className="card-clinical p-6 border border-[var(--border-subtle)] space-y-3">
-              <div className="flex items-center gap-2 text-emerald-500 font-bold">
+            <div className="rounded-xl bg-[var(--bg-surface)] p-6 border border-[var(--border-subtle)] space-y-2.5">
+              <div className="flex items-center gap-2 text-emerald-600 dark:text-emerald-400 font-semibold">
                 <FileText size={18} />
-                <h2 className="text-sm sm:text-base font-black text-[var(--text-primary)]">
+                <h2 className="text-base sm:text-lg font-bold text-[var(--text-primary)]">
                   {language === "bn" ? "৩. অপরিবর্তনীয় অডিট লগ" : "3. Immutable Audit Trails"}
                 </h2>
               </div>
