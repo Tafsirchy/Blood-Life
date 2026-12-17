@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import { BloodGroup, UrgencyLevel } from "@/types";
 import { useLanguage } from "@/lib/i18n/context";
 import { ShieldAlert, X, AlertTriangle, ArrowRight, CheckCircle2, Droplet, Sparkles } from "lucide-react";
+import { ClinicalDialog, ClinicalDialogClose } from "@/components/ui/ClinicalDialog";
 
 interface SosBroadcastModalProps {
   isOpen: boolean;
@@ -219,313 +220,313 @@ export function SosBroadcastModal({ isOpen, onClose, onSuccess }: SosBroadcastMo
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/60 backdrop-blur-xs animate-in fade-in duration-200">
-      {/* Reduced border radius to rounded-2xl for clean clinical sharpness */}
-      <div className="relative w-full max-w-lg bg-white dark:bg-zinc-900 border border-zinc-200/90 dark:border-zinc-800 rounded-2xl shadow-xl overflow-hidden p-5 sm:p-6 transition-all">
-        {/* Modal Header */}
-        <div className="flex items-center justify-between pb-3.5 border-b border-zinc-200/80 dark:border-zinc-800 mb-4">
-          <div className="flex items-center gap-2.5">
-            <div className="w-9 h-9 rounded-lg bg-red-50 dark:bg-red-950/50 text-red-600 dark:text-red-400 border border-red-200/70 dark:border-red-900/50 flex items-center justify-center shadow-2xs">
-              <ShieldAlert size={18} />
-            </div>
-            <div>
-              <h3 className="text-base font-black text-zinc-900 dark:text-zinc-50 tracking-tight">
-                {language === "bn" ? "জরুরি রক্তের আবেদন (SOS)" : "Emergency SOS Broadcast"}
-              </h3>
-              <p className="text-[11px] text-zinc-500 dark:text-zinc-400 font-medium">
-                {step === 1 && (language === "bn" ? "ধাপ ১: রোগীর তথ্য ও সমস্যার ধরন" : "Step 1: Patient & Medical Details")}
-                {step === 2 && (language === "bn" ? "ধাপ ২: প্রেসক্রিপশন ও বার্তা" : "Step 2: Prescription & Context")}
-                {step === 3 && (language === "bn" ? "ধাপ ৩: সফল সম্প্রচার" : "Step 3: Broadcast Active")}
-              </p>
-            </div>
+    <ClinicalDialog
+      isOpen={isOpen}
+      onClose={onClose}
+      size="lg"
+      ariaLabelledBy="sos-modal-title"
+      panelClassName="p-5 sm:p-6"
+    >
+      {/* Modal Header */}
+      <div className="flex items-center justify-between pb-4 border-b border-[var(--border-subtle)] mb-4">
+        <div className="flex items-center gap-3">
+          <div className="w-10 h-10 rounded-xl bg-[var(--brand-primary)]/10 text-[var(--color-brand-red)] border border-[var(--brand-primary)]/20 flex items-center justify-center shrink-0">
+            <ShieldAlert size={19} />
           </div>
-
-          <button
-            onClick={onClose}
-            className="p-1.5 rounded-lg text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors"
-            aria-label="Close modal"
-          >
-            <X size={17} />
-          </button>
+          <div>
+            <h3 id="sos-modal-title" className="text-base sm:text-lg font-bold text-[var(--text-primary)] tracking-tight">
+              {language === "bn" ? "জরুরি রক্তের আবেদন (SOS)" : "Emergency SOS Broadcast"}
+            </h3>
+            <p className="text-xs text-[var(--text-secondary)] font-medium">
+              {step === 1 && (language === "bn" ? "ধাপ ১: রোগীর তথ্য ও সমস্যার ধরন" : "Step 1: Patient & Medical Details")}
+              {step === 2 && (language === "bn" ? "ধাপ ২: প্রেসক্রিপশন ও বার্তা" : "Step 2: Prescription & Context")}
+              {step === 3 && (language === "bn" ? "ধাপ ৩: সফল সম্প্রচার" : "Step 3: Broadcast Active")}
+            </p>
+          </div>
         </div>
 
-        {error && (
-          <div className="mb-3.5 p-2.5 rounded-lg bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-900/50 text-red-700 dark:text-red-300 text-xs font-semibold flex items-center gap-2">
-            <AlertTriangle size={14} className="shrink-0 text-red-600" />
-            <span>{error}</span>
-          </div>
-        )}
+        <ClinicalDialogClose onClick={onClose} ariaLabel="Close emergency request dialog" />
+      </div>
 
-        {/* Step 1: Clinical Details & Categorized Medical Reason */}
-        {step === 1 && (
-          <div className="space-y-3.5">
-            {/* Row 1: Patient Name & Blood Group */}
-            <div className="grid grid-cols-2 gap-3">
-              <div>
-                <label className="block text-[11px] font-bold uppercase tracking-wide text-zinc-600 dark:text-zinc-400 mb-1">
-                  {language === "bn" ? "রোগীর নাম *" : "Patient Name *"}
-                </label>
-                <input
-                  type="text"
-                  value={recipientName}
-                  onChange={(e) => setRecipientName(e.target.value)}
-                  placeholder="e.g. Rahima Begum"
-                  className="w-full px-3 py-2 rounded-lg border border-zinc-200 dark:border-zinc-700 bg-zinc-50/50 dark:bg-zinc-800/60 text-xs sm:text-sm font-semibold outline-none focus:border-red-500 focus:bg-white dark:focus:bg-zinc-900 transition-colors"
-                />
-              </div>
+      {error && (
+        <div className="mb-4 p-3 rounded-xl bg-[var(--brand-primary)]/10 border border-[var(--brand-primary)]/25 text-[var(--color-brand-red)] text-xs sm:text-sm font-semibold flex items-center gap-2">
+          <AlertTriangle size={15} className="shrink-0" />
+          <span>{error}</span>
+        </div>
+      )}
 
-              <div>
-                <label className="block text-[11px] font-bold uppercase tracking-wide text-zinc-600 dark:text-zinc-400 mb-1">
-                  {language === "bn" ? "রক্তের গ্রুপ *" : "Blood Group *"}
-                </label>
-                <select
-                  value={bloodGroup}
-                  onChange={(e) => setBloodGroup(e.target.value as BloodGroup)}
-                  className="w-full px-3 py-2 rounded-lg border border-zinc-200 dark:border-zinc-700 bg-zinc-50/50 dark:bg-zinc-800/60 text-xs sm:text-sm font-bold text-red-600 dark:text-red-400 outline-none focus:border-red-500 focus:bg-white dark:focus:bg-zinc-900 transition-colors"
-                >
-                  {bloodGroups.map((bg) => (
-                    <option key={bg} value={bg}>{bg}</option>
-                  ))}
-                </select>
-              </div>
-            </div>
-
-            {/* Row 2: Categorized Medical Reason (Blood Disorders, Cancer, Surgery, Trauma, Maternity) */}
+      {/* Step 1: Clinical Details & Categorized Medical Reason */}
+      {step === 1 && (
+        <div className="space-y-4">
+          {/* Row 1: Patient Name & Blood Group */}
+          <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="block text-[11px] font-bold uppercase tracking-wide text-zinc-600 dark:text-zinc-400 mb-1 flex items-center justify-between">
-                <span>{language === "bn" ? "রোগীর সমস্যা / রক্তদানের কারণ *" : "Patient Medical Issue / Reason *"}</span>
-                <span className="text-[10px] text-red-600 font-semibold normal-case">
-                  {language === "bn" ? "চিকিৎসাবিজ্ঞানভিত্তিক শ্রেণিবিভাগ" : "WHO / Clinical Categories"}
-                </span>
-              </label>
-              <select
-                value={medicalReason}
-                onChange={(e) => handleConditionSelect(e.target.value)}
-                className="w-full px-3 py-2 rounded-lg border border-zinc-200 dark:border-zinc-700 bg-zinc-50/50 dark:bg-zinc-800/60 text-xs sm:text-sm font-semibold text-zinc-800 dark:text-zinc-200 outline-none focus:border-red-500 focus:bg-white dark:focus:bg-zinc-900 transition-colors"
-              >
-                {clinicalCategories.map((cat, idx) => (
-                  <optgroup key={idx} label={language === "bn" ? cat.groupBn : cat.groupEn}>
-                    {cat.items.map((item) => (
-                      <option key={item.value} value={item.value}>
-                        {language === "bn" ? item.labelBn : item.labelEn}
-                      </option>
-                    ))}
-                  </optgroup>
-                ))}
-              </select>
-
-              {/* Custom Input if "Other Medical Emergency" is selected */}
-              {medicalReason === "Other Medical Emergency" && (
-                <input
-                  type="text"
-                  value={customMedicalReason}
-                  onChange={(e) => setCustomMedicalReason(e.target.value)}
-                  placeholder={language === "bn" ? "নির্দিষ্ট রোগের নাম বা সমস্যা লিখুন" : "Describe specific condition"}
-                  className="w-full mt-2 px-3 py-1.5 rounded-lg border border-red-200 dark:border-red-900/50 bg-red-50/30 dark:bg-red-950/20 text-xs font-medium outline-none focus:border-red-500"
-                />
-              )}
-            </div>
-
-            {/* Row 3: Blood Component & Units Needed */}
-            <div className="grid grid-cols-2 gap-3">
-              <div>
-                <label className="block text-[11px] font-bold uppercase tracking-wide text-zinc-600 dark:text-zinc-400 mb-1">
-                  {language === "bn" ? "রক্তের উপাদান *" : "Blood Component *"}
-                </label>
-                <select
-                  value={bloodComponent}
-                  onChange={(e) => setBloodComponent(e.target.value as any)}
-                  className="w-full px-3 py-2 rounded-lg border border-zinc-200 dark:border-zinc-700 bg-zinc-50/50 dark:bg-zinc-800/60 text-xs sm:text-sm font-semibold text-zinc-800 dark:text-zinc-200 outline-none focus:border-red-500"
-                >
-                  <option value="whole_blood">Whole Blood (সম্পূর্ণ রক্ত)</option>
-                  <option value="prbc">PRBC (লোহিত রক্তকণিকা)</option>
-                  <option value="platelets">Platelets (প্লাটিলেট)</option>
-                  <option value="plasma">Plasma / FFP (প্লাজমা)</option>
-                </select>
-              </div>
-
-              <div>
-                <label className="block text-[11px] font-bold uppercase tracking-wide text-zinc-600 dark:text-zinc-400 mb-1">
-                  {language === "bn" ? "ব্যাগ সংখ্যা ও জরুরি মাত্রা *" : "Units & Urgency *"}
-                </label>
-                <div className="grid grid-cols-2 gap-1.5">
-                  <input
-                    type="number"
-                    min={1}
-                    max={10}
-                    value={unitsNeeded}
-                    onChange={(e) => setUnitsNeeded(Number(e.target.value))}
-                    className="w-full px-2.5 py-2 rounded-lg border border-zinc-200 dark:border-zinc-700 bg-zinc-50/50 dark:bg-zinc-800/60 text-xs sm:text-sm font-semibold outline-none focus:border-red-500 text-center"
-                    placeholder="Bags"
-                  />
-                  <select
-                    value={urgency}
-                    onChange={(e) => setUrgency(e.target.value as UrgencyLevel)}
-                    className="w-full px-2 py-2 rounded-lg border border-zinc-200 dark:border-zinc-700 bg-zinc-50/50 dark:bg-zinc-800/60 text-[11px] font-bold outline-none focus:border-red-500"
-                  >
-                    <option value="critical">2h Left</option>
-                    <option value="urgent">6h Left</option>
-                    <option value="standard">24h</option>
-                  </select>
-                </div>
-              </div>
-            </div>
-
-            {/* Row 4: Hospital Name & Location */}
-            <div>
-              <label className="block text-[11px] font-bold uppercase tracking-wide text-zinc-600 dark:text-zinc-400 mb-1">
-                {language === "bn" ? "হাসপাতালের নাম ও ঠিকানা *" : "Hospital Name & Location *"}
+              <label className="block text-xs font-semibold text-[var(--text-secondary)] mb-1.5">
+                {language === "bn" ? "রোগীর নাম *" : "Patient Name *"}
               </label>
               <input
                 type="text"
-                value={hospital}
-                onChange={(e) => setHospital(e.target.value)}
-                placeholder="e.g. Dhaka Medical College Hospital, Ward 5"
-                className="w-full px-3 py-2 rounded-lg border border-zinc-200 dark:border-zinc-700 bg-zinc-50/50 dark:bg-zinc-800/60 text-xs sm:text-sm font-semibold outline-none focus:border-red-500 focus:bg-white dark:focus:bg-zinc-900 transition-colors"
+                value={recipientName}
+                onChange={(e) => setRecipientName(e.target.value)}
+                placeholder="e.g. Rahima Begum"
+                className="w-full min-h-[44px] px-3.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-main)] text-sm text-[var(--text-primary)] outline-none focus:border-[var(--brand-primary)] transition-colors"
               />
             </div>
 
-            {/* Row 5: Date & Time */}
-            <div className="grid grid-cols-2 gap-3">
-              <div>
-                <label className="block text-[11px] font-bold uppercase tracking-wide text-zinc-600 dark:text-zinc-400 mb-1">
-                  {language === "bn" ? "রক্তদানের তারিখ *" : "Date *"}
-                </label>
-                <input
-                  type="date"
-                  value={scheduledDate}
-                  onChange={(e) => setScheduledDate(e.target.value)}
-                  className="w-full px-3 py-2 rounded-lg border border-zinc-200 dark:border-zinc-700 bg-zinc-50/50 dark:bg-zinc-800/60 text-xs sm:text-sm font-semibold outline-none focus:border-red-500 focus:bg-white dark:focus:bg-zinc-900 transition-colors"
-                />
-              </div>
-
-              <div>
-                <label className="block text-[11px] font-bold uppercase tracking-wide text-zinc-600 dark:text-zinc-400 mb-1">
-                  {language === "bn" ? "সময় *" : "Time *"}
-                </label>
-                <input
-                  type="time"
-                  value={scheduledTime}
-                  onChange={(e) => setScheduledTime(e.target.value)}
-                  className="w-full px-3 py-2 rounded-lg border border-zinc-200 dark:border-zinc-700 bg-zinc-50/50 dark:bg-zinc-800/60 text-xs sm:text-sm font-semibold outline-none focus:border-red-500 focus:bg-white dark:focus:bg-zinc-900 transition-colors"
-                />
-              </div>
-            </div>
-
-            {/* Row 6: Emergency Contact Phone */}
             <div>
-              <label className="block text-[11px] font-bold uppercase tracking-wide text-zinc-600 dark:text-zinc-400 mb-1">
-                {language === "bn" ? "জরুরি যোগাযোগের নম্বর *" : "Emergency Contact Phone *"}
+              <label className="block text-xs font-semibold text-[var(--text-secondary)] mb-1.5">
+                {language === "bn" ? "রক্তের গ্রুপ *" : "Blood Group *"}
               </label>
-              <input
-                type="tel"
-                value={requesterPhone}
-                onChange={(e) => setRequesterPhone(e.target.value)}
-                placeholder="01712345678"
-                className="w-full px-3 py-2 rounded-lg border border-zinc-200 dark:border-zinc-700 bg-zinc-50/50 dark:bg-zinc-800/60 text-xs sm:text-sm font-semibold outline-none focus:border-red-500 focus:bg-white dark:focus:bg-zinc-900 transition-colors"
-              />
+              <select
+                value={bloodGroup}
+                onChange={(e) => setBloodGroup(e.target.value as BloodGroup)}
+                className="w-full min-h-[44px] px-3.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-main)] text-sm font-mono font-bold text-[var(--color-brand-red)] outline-none focus:border-[var(--brand-primary)] transition-colors"
+              >
+                {bloodGroups.map((bg) => (
+                  <option key={bg} value={bg}>{bg}</option>
+                ))}
+              </select>
             </div>
-
-            {/* Next Button with reduced border-radius */}
-            <button
-              type="button"
-              onClick={handleNext}
-              className="w-full mt-2 py-2.5 px-4 rounded-lg bg-red-600 hover:bg-red-700 active:scale-95 text-white font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-xs transition-all"
-            >
-              <span>{language === "bn" ? "পরবর্তী ধাপ (প্রেসক্রিপশন ও যাচাই)" : "Next Step (Verification Slip)"}</span>
-              <ArrowRight size={14} />
-            </button>
           </div>
-        )}
 
-        {/* Step 2: Verification Slip */}
-        {step === 2 && (
-          <div className="space-y-3.5">
-            <div className="p-3.5 rounded-lg bg-zinc-50 dark:bg-zinc-800/60 border border-zinc-200/80 dark:border-zinc-700/80 text-xs text-zinc-600 dark:text-zinc-300 space-y-1">
-              <span className="font-bold text-zinc-900 dark:text-zinc-100 block">
-                {language === "bn" ? "দ্রুত রক্তদাতা পেতে প্রেসক্রিপশন যুক্ত করুন:" : "Add Doctor Requisition to accelerate matches:"}
+          {/* Row 2: Categorized Medical Reason */}
+          <div>
+            <div className="flex items-center justify-between gap-2 mb-1.5">
+              <label className="text-xs font-semibold text-[var(--text-secondary)]">
+                {language === "bn" ? "রোগীর সমস্যা / রক্তদানের কারণ *" : "Patient Medical Issue / Reason *"}
+              </label>
+              <span className="text-xs text-[var(--color-brand-red)] font-medium">
+                {language === "bn" ? "চিকিৎসাবিজ্ঞানভিত্তিক শ্রেণিবিভাগ" : "WHO Categories"}
               </span>
-              <p className="text-[11px] leading-relaxed">
-                {language === "bn"
-                  ? "হাসপাতালের বেড টিকিট বা রক্তের চাহিদাপত্র যুক্ত করলে আমাদের ভলান্টিয়ার টিম দ্রুত যাচাই করে কেসটিকে 'ভেরিফাইড' ব্যাজ দেবে।"
-                  : "Verified requests receive 4x faster donor commitments across the national network."}
-              </p>
+            </div>
+            <select
+              value={medicalReason}
+              onChange={(e) => handleConditionSelect(e.target.value)}
+              className="w-full min-h-[44px] px-3.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-main)] text-sm text-[var(--text-primary)] outline-none focus:border-[var(--brand-primary)] transition-colors"
+            >
+              {clinicalCategories.map((cat, idx) => (
+                <optgroup key={idx} label={language === "bn" ? cat.groupBn : cat.groupEn}>
+                  {cat.items.map((item) => (
+                    <option key={item.value} value={item.value}>
+                      {language === "bn" ? item.labelBn : item.labelEn}
+                    </option>
+                  ))}
+                </optgroup>
+              ))}
+            </select>
+
+            {medicalReason === "Other Medical Emergency" && (
+              <input
+                type="text"
+                value={customMedicalReason}
+                onChange={(e) => setCustomMedicalReason(e.target.value)}
+                placeholder={language === "bn" ? "নির্দিষ্ট রোগের নাম বা সমস্যা লিখুন" : "Describe specific condition"}
+                className="w-full min-h-[44px] mt-2 px-3.5 rounded-xl border border-[var(--brand-primary)]/30 bg-[var(--brand-primary)]/5 text-sm text-[var(--text-primary)] outline-none focus:border-[var(--brand-primary)]"
+              />
+            )}
+          </div>
+
+          {/* Row 3: Blood Component & Units Needed */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label className="block text-xs font-semibold text-[var(--text-secondary)] mb-1.5">
+                {language === "bn" ? "রক্তের উপাদান *" : "Blood Component *"}
+              </label>
+              <select
+                value={bloodComponent}
+                onChange={(e) => setBloodComponent(e.target.value as any)}
+                className="w-full min-h-[44px] px-3.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-main)] text-sm text-[var(--text-primary)] outline-none focus:border-[var(--brand-primary)]"
+              >
+                <option value="whole_blood">Whole Blood (সম্পূর্ণ রক্ত)</option>
+                <option value="prbc">PRBC (লোহিত রক্তকণিকা)</option>
+                <option value="platelets">Platelets (প্লাটিলেট)</option>
+                <option value="plasma">Plasma / FFP (প্লাজমা)</option>
+              </select>
             </div>
 
             <div>
-              <label className="block text-[11px] font-bold uppercase tracking-wide text-zinc-600 dark:text-zinc-400 mb-1">
-                {language === "bn" ? "প্রেসক্রিপশন / বেড টিকিট ছবি লিংক" : "Prescription / Bed Ticket URL"}
+              <label className="block text-xs font-semibold text-[var(--text-secondary)] mb-1.5">
+                {language === "bn" ? "ব্যাগ সংখ্যা ও জরুরি মাত্রা *" : "Units & Urgency *"}
+              </label>
+              <div className="grid grid-cols-2 gap-2">
+                <input
+                  type="number"
+                  min={1}
+                  max={10}
+                  value={unitsNeeded}
+                  onChange={(e) => setUnitsNeeded(Number(e.target.value))}
+                  className="w-full min-h-[44px] px-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-main)] text-sm font-mono font-semibold text-[var(--text-primary)] outline-none focus:border-[var(--brand-primary)] text-center"
+                  placeholder="Bags"
+                />
+                <select
+                  value={urgency}
+                  onChange={(e) => setUrgency(e.target.value as UrgencyLevel)}
+                  className="w-full min-h-[44px] px-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-main)] text-xs sm:text-sm font-semibold text-[var(--text-primary)] outline-none focus:border-[var(--brand-primary)]"
+                >
+                  <option value="critical">2h Left</option>
+                  <option value="urgent">6h Left</option>
+                  <option value="standard">24h</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          {/* Row 4: Hospital Name & Location */}
+          <div>
+            <label className="block text-xs font-semibold text-[var(--text-secondary)] mb-1.5">
+              {language === "bn" ? "হাসপাতালের নাম ও ঠিকানা *" : "Hospital Name & Location *"}
+            </label>
+            <input
+              type="text"
+              value={hospital}
+              onChange={(e) => setHospital(e.target.value)}
+              placeholder="e.g. Dhaka Medical College Hospital, Ward 5"
+              className="w-full min-h-[44px] px-3.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-main)] text-sm text-[var(--text-primary)] outline-none focus:border-[var(--brand-primary)] transition-colors"
+            />
+          </div>
+
+          {/* Row 5: Date & Time */}
+          <div className="grid grid-cols-2 gap-3">
+            <div>
+              <label className="block text-xs font-semibold text-[var(--text-secondary)] mb-1.5">
+                {language === "bn" ? "রক্তদানের তারিখ *" : "Date *"}
               </label>
               <input
-                type="url"
-                value={prescriptionUrl}
-                onChange={(e) => setPrescriptionUrl(e.target.value)}
-                placeholder="https://res.cloudinary.com/... or image link"
-                className="w-full px-3 py-2 rounded-lg border border-zinc-200 dark:border-zinc-700 bg-zinc-50/50 dark:bg-zinc-800/60 text-xs sm:text-sm font-semibold outline-none focus:border-red-500"
+                type="date"
+                value={scheduledDate}
+                onChange={(e) => setScheduledDate(e.target.value)}
+                className="w-full min-h-[44px] px-3.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-main)] text-sm text-[var(--text-primary)] outline-none focus:border-[var(--brand-primary)] transition-colors"
               />
             </div>
 
             <div>
-              <label className="block text-[11px] font-bold uppercase tracking-wide text-zinc-600 dark:text-zinc-400 mb-1">
-                {language === "bn" ? "বিশেষ বার্তা (ঐচ্ছিক)" : "Additional Notes (Optional)"}
+              <label className="block text-xs font-semibold text-[var(--text-secondary)] mb-1.5">
+                {language === "bn" ? "সময় *" : "Time *"}
               </label>
-              <textarea
-                rows={3}
-                value={message}
-                onChange={(e) => setMessage(e.target.value)}
-                placeholder="e.g. Delivery surgery tomorrow morning, please come fasting."
-                className="w-full px-3 py-2 rounded-lg border border-zinc-200 dark:border-zinc-700 bg-zinc-50/50 dark:bg-zinc-800/60 text-xs sm:text-sm font-semibold outline-none focus:border-red-500"
+              <input
+                type="time"
+                value={scheduledTime}
+                onChange={(e) => setScheduledTime(e.target.value)}
+                className="w-full min-h-[44px] px-3.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-main)] text-sm text-[var(--text-primary)] outline-none focus:border-[var(--brand-primary)] transition-colors"
               />
-            </div>
-
-            <div className="flex items-center gap-3 pt-2">
-              <button
-                type="button"
-                onClick={() => setStep(1)}
-                className="w-1/3 py-2.5 rounded-lg border border-zinc-300 dark:border-zinc-700 text-xs font-bold text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors"
-              >
-                Back
-              </button>
-              <button
-                type="button"
-                onClick={handleSubmit}
-                disabled={loading}
-                className="w-2/3 py-2.5 rounded-lg bg-red-600 hover:bg-red-700 text-white font-bold text-xs uppercase tracking-wider shadow-xs disabled:opacity-50 transition-all"
-              >
-                {loading ? "Broadcasting..." : "Broadcast Emergency SOS"}
-              </button>
             </div>
           </div>
-        )}
 
-        {/* Step 3: Success Confirmation */}
-        {step === 3 && (
-          <div className="py-5 text-center space-y-3.5">
-            <div className="w-14 h-14 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-900/50 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mx-auto shadow-2xs">
-              <CheckCircle2 size={30} />
-            </div>
+          {/* Row 6: Emergency Contact Phone */}
+          <div>
+            <label className="block text-xs font-semibold text-[var(--text-secondary)] mb-1.5">
+              {language === "bn" ? "জরুরি যোগাযোগের নম্বর *" : "Emergency Contact Phone *"}
+            </label>
+            <input
+              type="tel"
+              value={requesterPhone}
+              onChange={(e) => setRequesterPhone(e.target.value)}
+              placeholder="01712345678"
+              className="w-full min-h-[44px] px-3.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-main)] text-sm font-mono text-[var(--text-primary)] outline-none focus:border-[var(--brand-primary)] transition-colors"
+            />
+          </div>
 
-            <div>
-              <h4 className="text-lg font-black text-zinc-900 dark:text-zinc-50">
-                {language === "bn" ? "আবেদন সফলভাবে প্রচারিত হয়েছে!" : "Emergency SOS Broadcast Active!"}
-              </h4>
-              <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-1 max-w-sm mx-auto">
-                {language === "bn"
-                  ? `${hospital} এলাকায় থাকা ${bloodGroup} রক্তদাতাদের কাছে পুশ অ্যালার্ট পাঠানো হচ্ছে।`
-                  : `Alerts dispatched to matching ${bloodGroup} donors around ${hospital}.`}
-              </p>
-            </div>
+          {/* Next Button */}
+          <button
+            type="button"
+            onClick={handleNext}
+            className="w-full min-h-[46px] mt-1 px-4 rounded-xl bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-white font-semibold text-sm flex items-center justify-center gap-2 transition-colors"
+          >
+            <span>{language === "bn" ? "পরবর্তী ধাপ (প্রেসক্রিপশন ও যাচাই)" : "Next Step (Verification Slip)"}</span>
+            <ArrowRight size={15} />
+          </button>
+        </div>
+      )}
 
+      {/* Step 2: Verification Slip */}
+      {step === 2 && (
+        <div className="space-y-4">
+          <div className="p-4 rounded-xl bg-[var(--bg-main)] border border-[var(--border-subtle)] text-xs sm:text-sm text-[var(--text-secondary)] space-y-1">
+            <span className="font-semibold text-[var(--text-primary)] block">
+              {language === "bn" ? "দ্রুত রক্তদাতা পেতে প্রেসক্রিপশন যুক্ত করুন:" : "Add Doctor Requisition to accelerate matches:"}
+            </span>
+            <p className="text-xs leading-relaxed">
+              {language === "bn"
+                ? "হাসপাতালের বেড টিকিট বা রক্তের চাহিদাপত্র যুক্ত করলে আমাদের ভলান্টিয়ার টিম দ্রুত যাচাই করে কেসটিকে 'ভেরিফাইড' ব্যাজ দেবে।"
+                : "Verified requests receive 4x faster donor commitments across the national network."}
+            </p>
+          </div>
+
+          <div>
+            <label className="block text-xs font-semibold text-[var(--text-secondary)] mb-1.5">
+              {language === "bn" ? "প্রেসক্রিপশন / বেড টিকিট ছবি লিংক" : "Prescription / Bed Ticket URL"}
+            </label>
+            <input
+              type="url"
+              value={prescriptionUrl}
+              onChange={(e) => setPrescriptionUrl(e.target.value)}
+              placeholder="https://res.cloudinary.com/... or image link"
+              className="w-full min-h-[44px] px-3.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-main)] text-sm text-[var(--text-primary)] outline-none focus:border-[var(--brand-primary)]"
+            />
+          </div>
+
+          <div>
+            <label className="block text-xs font-semibold text-[var(--text-secondary)] mb-1.5">
+              {language === "bn" ? "বিশেষ বার্তা (ঐচ্ছিক)" : "Additional Notes (Optional)"}
+            </label>
+            <textarea
+              rows={3}
+              value={message}
+              onChange={(e) => setMessage(e.target.value)}
+              placeholder="e.g. Delivery surgery tomorrow morning, please come fasting."
+              className="w-full p-3.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-main)] text-sm text-[var(--text-primary)] outline-none focus:border-[var(--brand-primary)]"
+            />
+          </div>
+
+          <div className="flex items-center gap-3 pt-1">
             <button
               type="button"
-              onClick={onClose}
-              className="py-2 px-5 rounded-lg bg-red-600 hover:bg-red-700 text-white text-xs font-bold uppercase tracking-wider transition-all"
+              onClick={() => setStep(1)}
+              className="w-1/3 min-h-[44px] rounded-xl border border-[var(--border-strong)] text-xs sm:text-sm font-semibold text-[var(--text-secondary)] hover:bg-[var(--bg-main)] transition-colors"
             >
-              Done
+              {language === "bn" ? "পেছনে যান" : "Back"}
+            </button>
+            <button
+              type="button"
+              onClick={handleSubmit}
+              disabled={loading}
+              className="w-2/3 min-h-[44px] px-4 rounded-xl bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-white font-semibold text-xs sm:text-sm disabled:opacity-50 transition-colors"
+            >
+              {loading
+                ? (language === "bn" ? "প্রচারিত হচ্ছে..." : "Broadcasting...")
+                : (language === "bn" ? "জরুরি SOS প্রচার করুন" : "Broadcast Emergency SOS")}
             </button>
           </div>
-        )}
-      </div>
-    </div>
+        </div>
+      )}
+
+      {/* Step 3: Success Confirmation */}
+      {step === 3 && (
+        <div className="py-6 text-center space-y-4">
+          <div className="w-14 h-14 rounded-xl bg-emerald-500/10 border border-emerald-500/25 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mx-auto">
+            <CheckCircle2 size={30} />
+          </div>
+
+          <div>
+            <h4 className="text-lg font-bold text-[var(--text-primary)]">
+              {language === "bn" ? "আবেদন সফলভাবে প্রচারিত হয়েছে!" : "Emergency SOS Broadcast Active!"}
+            </h4>
+            <p className="text-xs sm:text-sm text-[var(--text-secondary)] mt-1.5 max-w-sm mx-auto leading-relaxed">
+              {language === "bn"
+                ? `${hospital} এলাকায় থাকা ${bloodGroup} রক্তদাতাদের কাছে পুশ অ্যালার্ট পাঠানো হচ্ছে।`
+                : `Alerts dispatched to matching ${bloodGroup} donors around ${hospital}.`}
+            </p>
+          </div>
+
+          <button
+            type="button"
+            onClick={onClose}
+            className="min-h-[44px] px-6 rounded-xl bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-white text-xs sm:text-sm font-semibold transition-colors"
+          >
+            {language === "bn" ? "সম্পন্ন" : "Done"}
+          </button>
+        </div>
+      )}
+    </ClinicalDialog>
   );
 }
