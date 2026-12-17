@@ -3,9 +3,11 @@ import { connectDB } from "@/lib/db";
 import { FraudReport } from "@/models/FraudReport";
 import { User } from "@/models/User";
 import { AuditLog } from "@/models/AuditLog";
-import { getValidatedSession } from "@/lib/auth/session";
+import { getValidatedSession, revokeAllUserRefreshTokens } from "@/lib/auth/session";
 import { isValidObjectId } from "@/lib/security/validators";
 import { sanitizeText } from "@/lib/security/sanitize";
+import { getClientIp } from "@/lib/security/rateLimiter";
+import { recordSecurityEvent } from "@/lib/security/securityMonitor";
 import { z } from "zod";
 
 const fraudReviewSchema = z.object({
@@ -67,6 +69,10 @@ export async function PATCH(
         // Automatically flag and block matching user account if present
         const cleanDigits = report.reportedPhone.replace(/[^0-9]/g, "");
         if (cleanDigits.length >= 8) {
+          const matchedUsers = await User.find({
+            phone: { $regex: cleanDigits.slice(-10), $options: "i" },
+          }).select("_id");
+
           await User.updateMany(
             { phone: { $regex: cleanDigits.slice(-10), $options: "i" } },
             {
@@ -75,25 +81,33 @@ export async function PATCH(
                 status: "Blocked",
                 isAvailable: false,
               },
+              $inc: { tokenVersion: 1 },
             }
           );
+
+          for (const mu of matchedUsers) {
+            await revokeAllUserRefreshTokens(String(mu._id));
+          }
         }
       }
     }
 
     await report.save();
 
-    await AuditLog.create({
+    await recordSecurityEvent({
       action: "FRAUD_REVIEWED",
+      severity: report.status === "confirmed_fraud" ? "warn" : "info",
       performedBy: session.userId,
       targetId: id,
       targetType: "FRAUD",
+      ipAddress: getClientIp(req),
+      userAgent: req.headers.get("user-agent") || "unknown",
       metadata: {
         newStatus: report.status,
         reportedPhone: report.reportedPhone,
         adminNotes: report.adminNotes,
       },
-    }).catch(() => {});
+    });
 
     return NextResponse.json({
       success: true,
