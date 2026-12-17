@@ -2,8 +2,9 @@ import { NextRequest, NextResponse } from "next/server";
 import { connectDB } from "@/lib/db";
 import { User } from "@/models/User";
 import { AuditLog } from "@/models/AuditLog";
-import { getValidatedSession } from "@/lib/auth/session";
+import { getValidatedSession, revokeAllUserRefreshTokens } from "@/lib/auth/session";
 import { isValidObjectId, strongPasswordSchema } from "@/lib/security/validators";
+import { recordSecurityEvent } from "@/lib/security/securityMonitor";
 import { sanitizeText, escapeRegex } from "@/lib/security/sanitize";
 import bcrypt from "bcryptjs";
 import { z } from "zod";
@@ -185,8 +186,11 @@ export async function PATCH(req: NextRequest) {
     const userAgent = req.headers.get("user-agent") || "unknown";
 
     if (role) {
-      await AuditLog.create({
+      await User.findByIdAndUpdate(userId, { $inc: { tokenVersion: 1 } });
+      await revokeAllUserRefreshTokens(userId);
+      await recordSecurityEvent({
         action: "ROLE_CHANGE",
+        severity: "critical",
         performedBy: session.userId,
         targetId: userId,
         targetType: "USER",
@@ -201,8 +205,13 @@ export async function PATCH(req: NextRequest) {
     }
 
     if (status) {
-      await AuditLog.create({
+      if (status === "Blocked") {
+        await User.findByIdAndUpdate(userId, { $inc: { tokenVersion: 1 } });
+        await revokeAllUserRefreshTokens(userId);
+      }
+      await recordSecurityEvent({
         action: "STATUS_UPDATE",
+        severity: status === "Blocked" ? "warn" : "info",
         performedBy: session.userId,
         targetId: userId,
         targetType: "USER",
