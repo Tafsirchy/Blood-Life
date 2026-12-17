@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import { useLanguage } from "@/lib/i18n/context";
-import { Clock, MapPin, Building2, ArrowRight, HeartHandshake, ShieldCheck, Droplet } from "lucide-react";
+import { Clock, MapPin, Building2, ArrowRight, HeartHandshake, ShieldCheck } from "lucide-react";
 import Link from "next/link";
 import { useEmergencyCountdown } from "@/lib/hooks/useEmergencyCountdown";
 import {
@@ -36,7 +36,7 @@ function getSampleCases(useStorage: boolean = false): UrgentCase[] {
       hospital: "Dhaka Medical College Hospital (DMCH ICU-3)",
       district: "Dhaka",
       urgency: "CRITICAL",
-      hoursLeft: 1.75, // 1h 45m -> Tier 2 Code Red
+      hoursLeft: 1.75,
       expiresAt: useStorage
         ? getPersistentEmergencyDeadline("case-101", 105)
         : new Date(Date.now() + 105 * 60 * 1000).toISOString(),
@@ -52,7 +52,7 @@ function getSampleCases(useStorage: boolean = false): UrgentCase[] {
       hospital: "Chittagong Medical College Hospital",
       district: "Chittagong",
       urgency: "CRITICAL",
-      hoursLeft: 0.45, // 27 mins -> Tier 1 ICU Golden Window
+      hoursLeft: 0.45,
       expiresAt: useStorage
         ? getPersistentEmergencyDeadline("case-102", 27)
         : new Date(Date.now() + 27 * 60 * 1000).toISOString(),
@@ -68,7 +68,7 @@ function getSampleCases(useStorage: boolean = false): UrgentCase[] {
       hospital: "Sylhet MAG Osmani Medical College",
       district: "Sylhet",
       urgency: "URGENT",
-      hoursLeft: 4.5, // 4h 30m -> Tier 3 Elevated
+      hoursLeft: 4.5,
       expiresAt: useStorage
         ? getPersistentEmergencyDeadline("case-103", 270)
         : new Date(Date.now() + 270 * 60 * 1000).toISOString(),
@@ -84,7 +84,7 @@ function getSampleCases(useStorage: boolean = false): UrgentCase[] {
       hospital: "Rajshahi Medical College Hospital",
       district: "Rajshahi",
       urgency: "URGENT",
-      hoursLeft: 7.5, // 7h 30m -> Tier 4 Standard
+      hoursLeft: 7.5,
       expiresAt: useStorage
         ? getPersistentEmergencyDeadline("case-104", 450)
         : new Date(Date.now() + 450 * 60 * 1000).toISOString(),
@@ -101,106 +101,128 @@ function UrgentTransfusionCard({
   req: UrgentCase;
   language: string;
 }) {
-  const countdown = useEmergencyCountdown(req.expiresAt, req.urgency.toLowerCase() as "critical" | "urgent", req.id);
+  const countdown = useEmergencyCountdown(
+    req.expiresAt,
+    req.urgency.toLowerCase() as "critical" | "urgent",
+    req.id
+  );
   const isExpired = countdown.isMounted && countdown.isExpired;
+  const pledged = req.pledgedUnits || 0;
+  const progressPct = Math.min(100, Math.round((pledged / Math.max(1, req.units)) * 100));
 
   return (
-    <div
+    <article
       suppressHydrationWarning
-      className={`bg-white dark:bg-zinc-900 rounded-3xl border p-5 sm:p-6 shadow-xs hover:shadow-xl hover:-translate-y-0.5 transition-all duration-300 flex flex-col justify-between group relative overflow-hidden ${
+      className={`rounded-xl border p-5 flex flex-col justify-between transition-all duration-200 ${
         countdown.isCodeRed
-          ? "border-red-500/80 dark:border-red-500/60 ring-2 ring-red-500/15 shadow-red-500/5"
-          : "border-zinc-200/90 dark:border-zinc-800 hover:border-zinc-300 dark:hover:border-zinc-700"
+          ? "bg-[#c8102e]/[0.03] dark:bg-[#f43f5e]/[0.05] border-[#c8102e]/60 dark:border-[#f43f5e]/60"
+          : "bg-[var(--bg-surface)] border-[var(--border-subtle)] hover:border-[var(--border-strong)]"
       } ${isExpired ? "opacity-60 grayscale" : ""}`}
     >
-      {/* Top Accent for Code Red */}
-      {countdown.isCodeRed && (
-        <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-red-600 to-rose-600 animate-pulse" />
-      )}
-
-      {/* Top Row: Blood Group, Multi-Unit & Urgency Countdown */}
       <div>
-        <div className="flex items-center justify-between gap-2 mb-3.5">
+        {/* Blood Group + Countdown */}
+        <div className="flex items-center justify-between gap-2 pb-3.5 border-b border-[var(--border-subtle)]">
           <div className="flex items-center gap-2">
-            <span className="inline-flex items-center justify-center font-black text-sm px-2.5 py-1 rounded-lg bg-rose-50 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-900/60 shadow-2xs">
+            <span className="badge-blood text-sm px-2.5 py-1 tabular-nums">
               {req.bloodGroup}
             </span>
-            <span className="text-[11px] font-semibold text-zinc-600 dark:text-zinc-400 bg-zinc-100 dark:bg-zinc-800/80 px-2 py-0.5 rounded-md">
-              {req.units} {language === "bn" ? "ব্যাগ" : "Units"}
+            <span className="text-xs font-semibold text-[var(--text-secondary)] tabular-nums">
+              <span className="font-mono">{req.units}</span> {language === "bn" ? "ব্যাগ" : "Units"}
             </span>
           </div>
 
-          {/* Dynamic Time Escalation Badge */}
           <span
             suppressHydrationWarning
-            className={`text-[10px] sm:text-[11px] font-bold tracking-wide px-2.5 py-0.5 rounded-full flex items-center gap-1.5 shadow-2xs border ${countdown.badgeClass}`}
+            className={`text-xs font-mono font-bold px-2 py-0.5 rounded border inline-flex items-center gap-1 tabular-nums ${countdown.badgeClass}`}
           >
-            <Clock size={11} className={countdown.isCodeRed ? "animate-pulse" : ""} />
-            <span className="tabular-nums" suppressHydrationWarning>
+            <Clock size={12} aria-hidden="true" />
+            <span suppressHydrationWarning>
               {isExpired ? (language === "bn" ? "সময় শেষ" : "Expired") : countdown.formattedCountdown}
             </span>
           </span>
         </div>
 
-        {/* Patient Name & Clinical Reason */}
-        <h3 className="text-base font-bold text-zinc-900 dark:text-zinc-100 mb-1 tracking-tight group-hover:text-rose-600 dark:group-hover:text-rose-400 transition-colors">
-          {req.patientName}
-        </h3>
-        <div className="mb-2.5">
-          <span className="inline-block text-[11px] font-medium text-zinc-600 dark:text-zinc-300 bg-zinc-50 dark:bg-zinc-800/60 border border-zinc-200/70 dark:border-zinc-700/60 px-2.5 py-0.5 rounded-md">
+        {/* Patient & Medical Purpose */}
+        <div className="pt-3.5 space-y-1">
+          <h3 className="text-base sm:text-lg font-bold text-[var(--text-primary)] tracking-tight">
+            {req.patientName}
+          </h3>
+          <p className="text-xs sm:text-sm font-medium text-[var(--text-secondary)] line-clamp-1">
             {req.purpose}
-          </span>
+          </p>
         </div>
 
-        {/* Multi-bag fulfillment tracker */}
-        <div className="mb-3 flex items-center justify-between text-[10.5px] font-semibold text-zinc-500 dark:text-zinc-400">
-          <span>{language === "bn" ? "রক্ত পাওয়ার স্থিতি:" : "Pledge Status:"}</span>
-          <span className={req.pledgedUnits && req.pledgedUnits > 0 ? "text-emerald-600 dark:text-emerald-400 font-bold" : "text-amber-600 dark:text-amber-400 font-bold"}>
-            {req.pledgedUnits || 0} / {req.units} {language === "bn" ? "ব্যাগ নিশ্চিত" : "Secured"}
-          </span>
-        </div>
-
-        {/* Hospital, District & Verification Badge */}
-        <div className="space-y-2 pt-3 border-t border-zinc-100 dark:border-zinc-800/80 text-xs text-zinc-600 dark:text-zinc-400">
-          <div className="flex items-start gap-2">
-            <Building2 size={14} className="shrink-0 mt-0.5 text-zinc-400 dark:text-zinc-500" />
-            <span className="line-clamp-1 font-medium text-zinc-800 dark:text-zinc-200">{req.hospital}</span>
+        {/* Pledge Progress Bar */}
+        <div className="mt-4 space-y-1.5">
+          <div className="flex items-center justify-between text-xs font-semibold">
+            <span className="text-[var(--text-muted)]">
+              {language === "bn" ? "নিশ্চিত ব্যাগ" : "Units Pledged"}
+            </span>
+            <span
+              className={`font-mono font-bold tabular-nums ${
+                pledged > 0
+                  ? "text-[#047857] dark:text-[#34d399]"
+                  : "text-[#b45309] dark:text-[#fbbf24]"
+              }`}
+            >
+              {pledged} / {req.units}
+            </span>
           </div>
-          <div className="flex items-center justify-between text-xs pt-0.5">
-            <span className="flex items-center gap-1.5 text-zinc-500 dark:text-zinc-400">
-              <MapPin size={13} className="shrink-0 text-zinc-400" />
+          <div className="h-1.5 w-full rounded-full bg-[var(--surface-card)] overflow-hidden">
+            <div
+              className={`h-full rounded-full transition-all ${
+                pledged >= req.units ? "bg-emerald-600" : "bg-[#c8102e]"
+              }`}
+              style={{ width: `${progressPct}%` }}
+            />
+          </div>
+        </div>
+
+        {/* Hospital & District */}
+        <div className="mt-4 pt-3 border-t border-[var(--border-subtle)] space-y-1.5 text-xs sm:text-sm text-[var(--text-secondary)]">
+          <div className="flex items-start gap-2">
+            <Building2 size={15} className="shrink-0 mt-0.5 text-[var(--text-muted)]" aria-hidden="true" />
+            <span className="line-clamp-1 font-medium text-[var(--text-primary)]">{req.hospital}</span>
+          </div>
+          <div className="flex items-center justify-between pt-0.5">
+            <span className="inline-flex items-center gap-1.5 text-xs text-[var(--text-muted)]">
+              <MapPin size={13} className="shrink-0" aria-hidden="true" />
               <span>{req.district}</span>
             </span>
 
-            <span className="inline-flex items-center gap-1 text-[10px] font-bold text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/40 px-2 py-0.5 rounded-full border border-emerald-200/60 dark:border-emerald-900/40">
-              <ShieldCheck size={11} className="text-emerald-600 dark:text-emerald-400" />
+            <span className="inline-flex items-center gap-1 text-xs font-bold text-[#047857] dark:text-[#34d399]">
+              <ShieldCheck size={13} aria-hidden="true" />
               <span>{language === "bn" ? "যাচাইকৃত" : "Verified"}</span>
             </span>
           </div>
         </div>
       </div>
 
-      {/* Action Button */}
+      {/* Primary Action */}
       <Link
         suppressHydrationWarning
         href={`/requests/${req.id}`}
-        className={`w-full mt-4 py-2.5 px-4 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-2 shadow-xs group-hover:shadow ${
+        className={`w-full min-h-[44px] mt-4 py-2.5 px-4 rounded-lg text-sm font-bold transition-colors flex items-center justify-center gap-2 ${
           isExpired
-            ? "bg-zinc-200 text-zinc-500 cursor-not-allowed pointer-events-none"
+            ? "bg-[var(--surface-card)] text-[var(--text-muted)] cursor-not-allowed pointer-events-none"
             : countdown.isCodeRed
-            ? "bg-red-600 hover:bg-red-700 text-white shadow-red-600/25"
-            : "bg-zinc-900 hover:bg-rose-600 dark:bg-zinc-100 dark:hover:bg-rose-600 text-white dark:text-zinc-900 dark:hover:text-white"
+            ? "bg-[#c8102e] hover:bg-[#a60d26] text-white"
+            : "bg-[var(--text-primary)] hover:bg-[#c8102e] text-[var(--bg-surface)] dark:hover:text-white"
         }`}
       >
-        <HeartHandshake size={15} className={countdown.isCodeRed ? "text-white" : "text-rose-400 dark:text-rose-600 group-hover:text-white transition-colors"} />
+        <HeartHandshake size={15} aria-hidden="true" />
         <span suppressHydrationWarning>
           {isExpired
-            ? (language === "bn" ? "সময়সীমা শেষ" : "Window Elapsed")
-            : (language === "bn" ? "রক্তদানে সাড়া দিন" : "Pledge to Help")}
+            ? language === "bn"
+              ? "সময়সীমা শেষ"
+              : "Window Elapsed"
+            : language === "bn"
+            ? "রক্তদানে সাড়া দিন"
+            : "Pledge to Help"}
         </span>
-        <ArrowRight size={13} className="opacity-70 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all" />
+        <ArrowRight size={13} aria-hidden="true" />
       </Link>
-    </div>
+    </article>
   );
 }
 
@@ -210,7 +232,6 @@ export function UrgentTransfusionQueue() {
 
   useEffect(() => {
     let isSubscribed = true;
-    // Safely hydrate stored localStorage values once mounted on client
     setCases(getSampleCases(true));
 
     const fetchLiveCases = async () => {
@@ -238,7 +259,7 @@ export function UrgentTransfusionQueue() {
           }
         }
       } catch {
-        // Fallback to sample cases smoothly
+        // Fallback smoothly
       }
       if (isSubscribed) {
         setCases(getSampleCases());
@@ -253,34 +274,30 @@ export function UrgentTransfusionQueue() {
   }, []);
 
   return (
-    <section className="py-10 sm:py-14 border-b border-[var(--border-subtle)] bg-gradient-to-b from-white via-rose-50/15 to-white dark:from-zinc-900/40 dark:via-zinc-950 dark:to-zinc-900/40 relative">
+    <section className="py-12 sm:py-16 border-b border-[var(--border-subtle)] bg-[var(--bg-main)]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
-          <div>
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-rose-50 dark:bg-rose-950/50 border border-rose-200/80 dark:border-rose-900/60 text-rose-700 dark:text-rose-300 text-[11px] font-bold uppercase tracking-wider mb-2 shadow-2xs">
-              <Droplet size={13} className="text-rose-600 fill-rose-600/30" />
-              <span>{language === "bn" ? "জরুরি রক্ত পরিসঞ্চালন কিউ" : "CRITICAL SURGERY QUEUE"}</span>
-            </div>
-            <h2 className="text-2xl sm:text-3xl font-black text-zinc-900 dark:text-zinc-50 tracking-tight">
-              {language === "bn" ? "জরুরি রক্তের চলমান আবেদন" : "Urgent Transfusion Queue"}
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+          <div className="space-y-2">
+            <div className="editorial-rule-crimson" aria-hidden="true" />
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-[var(--text-primary)] tracking-tight">
+              {language === "bn" ? "জরুরি রক্তের চলমান আবেদন" : "Urgent Hospital Transfusion Queue"}
             </h2>
-            <p className="text-xs sm:text-sm text-zinc-500 dark:text-zinc-400 mt-1 max-w-xl">
+            <p className="text-sm sm:text-base text-[var(--text-secondary)] max-w-xl">
               {language === "bn"
-                ? "হাসপাতাল ও ডাক্তার প্রেসক্রিপশন দ্বারা যাচাইকৃত সরাসরি রক্তের চাহিদা। সময় কমার সাথে সাথে স্বয়ংক্রিয় জরুরি অ্যালার্ট তীব্রতর হয়।"
-                : "Real-time doctor verified requests. Dynamic alert intensity escalates as surgery time approaches."}
+                ? "হাসপাতাল ও ডাক্তার প্রেসক্রিপশন দ্বারা যাচাইকৃত সরাসরি রক্তের চাহিদা।"
+                : "Doctor-verified surgical and ICU blood requisitions sorted by clinical window."}
             </p>
           </div>
 
           <Link
             href="/search?tab=requests"
-            className="inline-flex items-center gap-1.5 text-xs font-bold text-rose-600 dark:text-rose-400 hover:text-rose-700 dark:hover:text-rose-300 group shrink-0 transition-colors"
+            className="min-h-[44px] px-4 py-2.5 rounded-lg border border-[var(--border-strong)] hover:border-[#c8102e] text-xs sm:text-sm font-bold text-[var(--text-primary)] hover:text-[#c8102e] dark:hover:text-[#fb7185] inline-flex items-center gap-2 shrink-0 transition-colors self-start sm:self-auto"
           >
-            <span>{language === "bn" ? "সকল জরুরি আবেদন দেখুন" : "View All Emergency Requests"}</span>
-            <ArrowRight size={14} className="group-hover:translate-x-0.5 transition-transform" />
+            <span>{language === "bn" ? "সকল জরুরি আবেদন দেখুন" : "View All Requests"}</span>
+            <ArrowRight size={14} aria-hidden="true" />
           </Link>
         </div>
 
-        {/* Live Queue Cards with Dynamic Escalation Tiers */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
           {cases.map((req) => (
             <UrgentTransfusionCard key={req.id} req={req} language={language} />
