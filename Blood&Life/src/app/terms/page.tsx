@@ -16,12 +16,14 @@ export default function TermsPage() {
       <main className="flex-1 py-8 sm:py-12">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 space-y-8">
           {/* Header */}
-          <div className="space-y-2">
-            <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-red-500/10 border border-red-500/20 text-red-500 text-[11px] font-bold uppercase tracking-wider">
-              <FileText size={12} />
-              <span>{language === "bn" ? "ব্যবহারের নীতিমালা" : "TERMS OF SERVICE"}</span>
+          <div className="space-y-2.5 pb-4 border-b border-[var(--border-subtle)]">
+            <div className="flex items-center gap-2.5">
+              <span className="editorial-rule-crimson" aria-hidden="true" />
+              <span className="text-xs font-semibold uppercase tracking-wider text-[var(--color-brand-red)]">
+                {language === "bn" ? "ব্যবহারের নীতিমালা" : "Terms of Service"}
+              </span>
             </div>
-            <h1 className="text-2xl sm:text-4xl font-black text-[var(--text-primary)] tracking-tight">
+            <h1 className="text-2xl sm:text-4xl font-bold text-[var(--text-primary)] tracking-tight">
               {language === "bn"
                 ? "ব্লাড অ্যান্ড লাইফ (BLOOD&LIFE) ব্যবহারের শর্তাবলী ও আচরণবিধি"
                 : "Terms of Service & Code of Conduct"}
@@ -33,11 +35,11 @@ export default function TermsPage() {
             </p>
           </div>
 
-          <div className="space-y-6 text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed">
-            <div className="card-clinical p-6 border border-[var(--border-subtle)] space-y-3">
-              <div className="flex items-center gap-2 text-red-500 font-bold">
+          <div className="space-y-5 text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed">
+            <div className="rounded-xl bg-[var(--bg-surface)] p-6 border border-[var(--border-subtle)] space-y-2.5">
+              <div className="flex items-center gap-2 text-[var(--color-brand-red)] font-semibold">
                 <XCircle size={18} />
-                <h2 className="text-sm sm:text-base font-black text-[var(--text-primary)]">
+                <h2 className="text-base sm:text-lg font-bold text-[var(--text-primary)]">
                   {language === "bn" ? "১. রক্ত কেনাবেচা সম্পূর্ণ নিষিদ্ধ" : "1. Strict Prohibition of Commercial Blood Sales"}
                 </h2>
               </div>
@@ -48,10 +50,10 @@ export default function TermsPage() {
               </p>
             </div>
 
-            <div className="card-clinical p-6 border border-[var(--border-subtle)] space-y-3">
-              <div className="flex items-center gap-2 text-emerald-500 font-bold">
+            <div className="rounded-xl bg-[var(--bg-surface)] p-6 border border-[var(--border-subtle)] space-y-2.5">
+              <div className="flex items-center gap-2 text-emerald-600 dark:text-emerald-400 font-semibold">
                 <CheckCircle2 size={18} />
-                <h2 className="text-sm sm:text-base font-black text-[var(--text-primary)]">
+                <h2 className="text-base sm:text-lg font-bold text-[var(--text-primary)]">
                   {language === "bn" ? "২. ৯০ দিনের স্বাস্থ্য বিরতি মেনে চলা" : "2. Mandatory 90-Day Biological Cooldown"}
                 </h2>
               </div>
@@ -62,10 +64,10 @@ export default function TermsPage() {
               </p>
             </div>
 
-            <div className="card-clinical p-6 border border-[var(--border-subtle)] space-y-3">
-              <div className="flex items-center gap-2 text-blue-500 font-bold">
+            <div className="rounded-xl bg-[var(--bg-surface)] p-6 border border-[var(--border-subtle)] space-y-2.5">
+              <div className="flex items-center gap-2 text-blue-600 dark:text-blue-400 font-semibold">
                 <ShieldCheck size={18} />
-                <h2 className="text-sm sm:text-base font-black text-[var(--text-primary)]">
+                <h2 className="text-base sm:text-lg font-bold text-[var(--text-primary)]">
                   {language === "bn" ? "৩. প্রেসক্রিপশন ও তথ্যের সত্যতা" : "3. Authenticity of Hospital Requisitions"}
                 </h2>
               </div>
