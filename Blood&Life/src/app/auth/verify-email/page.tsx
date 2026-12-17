@@ -246,31 +246,31 @@ function VerifyEmailContent() {
 
   return (
     <div className="min-h-screen w-full bg-[var(--bg-main)] text-[var(--text-primary)] flex flex-col items-center justify-center p-4 sm:p-6">
-      <div className="max-w-sm sm:max-w-md w-full card-clinical p-4 sm:p-6 border border-[var(--border-subtle)] shadow-xl text-center space-y-3.5 rounded-2xl mx-auto my-auto">
+      <div className="max-w-sm sm:max-w-md w-full bg-[var(--bg-surface)] p-5 sm:p-7 border border-[var(--border-strong)] shadow-xl text-center space-y-4 rounded-xl mx-auto my-auto">
         
         {/* Header Icon */}
-        <div className="w-11 h-11 rounded-xl bg-red-600/10 border border-red-500/20 text-red-600 flex items-center justify-center mx-auto shadow-xs">
+        <div className="w-12 h-12 rounded-xl bg-[var(--brand-primary)]/10 border border-[var(--brand-primary)]/20 text-[var(--color-brand-red)] flex items-center justify-center mx-auto">
           {status === "success" ? (
-            <ShieldCheck size={22} className="text-emerald-500" />
+            <ShieldCheck size={24} className="text-emerald-600 dark:text-emerald-400" />
           ) : status === "verifying" ? (
-            <div className="w-6 h-6 border-2 border-red-600 border-t-transparent rounded-full animate-spin" />
+            <div className="w-6 h-6 border-2 border-[var(--brand-primary)] border-t-transparent rounded-full animate-spin" />
           ) : (
-            <KeyRound size={20} />
+            <KeyRound size={22} />
           )}
         </div>
 
         {/* ================= SUCCESS STATE ================= */}
         {status === "success" ? (
-          <div className="space-y-3 animate-in fade-in duration-300">
-            <div className="w-10 h-10 bg-emerald-500/15 border border-emerald-500/30 text-emerald-500 rounded-full flex items-center justify-center mx-auto">
+          <div className="space-y-4">
+            <div className="w-11 h-11 bg-emerald-500/10 border border-emerald-500/25 text-emerald-600 dark:text-emerald-400 rounded-xl flex items-center justify-center mx-auto">
               <CheckCircle2 size={22} />
             </div>
 
             <div>
-              <h2 className="text-lg sm:text-xl font-black text-[var(--text-primary)]">
+              <h2 className="text-lg sm:text-xl font-bold text-[var(--text-primary)]">
                 {language === "bn" ? "ইমেইল সফলভাবে ভেরিফাইড!" : "Email Successfully Verified!"}
               </h2>
-              <p className="text-xs text-[var(--text-secondary)] mt-1 leading-relaxed">
+              <p className="text-xs sm:text-sm text-[var(--text-secondary)] mt-1.5 leading-relaxed">
                 {language === "bn"
                   ? "আপনার BLOOD&LIFE অ্যাকাউন্ট সক্রিয় হয়েছে। এখন আপনি জরুরি রক্তের আবেদন ও রক্তদানে অংশ নিতে পারবেন।"
                   : "Your account is now activated. You have full access to life-saving emergency requests and donor matches."}
@@ -280,21 +280,21 @@ function VerifyEmailContent() {
             <div className="pt-1">
               <Link
                 href="/dashboard"
-                className="w-full btn-emergency !py-2 text-xs font-bold inline-flex items-center justify-center gap-2 shadow-md hover:shadow-red-500/20 rounded-xl"
+                className="w-full min-h-[44px] rounded-xl bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-white text-xs sm:text-sm font-semibold inline-flex items-center justify-center gap-2 transition-colors"
               >
                 <span>{language === "bn" ? "ড্যাশবোর্ডে প্রবেশ করুন" : "Proceed to Dashboard"}</span>
-                <ArrowRight size={14} />
+                <ArrowRight size={15} />
               </Link>
             </div>
           </div>
         ) : (
           /* ================= CODE ENTRY / VERIFY FORM ================= */
-          <div className="space-y-3">
+          <div className="space-y-4">
             <div>
-              <h2 className="text-lg sm:text-xl font-black text-[var(--text-primary)] leading-tight">
+              <h2 className="text-lg sm:text-xl font-bold text-[var(--text-primary)] leading-tight">
                 {language === "bn" ? "ইমেইল ভেরিফিকেশন কোড" : "Verify Email with Code"}
               </h2>
-              <p className="text-[11px] text-[var(--text-muted)] mt-0.5 leading-snug">
+              <p className="text-xs sm:text-sm text-[var(--text-muted)] mt-1 leading-snug">
                 {language === "bn"
                   ? "আপনার ইমেইলে প্রেরিত ৬-সংখ্যার কোডটি নিচে প্রদান করুন।"
                   : "Enter the 6-digit verification code sent to your registered inbox."}
@@ -302,20 +302,20 @@ function VerifyEmailContent() {
             </div>
 
             {/* Target Email Banner & Edit Option */}
-            <div className="py-1.5 px-3 rounded-xl bg-[var(--bg-main)] border border-[var(--border-subtle)] text-xs text-[var(--text-secondary)] flex items-center justify-between gap-2">
-              <div className="flex items-center gap-2 truncate text-left">
-                <Mail size={14} className="text-red-500 shrink-0" />
+            <div className="min-h-[44px] py-2 px-3.5 rounded-xl bg-[var(--bg-main)] border border-[var(--border-subtle)] text-xs sm:text-sm text-[var(--text-secondary)] flex items-center justify-between gap-2">
+              <div className="flex items-center gap-2 truncate text-left flex-1">
+                <Mail size={15} className="text-[var(--color-brand-red)] shrink-0" />
                 {isEditingEmail ? (
                   <input
                     type="email"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="name@example.com"
-                    className="w-full bg-transparent border-b border-red-500 text-xs font-semibold text-[var(--text-primary)] outline-none"
+                    className="w-full bg-transparent border-b border-[var(--brand-primary)] text-xs sm:text-sm font-semibold text-[var(--text-primary)] outline-none"
                     autoFocus
                   />
                 ) : (
-                  <span className="font-semibold text-[var(--text-primary)] truncate text-xs">
+                  <span className="font-semibold text-[var(--text-primary)] truncate">
                     {email || (language === "bn" ? "ইমেইল প্রদান করুন" : "No email entered")}
                   </span>
                 )}
@@ -323,15 +323,15 @@ function VerifyEmailContent() {
               <button
                 type="button"
                 onClick={() => setIsEditingEmail(!isEditingEmail)}
-                className="text-[11px] font-bold text-red-500 hover:text-red-600 flex items-center gap-1 shrink-0"
+                className="min-h-[36px] px-2 text-xs font-semibold text-[var(--color-brand-red)] hover:underline flex items-center gap-1 shrink-0"
               >
-                <Edit2 size={11} />
+                <Edit2 size={12} />
                 <span>{isEditingEmail ? (language === "bn" ? "ঠিক আছে" : "Done") : (language === "bn" ? "পরিবর্তন" : "Change")}</span>
               </button>
             </div>
 
             {/* 6-Box OTP Code Input */}
-            <form onSubmit={handleManualSubmit} className="space-y-3">
+            <form onSubmit={handleManualSubmit} className="space-y-4">
               <div className="flex justify-center items-center gap-1.5 sm:gap-2">
                 {digits.map((digit, index) => (
                   <input
@@ -347,10 +347,10 @@ function VerifyEmailContent() {
                     onChange={(e) => handleDigitChange(index, e.target.value)}
                     onKeyDown={(e) => handleKeyDown(index, e)}
                     onPaste={handlePasteEvent}
-                    className={`w-9.5 h-11 sm:w-11 sm:h-12 text-center text-lg sm:text-xl font-mono font-black rounded-lg border-2 transition-all outline-none ${
+                    className={`w-10 h-12 sm:w-11 sm:h-12 text-center text-lg sm:text-xl font-mono font-bold rounded-xl border transition-colors outline-none ${
                       digit
-                        ? "border-red-500 bg-red-500/5 text-red-600 dark:text-red-400 ring-1 ring-red-500/20"
-                        : "border-[var(--border-subtle)] bg-[var(--bg-main)] text-[var(--text-primary)] hover:border-red-400 focus:border-red-500 focus:ring-1 focus:ring-red-500/20"
+                        ? "border-[var(--brand-primary)] bg-[var(--brand-primary)]/5 text-[var(--color-brand-red)] ring-1 ring-[var(--brand-primary)]/20"
+                        : "border-[var(--border-subtle)] bg-[var(--bg-main)] text-[var(--text-primary)] hover:border-[var(--border-strong)] focus:border-[var(--brand-primary)]"
                     }`}
                   />
                 ))}
@@ -358,7 +358,7 @@ function VerifyEmailContent() {
 
               {/* Error Alert */}
               {status === "error" && errorMessage && (
-                <div className="py-1.5 px-2.5 rounded-lg bg-red-500/10 border border-red-500/20 text-red-500 text-xs font-semibold flex items-center gap-2 text-left animate-in fade-in">
+                <div className="p-3 rounded-xl bg-[var(--brand-primary)]/10 border border-[var(--brand-primary)]/25 text-[var(--color-brand-red)] text-xs font-semibold flex items-center gap-2 text-left">
                   <AlertCircle size={15} className="shrink-0" />
                   <span>{errorMessage}</span>
                 </div>
@@ -366,7 +366,7 @@ function VerifyEmailContent() {
 
               {/* Resend Success Alert */}
               {resendMessage && (
-                <div className="py-1.5 px-2.5 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 dark:text-emerald-400 text-xs font-semibold text-left animate-in fade-in">
+                <div className="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/25 text-emerald-700 dark:text-emerald-400 text-xs font-semibold text-left">
                   {resendMessage}
                 </div>
               )}
@@ -375,16 +375,16 @@ function VerifyEmailContent() {
               <button
                 type="submit"
                 disabled={status === "verifying" || digits.join("").length !== 6 || !email}
-                className="w-full btn-emergency !py-2 text-xs font-bold inline-flex items-center justify-center gap-1.5 disabled:opacity-50 transition-all shadow-md rounded-xl"
+                className="w-full min-h-[44px] rounded-xl bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-white text-xs sm:text-sm font-semibold inline-flex items-center justify-center gap-2 disabled:opacity-50 transition-colors"
               >
                 {status === "verifying" ? (
                   <>
-                    <RefreshCw size={13} className="animate-spin" />
+                    <RefreshCw size={14} className="animate-spin" />
                     <span>{language === "bn" ? "যাচাই করা হচ্ছে..." : "Verifying Code..."}</span>
                   </>
                 ) : (
                   <>
-                    <ShieldCheck size={15} />
+                    <ShieldCheck size={16} />
                     <span>{language === "bn" ? "কোড ভেরিফাই করুন" : "Verify Code"}</span>
                   </>
                 )}
@@ -392,17 +392,17 @@ function VerifyEmailContent() {
             </form>
 
             {/* Resend Section */}
-            <div className="border-t border-[var(--border-subtle)] pt-2 space-y-1">
-              <p className="text-[11px] text-[var(--text-muted)]">
+            <div className="border-t border-[var(--border-subtle)] pt-3 space-y-1.5">
+              <p className="text-xs text-[var(--text-muted)]">
                 {language === "bn" ? "ইমেইলে কোড পাননি?" : "Didn't receive the code in your inbox?"}
               </p>
               <button
                 type="button"
                 onClick={handleResend}
                 disabled={resending || resendCooldown > 0}
-                className="text-xs font-bold text-red-500 hover:text-red-400 disabled:opacity-50 disabled:cursor-not-allowed inline-flex items-center gap-1 transition-colors"
+                className="min-h-[36px] text-xs sm:text-sm font-semibold text-[var(--color-brand-red)] hover:underline disabled:opacity-50 disabled:cursor-not-allowed inline-flex items-center gap-1.5 transition-colors"
               >
-                <RefreshCw size={12} className={resending ? "animate-spin" : ""} />
+                <RefreshCw size={13} className={resending ? "animate-spin" : ""} />
                 <span>
                   {resending
                     ? language === "bn"
@@ -417,28 +417,28 @@ function VerifyEmailContent() {
                     : "Resend Code"}
                 </span>
               </button>
-              <p className="text-[10px] text-[var(--text-muted)] mt-0.5">
+              <p className="text-xs text-[var(--text-muted)]">
                 {language === "bn"
-                  ? "💡 আপনার স্প্যাম বা প্রোমোশন ফোল্ডারও চেক করে দেখুন।"
-                  : "💡 Also check your spam or promotions folder."}
+                  ? "আপনার স্প্যাম বা প্রোমোশন ফোল্ডারও চেক করে দেখুন।"
+                  : "Also check your spam or promotions folder."}
               </p>
             </div>
           </div>
         )}
 
         {/* Footer Navigation */}
-        <div className="border-t border-[var(--border-subtle)] pt-2.5 flex items-center justify-between text-xs">
+        <div className="border-t border-[var(--border-subtle)] pt-3 flex items-center justify-between text-xs">
           <Link
             href="/auth/login"
-            className="text-[11px] text-[var(--text-muted)] hover:text-red-500 transition-colors inline-block"
+            className="text-xs font-medium text-[var(--text-muted)] hover:text-[var(--color-brand-red)] transition-colors inline-block"
           >
             {language === "bn" ? "← লগইন পেজ" : "← Sign In"}
           </Link>
           <Link
             href="/"
-            className="text-[11px] text-[var(--text-muted)] hover:text-red-500 transition-colors inline-flex items-center gap-1"
+            className="text-xs font-medium text-[var(--text-muted)] hover:text-[var(--color-brand-red)] transition-colors inline-flex items-center gap-1"
           >
-            <Home size={11} />
+            <Home size={12} />
             <span>{language === "bn" ? "হোম পেজ" : "Home"}</span>
           </Link>
         </div>
