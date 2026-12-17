@@ -1,6 +1,6 @@
 import { connectDB } from "@/lib/db";
-import { AuditLog } from "@/models/AuditLog";
 import { checkRateLimit } from "./rateLimiter";
+import { recordSecurityEvent } from "./securityMonitor";
 import { SessionPayload } from "@/lib/auth/jwt";
 
 export function maskPhoneNumber(phone: string): string {
@@ -50,10 +50,11 @@ export async function revealDonorContact({
     };
   }
 
-  // Create immutable Audit Log entry
+  // Create immutable monitored Audit Log entry
   await connectDB();
-  await AuditLog.create({
+  await recordSecurityEvent({
     action: "CONTACT_REVEAL",
+    severity: "info",
     performedBy: requester.userId,
     targetId: donorId,
     targetType: "DONOR",
