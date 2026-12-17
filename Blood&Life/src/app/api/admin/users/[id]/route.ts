@@ -1,9 +1,10 @@
 import { NextRequest, NextResponse } from "next/server";
 import { connectDB } from "@/lib/db";
 import { User } from "@/models/User";
-import { AuditLog } from "@/models/AuditLog";
-import { getValidatedSession } from "@/lib/auth/session";
+import { getValidatedSession, revokeAllUserRefreshTokens } from "@/lib/auth/session";
 import { isValidObjectId } from "@/lib/security/validators";
+import { getClientIp } from "@/lib/security/rateLimiter";
+import { recordSecurityEvent } from "@/lib/security/securityMonitor";
 
 export async function DELETE(
   req: NextRequest,
@@ -33,17 +34,22 @@ export async function DELETE(
       return NextResponse.json({ error: "User not found" }, { status: 404 });
     }
 
-    await AuditLog.create({
+    await revokeAllUserRefreshTokens(id);
+
+    await recordSecurityEvent({
       action: "USER_DELETED",
+      severity: "warn",
       performedBy: session.userId,
       targetId: id,
       targetType: "USER",
+      ipAddress: getClientIp(req),
+      userAgent: req.headers.get("user-agent") || "unknown",
       metadata: {
         email: deleted.email,
         name: deleted.name,
         role: deleted.role,
       },
-    }).catch(() => {});
+    });
 
     return NextResponse.json({
       success: true,
