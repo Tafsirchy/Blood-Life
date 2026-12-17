@@ -45,33 +45,33 @@ export default function ForgotPasswordPage() {
           <div className="flex justify-center">
             <BloodLagbeLogo size="lg" />
           </div>
-          <h1 className="text-xl sm:text-2xl font-black text-[var(--text-primary)]">
+          <h1 className="text-xl sm:text-2xl font-bold text-[var(--text-primary)] tracking-tight">
             {language === "bn" ? "পাসওয়ার্ড ভুলে গেছেন?" : "Forgot Your Password?"}
           </h1>
-          <p className="text-xs text-[var(--text-secondary)]">
+          <p className="text-xs sm:text-sm text-[var(--text-secondary)]">
             {language === "bn"
               ? "আপনার অ্যাকাউন্টের নিবন্ধিত ইমেইল দিন। আমরা পাসওয়ার্ড রিসেট লিঙ্ক পাঠিয়ে দেব।"
               : "Enter your registered email address to receive a secure recovery link."}
           </p>
         </div>
 
-        <div className="card-clinical p-6 border-2 border-[var(--border-subtle)] space-y-4">
+        <div className="rounded-xl bg-[var(--bg-surface)] p-6 border border-[var(--border-strong)] space-y-4">
           {error && (
-            <div className="p-3 rounded-lg bg-red-500/10 border border-red-500/20 text-red-500 text-xs font-bold">
+            <div className="p-3 rounded-xl bg-[var(--brand-primary)]/10 border border-[var(--brand-primary)]/25 text-[var(--color-brand-red)] text-xs sm:text-sm font-semibold">
               {error}
             </div>
           )}
 
           {submitted ? (
             <div className="space-y-4 text-center py-4">
-              <div className="w-12 h-12 rounded-full bg-emerald-500/10 text-emerald-500 flex items-center justify-center mx-auto">
+              <div className="w-12 h-12 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 flex items-center justify-center mx-auto">
                 <CheckCircle2 size={24} />
               </div>
-              <div className="space-y-1">
-                <h3 className="text-sm font-bold text-[var(--text-primary)]">
+              <div className="space-y-1.5">
+                <h3 className="text-base font-bold text-[var(--text-primary)]">
                   {language === "bn" ? "রিসেট লিংক পাঠানো হয়েছে!" : "Check Your Inbox"}
                 </h3>
-                <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
+                <p className="text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed">
                   {language === "bn"
                     ? `যদি এই ইমেইল (${email}) দিয়ে অ্যাকাউন্ট খোলা থাকে, তবে ৩০ মিনিটের জন্য একটি রিসেট লিংক পাঠানো হয়েছে।`
                     : `If an account exists for ${email}, a password reset link has been dispatched. The link is valid for 30 minutes.`}
@@ -79,7 +79,7 @@ export default function ForgotPasswordPage() {
               </div>
               <Link
                 href="/auth/login"
-                className="inline-flex items-center justify-center gap-2 text-xs font-bold text-red-500 hover:text-red-400 pt-2"
+                className="min-h-[40px] inline-flex items-center justify-center gap-2 text-xs sm:text-sm font-semibold text-[var(--color-brand-red)] hover:underline pt-1"
               >
                 <ArrowLeft size={14} />
                 <span>{language === "bn" ? "লগইন পেজে ফিরে যান" : "Return to Sign In"}</span>
@@ -88,18 +88,18 @@ export default function ForgotPasswordPage() {
           ) : (
             <form onSubmit={handleSubmit} className="space-y-4">
               <div>
-                <label className="block text-xs font-bold text-[var(--text-secondary)] mb-1">
+                <label className="block text-xs font-semibold text-[var(--text-secondary)] mb-1.5">
                   {language === "bn" ? "ইমেইল এড্রেস" : "Email Address"}
                 </label>
                 <div className="relative">
-                  <Mail size={16} className="absolute left-3 top-3 text-[var(--text-muted)]" />
+                  <Mail size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[var(--text-muted)]" />
                   <input
                     type="email"
                     required
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="name@example.com"
-                    className="w-full pl-9 pr-3 py-2.5 rounded-lg bg-[var(--bg-main)] border border-[var(--border-subtle)] text-xs font-medium outline-none focus:border-red-500"
+                    className="w-full min-h-[44px] pl-10 pr-3.5 rounded-xl bg-[var(--bg-main)] border border-[var(--border-subtle)] text-sm text-[var(--text-primary)] outline-none focus:border-[var(--brand-primary)] transition-colors"
                   />
                 </div>
               </div>
@@ -107,9 +107,9 @@ export default function ForgotPasswordPage() {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full btn-emergency !py-2.5 text-xs font-bold flex items-center justify-center gap-2"
+                className="w-full min-h-[44px] rounded-xl bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-white text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 transition-colors disabled:opacity-50"
               >
-                <Send size={14} />
+                <Send size={15} />
                 <span>
                   {loading
                     ? language === "bn"
@@ -121,12 +121,12 @@ export default function ForgotPasswordPage() {
                 </span>
               </button>
 
-              <div className="text-center pt-2 border-t border-[var(--border-subtle)]">
+              <div className="text-center pt-3 border-t border-[var(--border-subtle)]">
                 <Link
                   href="/auth/login"
-                  className="inline-flex items-center gap-1.5 text-xs font-bold text-[var(--text-muted)] hover:text-red-500"
+                  className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[var(--text-muted)] hover:text-[var(--color-brand-red)] transition-colors"
                 >
-                  <ArrowLeft size={13} />
+                  <ArrowLeft size={14} />
                   <span>{language === "bn" ? "লগইনে ফিরে যান" : "Back to Sign In"}</span>
                 </Link>
               </div>
