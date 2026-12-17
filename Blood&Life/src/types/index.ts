@@ -53,6 +53,9 @@ export interface IUser {
   resetPasswordToken?: string;
   resetPasswordExpires?: Date;
   tokenVersion?: number;
+  twoFactorEnabled?: boolean;
+  twoFactorSecret?: string;
+  twoFactorBackupCodes?: string[];
   createdAt: Date;
   updatedAt: Date;
 }
@@ -166,11 +169,22 @@ export type AuditAction =
   | "USER_DELETED"
   | "ACCOUNT_DELETED"
   | "DONOR_DELETED"
-  | "INVENTORY_UPDATED";
+  | "INVENTORY_UPDATED"
+  | "LOGIN_SUCCESS"
+  | "LOGIN_FAILED"
+  | "LOGOUT"
+  | "BRUTE_FORCE_BLOCKED"
+  | "TOKEN_REUSE_DETECTED"
+  | "TWO_FACTOR_ENABLED"
+  | "TWO_FACTOR_DISABLED"
+  | "REFRESH_ROTATED";
+
+export type AuditSeverity = "info" | "warn" | "critical";
 
 export interface IAuditLog {
   _id: string;
   action: AuditAction;
+  severity?: AuditSeverity;
   performedBy: string;
   targetId: string;
   targetType: "DONOR" | "REQUEST" | "USER" | "FRAUD" | "INVENTORY" | "DONATION";
