@@ -5,6 +5,7 @@ import { sendTransactionalEmail } from "@/lib/notifications/email";
 import { buildPasswordChangeAlertEmailTemplate } from "@/lib/notifications/emailTemplates";
 import { checkRateLimit, getClientIp } from "@/lib/security/rateLimiter";
 import { strongPasswordSchema } from "@/lib/security/validators";
+import { revokeAllUserRefreshTokens } from "@/lib/auth/session";
 import bcrypt from "bcryptjs";
 import crypto from "crypto";
 import { z } from "zod";
@@ -70,6 +71,7 @@ export async function POST(req: NextRequest) {
     user.tokenVersion = (user.tokenVersion || 0) + 1;
 
     await user.save();
+    await revokeAllUserRefreshTokens(String(user._id));
 
     const alertContent = buildPasswordChangeAlertEmailTemplate({
       name: user.name,
