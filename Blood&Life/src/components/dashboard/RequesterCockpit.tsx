@@ -25,6 +25,7 @@ import {
   Trash2,
 } from "lucide-react";
 import Link from "next/link";
+import { ClinicalDialog, ClinicalDialogClose } from "@/components/ui/ClinicalDialog";
 
 interface PledgedDonor {
   donorId: string;
@@ -276,16 +277,18 @@ export function RequesterCockpit({ onOpenSos }: RequesterCockpitProps) {
   return (
     <div className="space-y-6">
       {/* Top Header Card */}
-      <div className="card-clinical p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border border-[var(--border-subtle)]">
-        <div>
-          <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-600 dark:text-blue-400 text-[10px] font-bold uppercase tracking-wider mb-1.5">
-            <FileText size={12} />
-            <span>{language === "bn" ? "রোগী ও গ্রহীতা ককপিট" : "PATIENT & REQUESTER COCKPIT"}</span>
+      <div className="rounded-xl bg-[var(--bg-surface)] p-5 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border border-[var(--border-strong)]">
+        <div className="space-y-1.5">
+          <div className="flex items-center gap-2.5">
+            <span className="editorial-rule-crimson" aria-hidden="true" />
+            <span className="text-xs font-semibold uppercase tracking-wider text-[var(--brand-primary)]">
+              {language === "bn" ? "রোগী ও গ্রহীতা ককপিট" : "Patient & Requester Cockpit"}
+            </span>
           </div>
-          <h2 className="text-xl sm:text-2xl font-black text-[var(--text-primary)]">
+          <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-[var(--text-primary)]">
             {language === "bn" ? "আপনার জরুরী রক্তের আবেদনের ইতিহাস" : "Your Emergency Blood Request History"}
           </h2>
-          <p className="text-xs text-[var(--text-secondary)] mt-0.5">
+          <p className="text-xs sm:text-sm text-[var(--text-secondary)] max-w-2xl">
             {language === "bn"
               ? "আবেদনের অগ্রগতি, হাসপাতালের ভেরিফিকেশন এবং স্বেচ্ছাসেবী রক্তদাতাদের লাইভ স্ট্যাটাস পরিচালনা করুন।"
               : "Track live doctor verification, pledged donor dispatches, and hospital transfusion milestones."}
@@ -294,54 +297,54 @@ export function RequesterCockpit({ onOpenSos }: RequesterCockpitProps) {
 
         <button
           onClick={onOpenSos}
-          className="btn-emergency !py-2.5 !px-4 text-xs font-bold inline-flex items-center gap-2 shrink-0 shadow-md"
+          className="min-h-[44px] px-5 rounded-xl bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-white text-xs sm:text-sm font-semibold inline-flex items-center gap-2 shrink-0 transition-colors"
         >
-          <PlusCircle size={15} />
+          <PlusCircle size={16} />
           <span>{language === "bn" ? "নতুন রক্তের আবেদন (SOS)" : "New SOS Broadcast"}</span>
         </button>
       </div>
 
       {/* Summary Metrics */}
-      <div className="grid grid-cols-3 gap-3">
-        <div className="card-clinical p-4 text-center border border-[var(--border-subtle)]">
-          <span className="text-xl sm:text-2xl font-black text-[var(--text-primary)] block">
+      <div className="grid grid-cols-3 divide-x divide-[var(--border-subtle)] rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)]">
+        <div className="p-4 text-center">
+          <span className="text-xl sm:text-2xl font-mono font-bold tabular-nums text-[var(--text-primary)] block">
             {totalCases}
           </span>
-          <span className="text-[11px] font-bold text-[var(--text-muted)]">
+          <span className="text-xs font-medium text-[var(--text-muted)]">
             {language === "bn" ? "মোট আবেদন" : "Total Requests"}
           </span>
         </div>
 
-        <div className="card-clinical p-4 text-center border border-amber-500/30 bg-amber-500/5">
-          <span className="text-xl sm:text-2xl font-black text-amber-600 dark:text-amber-400 block">
+        <div className="p-4 text-center bg-amber-500/5">
+          <span className="text-xl sm:text-2xl font-mono font-bold tabular-nums text-amber-600 dark:text-amber-400 block">
             {activeCases}
           </span>
-          <span className="text-[11px] font-bold text-amber-700 dark:text-amber-300">
+          <span className="text-xs font-medium text-amber-700 dark:text-amber-300">
             {language === "bn" ? "সক্রিয় লাইভ রিক্যুয়েস্ট" : "Active Broadcasts"}
           </span>
         </div>
 
-        <div className="card-clinical p-4 text-center border border-emerald-500/30 bg-emerald-500/5">
-          <span className="text-xl sm:text-2xl font-black text-emerald-600 dark:text-emerald-400 block">
+        <div className="p-4 text-center bg-emerald-500/5">
+          <span className="text-xl sm:text-2xl font-mono font-bold tabular-nums text-emerald-600 dark:text-emerald-400 block">
             {completedCases}
           </span>
-          <span className="text-[11px] font-bold text-emerald-700 dark:text-emerald-300">
+          <span className="text-xs font-medium text-emerald-700 dark:text-emerald-300">
             {language === "bn" ? "রক্তদান সম্পন্ন" : "Fulfilled / Done"}
           </span>
         </div>
       </div>
 
       {/* Requests History Ledger */}
-      <div className="card-clinical p-6 border border-[var(--border-subtle)] space-y-5">
+      <div className="rounded-xl bg-[var(--bg-surface)] p-5 sm:p-6 border border-[var(--border-subtle)] space-y-5">
         {/* Filter Navigation */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[var(--border-subtle)] pb-4">
           <div className="flex flex-wrap items-center gap-1.5 p-1 rounded-xl bg-[var(--bg-main)] border border-[var(--border-subtle)]">
             <button
               onClick={() => setFilter("all")}
-              className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
+              className={`min-h-[38px] px-3.5 rounded-lg text-xs sm:text-sm font-semibold transition-colors ${
                 filter === "all"
-                  ? "bg-red-600 text-white shadow-xs"
-                  : "text-[var(--text-secondary)] hover:text-red-500"
+                  ? "bg-[var(--brand-primary)] text-white"
+                  : "text-[var(--text-secondary)] hover:text-[var(--color-brand-red)]"
               }`}
             >
               {language === "bn" ? "সকল আবেদন" : "All"} ({totalCases})
@@ -349,9 +352,9 @@ export function RequesterCockpit({ onOpenSos }: RequesterCockpitProps) {
 
             <button
               onClick={() => setFilter("active")}
-              className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
+              className={`min-h-[38px] px-3.5 rounded-lg text-xs sm:text-sm font-semibold transition-colors ${
                 filter === "active"
-                  ? "bg-amber-600 text-white shadow-xs"
+                  ? "bg-amber-600 text-white"
                   : "text-[var(--text-secondary)] hover:text-amber-600"
               }`}
             >
@@ -360,9 +363,9 @@ export function RequesterCockpit({ onOpenSos }: RequesterCockpitProps) {
 
             <button
               onClick={() => setFilter("done")}
-              className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
+              className={`min-h-[38px] px-3.5 rounded-lg text-xs sm:text-sm font-semibold transition-colors ${
                 filter === "done"
-                  ? "bg-emerald-600 text-white shadow-xs"
+                  ? "bg-emerald-600 text-white"
                   : "text-[var(--text-secondary)] hover:text-emerald-600"
               }`}
             >
@@ -371,17 +374,17 @@ export function RequesterCockpit({ onOpenSos }: RequesterCockpitProps) {
 
             <button
               onClick={() => setFilter("canceled")}
-              className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
+              className={`min-h-[38px] px-3.5 rounded-lg text-xs sm:text-sm font-semibold transition-colors ${
                 filter === "canceled"
-                  ? "bg-zinc-700 text-white shadow-xs"
-                  : "text-[var(--text-secondary)] hover:text-zinc-500"
+                  ? "bg-zinc-700 text-white"
+                  : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
               }`}
             >
               {language === "bn" ? "বাতিলকৃত" : "Canceled"}
             </button>
           </div>
 
-          <span className="text-xs text-[var(--text-muted)] font-medium">
+          <span className="text-xs sm:text-sm text-[var(--text-muted)] font-medium">
             {language === "bn"
               ? `প্রদর্শিত: ${filteredCases.length}টি আবেদন`
               : `Showing ${filteredCases.length} record(s)`}
@@ -391,25 +394,25 @@ export function RequesterCockpit({ onOpenSos }: RequesterCockpitProps) {
         {/* Requests List */}
         <div className="space-y-4">
           {loading ? (
-            <div className="p-8 text-center text-xs text-[var(--text-muted)]">
+            <div className="p-8 text-center text-sm text-[var(--text-muted)]">
               Loading transfusion requests...
             </div>
           ) : filteredCases.length === 0 ? (
-            <div className="p-10 text-center rounded-2xl bg-[var(--bg-main)] border border-[var(--border-subtle)] space-y-3">
-              <CheckCircle2 size={36} className="text-emerald-500 mx-auto" />
-              <h3 className="text-sm font-bold text-[var(--text-primary)]">
+            <div className="p-10 text-center rounded-xl bg-[var(--bg-main)] border border-[var(--border-subtle)] space-y-3">
+              <CheckCircle2 size={36} className="text-emerald-600 dark:text-emerald-400 mx-auto" />
+              <h3 className="text-base font-bold text-[var(--text-primary)]">
                 {language === "bn" ? "এই ফিল্টারে কোনো আবেদন পাওয়া যায়নি" : "No Requests in this View"}
               </h3>
-              <p className="text-xs text-[var(--text-secondary)] max-w-sm mx-auto">
+              <p className="text-xs sm:text-sm text-[var(--text-secondary)] max-w-sm mx-auto leading-relaxed">
                 {language === "bn"
                   ? "জরুরি রক্তের প্রয়োজন হলে 'নতুন রক্তের আবেদন' বাটনে ক্লিক করে হাসপাতালে ভর্তি রোগীর বিবরণ দিন।"
                   : "Submit an emergency SOS broadcast to rapidly notify matched donors near your hospital."}
               </p>
               <button
                 onClick={onOpenSos}
-                className="px-4 py-2 rounded-xl bg-red-600 text-white text-xs font-bold inline-flex items-center gap-1.5"
+                className="min-h-[44px] px-5 rounded-xl bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-white text-xs sm:text-sm font-semibold inline-flex items-center gap-2 transition-colors"
               >
-                <PlusCircle size={14} />
+                <PlusCircle size={15} />
                 <span>{language === "bn" ? "নতুন রক্তের আবেদন তৈরি করুন" : "Create SOS Request"}</span>
               </button>
             </div>
@@ -422,25 +425,25 @@ export function RequesterCockpit({ onOpenSos }: RequesterCockpitProps) {
               return (
                 <div
                   key={item.id}
-                  className={`card-clinical p-5 sm:p-6 border-2 transition-all space-y-4 ${
+                  className={`rounded-xl bg-[var(--bg-main)] p-5 sm:p-6 border transition-colors space-y-4 ${
                     isDone
-                      ? "border-emerald-500/30 bg-emerald-500/5"
+                      ? "border-emerald-500/35 bg-emerald-500/5"
                       : isCanceled
-                      ? "border-zinc-300 dark:border-zinc-800 opacity-70"
-                      : "border-red-500/30 hover:border-red-500/60"
+                      ? "border-[var(--border-subtle)] opacity-75"
+                      : "border-[var(--border-strong)] hover:border-[var(--brand-primary)]/50"
                   }`}
                 >
                   {/* Header Row */}
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[var(--border-subtle)] pb-3">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[var(--border-subtle)] pb-3.5">
                     <div className="flex items-center gap-3">
-                      <span className="badge-blood text-sm font-black px-3 py-1.5">
+                      <span className="badge-blood text-sm font-mono font-bold px-3 py-1.5">
                         {item.bloodGroup}
                       </span>
                       <div>
-                        <h3 className="text-sm sm:text-base font-black text-[var(--text-primary)]">
+                        <h3 className="text-sm sm:text-base font-bold text-[var(--text-primary)]">
                           {item.patientName} ({item.units} {language === "bn" ? "ব্যাগ প্রয়োজন" : "Units Needed"})
                         </h3>
-                        <p className="text-[11px] text-[var(--text-muted)] flex items-center gap-2 mt-0.5">
+                        <p className="text-xs text-[var(--text-muted)] flex items-center gap-2 mt-0.5">
                           <span>{item.hospital}</span>
                           <span>•</span>
                           <span>{item.district}</span>
@@ -450,14 +453,14 @@ export function RequesterCockpit({ onOpenSos }: RequesterCockpitProps) {
 
                     <div className="flex flex-wrap items-center gap-2">
                       {item.isVerifiedGenuine && (
-                        <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 flex items-center gap-1">
-                          <ShieldCheck size={11} />
+                        <span className="px-2.5 py-1 rounded-md text-xs font-semibold bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20 flex items-center gap-1.5">
+                          <ShieldCheck size={12} />
                           <span>{language === "bn" ? "ডাক্তার ভেরিফাইড" : "Doctor Verified"}</span>
                         </span>
                       )}
 
                       <span
-                        className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider ${
+                        className={`px-2.5 py-0.5 rounded-md text-xs font-semibold uppercase tracking-wider ${
                           isDone
                             ? "bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30"
                             : isCanceled
@@ -472,7 +475,7 @@ export function RequesterCockpit({ onOpenSos }: RequesterCockpitProps) {
                           : language === "bn" ? "লাইভ সক্রিয়" : "Live Active"}
                       </span>
 
-                      <span className="text-[11px] font-mono text-[var(--text-muted)]">
+                      <span className="text-xs font-mono text-[var(--text-muted)]">
                         #{item.id.slice(-6).toUpperCase()} • {item.createdAt}
                       </span>
                     </div>
@@ -498,7 +501,7 @@ export function RequesterCockpit({ onOpenSos }: RequesterCockpitProps) {
                             {p.donorPhone && (
                               <a
                                 href={`tel:${p.donorPhone}`}
-                                className="px-2.5 py-1 rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-bold text-[11px] inline-flex items-center gap-1 hover:bg-emerald-500/20"
+                                className="px-2.5 py-1.5 rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-semibold text-xs inline-flex items-center gap-1 hover:bg-emerald-500/20"
                               >
                                 <PhoneCall size={11} />
                                 <span>{p.donorPhone}</span>
@@ -618,47 +621,47 @@ export function RequesterCockpit({ onOpenSos }: RequesterCockpitProps) {
         </div>
 
         {/* 1-Click Recipient Donor Verification Modal */}
-        {verifyingCase && (
-          <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
-            <div className="bg-[var(--bg-surface)] border border-[var(--border-subtle)] rounded-3xl max-w-md w-full p-6 space-y-4 shadow-2xl animate-in fade-in zoom-in-95 duration-200">
-              <div className="flex items-center justify-between border-b border-[var(--border-subtle)] pb-3">
-                <div className="flex items-center gap-2 text-amber-500">
-                  <Star size={20} className="fill-amber-500" />
-                  <h3 className="text-base font-black text-[var(--text-primary)]">
+        <ClinicalDialog
+          isOpen={Boolean(verifyingCase)}
+          onClose={() => setVerifyingCase(null)}
+          size="md"
+          ariaLabelledBy="verify-donor-modal-title"
+          panelClassName="p-5 sm:p-6 space-y-4"
+        >
+          {verifyingCase && (
+            <>
+              <div className="flex items-center justify-between border-b border-[var(--border-subtle)] pb-3.5">
+                <div className="flex items-center gap-2.5 text-amber-600 dark:text-amber-400">
+                  <Star size={20} className="fill-amber-500 text-amber-500" />
+                  <h3 id="verify-donor-modal-title" className="text-base sm:text-lg font-bold text-[var(--text-primary)]">
                     {language === "bn" ? "স্বেচ্ছাসেবী রক্তদাতা ভেরিফিকেশন" : "Voluntary Donor Verification"}
                   </h3>
                 </div>
-                <button
-                  type="button"
-                  onClick={() => setVerifyingCase(null)}
-                  className="p-1 rounded-lg text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-main)]"
-                >
-                  <CloseIcon size={18} />
-                </button>
+                <ClinicalDialogClose onClick={() => setVerifyingCase(null)} ariaLabel="Close donor verification dialog" />
               </div>
 
               {verifySuccessMsg ? (
                 <div className="p-6 text-center space-y-3">
-                  <CheckCircle2 size={40} className="text-emerald-500 mx-auto" />
-                  <h4 className="text-sm font-bold text-[var(--text-primary)]">
+                  <CheckCircle2 size={40} className="text-emerald-600 dark:text-emerald-400 mx-auto" />
+                  <h4 className="text-sm sm:text-base font-bold text-[var(--text-primary)]">
                     {verifySuccessMsg}
                   </h4>
                 </div>
               ) : (
-                <form onSubmit={handleRecipientVerify} className="space-y-4 text-xs">
-                  <div className="p-3.5 rounded-2xl bg-[var(--bg-main)] border border-[var(--border-subtle)] space-y-2.5">
-                    <div className="flex items-center justify-between">
-                      <span className="font-bold text-[var(--text-secondary)]">
+                <form onSubmit={handleRecipientVerify} className="space-y-4 text-xs sm:text-sm">
+                  <div className="p-3.5 rounded-xl bg-[var(--bg-main)] border border-[var(--border-subtle)] space-y-2.5">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-semibold text-[var(--text-secondary)]">
                         {language === "bn" ? "রক্তগ্রহীতা রোগী:" : "Recipient Patient:"} {verifyingCase.patientName}
                       </span>
-                      <span className="text-[10px] font-mono px-2 py-0.5 rounded-md bg-red-500/10 text-red-600 font-bold border border-red-500/20">
+                      <span className="badge-blood text-xs font-mono px-2 py-0.5 font-bold">
                         {verifyingCase.bloodGroup}
                       </span>
                     </div>
 
                     {verifyingCase.pledges && verifyingCase.pledges.length > 1 ? (
                       <div>
-                        <label className="block text-[11px] font-bold text-[var(--text-primary)] mb-1">
+                        <label className="block text-xs font-semibold text-[var(--text-primary)] mb-1.5">
                           {language === "bn" ? "কোন রক্তদাতা রক্ত দিয়েছেন নির্বাচন করুন:" : "Select which donor donated:"}
                         </label>
                         <select
@@ -671,7 +674,7 @@ export function RequesterCockpit({ onOpenSos }: RequesterCockpitProps) {
                               setSelectedDonorPhone(found.donorPhone || "");
                             }
                           }}
-                          className="w-full px-2.5 py-1.5 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] font-bold text-xs text-[var(--text-primary)] focus:outline-none focus:border-red-500"
+                          className="w-full min-h-[44px] px-3 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] font-semibold text-sm text-[var(--text-primary)] focus:outline-none focus:border-[var(--brand-primary)]"
                         >
                           {verifyingCase.pledges.map((p, idx) => (
                             <option key={idx} value={p.donorId}>
@@ -681,15 +684,15 @@ export function RequesterCockpit({ onOpenSos }: RequesterCockpitProps) {
                         </select>
                       </div>
                     ) : (
-                      <div className="pt-1.5 text-xs border-t border-[var(--border-subtle)] flex items-center justify-between">
+                      <div className="pt-2 text-xs sm:text-sm border-t border-[var(--border-subtle)] flex items-center justify-between gap-2">
                         <span className="text-[var(--text-muted)] font-medium">
                           {language === "bn" ? "স্বেচ্ছাসেবী রক্তদাতা:" : "Voluntary Donor:"}
                         </span>
-                        <span className="font-black text-[var(--text-primary)] flex items-center gap-1.5">
-                          <UserCheck size={13} className="text-emerald-500" />
+                        <span className="font-bold text-[var(--text-primary)] flex items-center gap-1.5">
+                          <UserCheck size={14} className="text-emerald-600 dark:text-emerald-400" />
                           <span>{selectedDonorName}</span>
                           {selectedDonorPhone && (
-                            <span className="font-mono text-[11px] text-[var(--text-muted)]">
+                            <span className="font-mono text-xs text-[var(--text-muted)]">
                               ({selectedDonorPhone})
                             </span>
                           )}
@@ -700,19 +703,20 @@ export function RequesterCockpit({ onOpenSos }: RequesterCockpitProps) {
 
                   {/* 5-Star Rating */}
                   <div>
-                    <label className="block font-bold text-[var(--text-primary)] mb-2">
+                    <label className="block text-xs font-semibold text-[var(--text-primary)] mb-2">
                       {language === "bn" ? "রক্তদাতার স্বেচ্ছাসেবার রেটিং দিন:" : "Rate Voluntary Donor Experience:"}
                     </label>
-                    <div className="flex items-center gap-2">
+                    <div className="flex items-center gap-1.5">
                       {[1, 2, 3, 4, 5].map((star) => (
                         <button
                           key={star}
                           type="button"
                           onClick={() => setVerifyRating(star)}
-                          className="p-1 hover:scale-115 transition-transform"
+                          aria-label={`Rate ${star} of 5 stars`}
+                          className="min-w-[40px] min-h-[40px] rounded-lg inline-flex items-center justify-center hover:bg-[var(--bg-main)] transition-colors"
                         >
                           <Star
-                            size={24}
+                            size={22}
                             className={
                               star <= verifyRating
                                 ? "text-amber-500 fill-amber-500"
@@ -721,7 +725,7 @@ export function RequesterCockpit({ onOpenSos }: RequesterCockpitProps) {
                           />
                         </button>
                       ))}
-                      <span className="ml-2 font-black text-sm text-[var(--text-primary)]">
+                      <span className="ml-2 font-mono font-bold text-sm text-[var(--text-primary)]">
                         {verifyRating} / 5
                       </span>
                     </div>
@@ -729,7 +733,7 @@ export function RequesterCockpit({ onOpenSos }: RequesterCockpitProps) {
 
                   {/* Gratitude / Feedback message */}
                   <div>
-                    <label className="block font-bold text-[var(--text-primary)] mb-1">
+                    <label className="block text-xs font-semibold text-[var(--text-primary)] mb-1.5">
                       {language === "bn" ? "রক্তদাতার প্রতি ধন্যবাদ বা মন্তব্য (ঐচ্ছিক):" : "Gratitude or Notes (Optional):"}
                     </label>
                     <textarea
@@ -741,13 +745,13 @@ export function RequesterCockpit({ onOpenSos }: RequesterCockpitProps) {
                           ? "যেমন: উনি সঠিক সময়ে এসে বিনা মূল্যে রক্ত দিয়ে আমার রোগীর জীবন বাঁচিয়েছেন..."
                           : "e.g. Arrived on time and voluntarily donated without taking any money..."
                       }
-                      className="w-full px-3 py-2 rounded-xl bg-[var(--bg-main)] border border-[var(--border-subtle)] focus:outline-none focus:border-red-500 text-xs text-[var(--text-primary)]"
+                      className="w-full p-3.5 rounded-xl bg-[var(--bg-main)] border border-[var(--border-subtle)] focus:outline-none focus:border-[var(--brand-primary)] text-sm text-[var(--text-primary)]"
                     />
                   </div>
 
                   {/* Safety Warning */}
-                  <div className="p-2.5 rounded-xl bg-red-500/10 border border-red-500/20 text-[11px] text-red-600 dark:text-red-400 flex items-start gap-2">
-                    <ShieldAlert size={14} className="shrink-0 mt-0.5" />
+                  <div className="p-3 rounded-xl bg-[var(--brand-primary)]/10 border border-[var(--brand-primary)]/20 text-xs text-[var(--color-brand-red)] flex items-start gap-2 leading-relaxed">
+                    <ShieldAlert size={15} className="shrink-0 mt-0.5" />
                     <span>
                       {language === "bn"
                         ? "রক্তদাতা কি কোনো টাকা বা অগ্রিম বিকাশ দাবি করেছিলেন? অসদাচরণের শিকার হলে আমাদের প্রতারক প্রতিরোধ সেলে রিপোর্ট করুন।"
@@ -755,11 +759,11 @@ export function RequesterCockpit({ onOpenSos }: RequesterCockpitProps) {
                     </span>
                   </div>
 
-                  <div className="flex items-center justify-between pt-2">
+                  <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
                     <Link
                       href="/fraud-shield"
                       onClick={() => setVerifyingCase(null)}
-                      className="text-[11px] font-bold text-red-600 dark:text-red-400 hover:underline"
+                      className="text-xs font-semibold text-[var(--color-brand-red)] hover:underline py-2"
                     >
                       {language === "bn" ? "প্রতারণা রিপোর্ট করুন" : "Report Fraud"}
                     </Link>
@@ -768,127 +772,123 @@ export function RequesterCockpit({ onOpenSos }: RequesterCockpitProps) {
                       <button
                         type="button"
                         onClick={() => setVerifyingCase(null)}
-                        className="px-3 py-1.5 rounded-xl border border-[var(--border-subtle)] text-[var(--text-secondary)] font-bold hover:bg-[var(--bg-main)]"
+                        className="min-h-[44px] px-4 rounded-xl border border-[var(--border-strong)] text-xs sm:text-sm text-[var(--text-secondary)] font-semibold hover:bg-[var(--bg-main)] transition-colors"
                       >
                         {language === "bn" ? "বাতিল" : "Cancel"}
                       </button>
                       <button
                         type="submit"
                         disabled={submittingVerify}
-                        className="px-4 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold inline-flex items-center gap-1.5 shadow-xs disabled:opacity-50"
+                        className="min-h-[44px] px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold inline-flex items-center gap-1.5 disabled:opacity-50 transition-colors"
                       >
-                        <Check size={13} />
+                        <Check size={14} />
                         <span>
                           {submittingVerify
                             ? language === "bn" ? "ভেরিফাই হচ্ছে..." : "Verifying..."
-                            : language === "bn" ? "ভেরিফিকেশন সম্পন্ন করুন" : "Confirm Verification"}
+                            : language === "bn" ? "ভেরিফিকেশন সম্পন্ন" : "Confirm Verification"}
                         </span>
                       </button>
                     </div>
                   </div>
                 </form>
               )}
-            </div>
-          </div>
-        )}
+            </>
+          )}
+        </ClinicalDialog>
 
         {/* Edit Request Modal */}
-        {editingCase && (
-          <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
-            <div className="bg-[var(--bg-surface)] border border-[var(--border-subtle)] rounded-3xl max-w-md w-full p-6 space-y-4 shadow-2xl animate-in fade-in zoom-in-95 duration-200">
-              <div className="flex items-center justify-between border-b border-[var(--border-subtle)] pb-3">
-                <div className="flex items-center gap-2 text-red-500">
-                  <Pencil size={18} />
-                  <h3 className="text-base font-black text-[var(--text-primary)]">
-                    {language === "bn" ? "আবেদনের তথ্য সম্পাদনা" : "Edit Blood Request"}
-                  </h3>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => setEditingCase(null)}
-                  className="p-1 rounded-lg text-[var(--text-muted)] hover:bg-[var(--bg-main)]"
-                >
-                  <CloseIcon size={18} />
-                </button>
-              </div>
-
-              <form onSubmit={handleSaveEdit} className="space-y-3 text-xs">
-                <div>
-                  <label className="block font-bold text-[var(--text-secondary)] mb-1">
-                    {language === "bn" ? "রোগীর নাম" : "Patient Name"}
-                  </label>
-                  <input
-                    type="text"
-                    required
-                    value={editForm.recipientName}
-                    onChange={(e) => setEditForm({ ...editForm, recipientName: e.target.value })}
-                    className="w-full px-3 py-2 rounded-xl bg-[var(--bg-main)] border border-[var(--border-subtle)] outline-none focus:border-red-500"
-                  />
-                </div>
-                <div>
-                  <label className="block font-bold text-[var(--text-secondary)] mb-1">
-                    {language === "bn" ? "হাসপাতালের নাম" : "Hospital Name"}
-                  </label>
-                  <input
-                    type="text"
-                    required
-                    value={editForm.hospital}
-                    onChange={(e) => setEditForm({ ...editForm, hospital: e.target.value })}
-                    className="w-full px-3 py-2 rounded-xl bg-[var(--bg-main)] border border-[var(--border-subtle)] outline-none focus:border-red-500"
-                  />
-                </div>
-                <div className="grid grid-cols-2 gap-3">
-                  <div>
-                    <label className="block font-bold text-[var(--text-secondary)] mb-1">
-                      {language === "bn" ? "প্রয়োজনীয় ব্যাগ" : "Units Needed"}
-                    </label>
-                    <input
-                      type="number"
-                      min={1}
-                      max={20}
-                      required
-                      value={editForm.unitsNeeded}
-                      onChange={(e) => setEditForm({ ...editForm, unitsNeeded: Number(e.target.value) })}
-                      className="w-full px-3 py-2 rounded-xl bg-[var(--bg-main)] border border-[var(--border-subtle)] outline-none"
-                    />
-                  </div>
-                  <div>
-                    <label className="block font-bold text-[var(--text-secondary)] mb-1">
-                      {language === "bn" ? "জরুরি স্তর" : "Urgency"}
-                    </label>
-                    <select
-                      value={editForm.urgency}
-                      onChange={(e) => setEditForm({ ...editForm, urgency: e.target.value as any })}
-                      className="w-full px-3 py-2 rounded-xl bg-[var(--bg-main)] border border-[var(--border-subtle)] outline-none font-bold"
-                    >
-                      <option value="critical">Critical</option>
-                      <option value="urgent">Urgent</option>
-                      <option value="standard">Standard</option>
-                    </select>
-                  </div>
-                </div>
-                <div className="flex items-center justify-end gap-2 pt-2">
-                  <button
-                    type="button"
-                    onClick={() => setEditingCase(null)}
-                    className="px-3 py-1.5 rounded-xl border border-[var(--border-subtle)] text-[var(--text-secondary)] font-bold"
-                  >
-                    {language === "bn" ? "বাতিল" : "Cancel"}
-                  </button>
-                  <button
-                    type="submit"
-                    disabled={savingEdit}
-                    className="px-4 py-1.5 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold disabled:opacity-50"
-                  >
-                    {savingEdit
-                      ? language === "bn" ? "সংরক্ষণ হচ্ছে..." : "Saving..."
-                      : language === "bn" ? "আপডেট সংরক্ষণ করুন" : "Save Changes"}
-                  </button>
-                </div>
-              </form>
+        <ClinicalDialog
+          isOpen={Boolean(editingCase)}
+          onClose={() => setEditingCase(null)}
+          size="md"
+          ariaLabelledBy="edit-request-modal-title"
+          panelClassName="p-5 sm:p-6 space-y-4"
+        >
+          <div className="flex items-center justify-between border-b border-[var(--border-subtle)] pb-3.5">
+            <div className="flex items-center gap-2.5 text-[var(--color-brand-red)]">
+              <Pencil size={18} />
+              <h3 id="edit-request-modal-title" className="text-base sm:text-lg font-bold text-[var(--text-primary)]">
+                {language === "bn" ? "আবেদনের তথ্য সম্পাদনা" : "Edit Blood Request"}
+              </h3>
             </div>
+            <ClinicalDialogClose onClick={() => setEditingCase(null)} ariaLabel="Close edit request dialog" />
           </div>
-        )}
+
+          <form onSubmit={handleSaveEdit} className="space-y-4 text-xs sm:text-sm">
+            <div>
+              <label className="block text-xs font-semibold text-[var(--text-secondary)] mb-1.5">
+                {language === "bn" ? "রোগীর নাম" : "Patient Name"}
+              </label>
+              <input
+                type="text"
+                required
+                value={editForm.recipientName}
+                onChange={(e) => setEditForm({ ...editForm, recipientName: e.target.value })}
+                className="w-full min-h-[44px] px-3.5 rounded-xl bg-[var(--bg-main)] border border-[var(--border-subtle)] text-sm outline-none focus:border-[var(--brand-primary)]"
+              />
+            </div>
+            <div>
+              <label className="block text-xs font-semibold text-[var(--text-secondary)] mb-1.5">
+                {language === "bn" ? "হাসপাতালের নাম" : "Hospital Name"}
+              </label>
+              <input
+                type="text"
+                required
+                value={editForm.hospital}
+                onChange={(e) => setEditForm({ ...editForm, hospital: e.target.value })}
+                className="w-full min-h-[44px] px-3.5 rounded-xl bg-[var(--bg-main)] border border-[var(--border-subtle)] text-sm outline-none focus:border-[var(--brand-primary)]"
+              />
+            </div>
+            <div className="grid grid-cols-2 gap-3">
+              <div>
+                <label className="block text-xs font-semibold text-[var(--text-secondary)] mb-1.5">
+                  {language === "bn" ? "প্রয়োজনীয় ব্যাগ" : "Units Needed"}
+                </label>
+                <input
+                  type="number"
+                  min={1}
+                  max={20}
+                  required
+                  value={editForm.unitsNeeded}
+                  onChange={(e) => setEditForm({ ...editForm, unitsNeeded: Number(e.target.value) })}
+                  className="w-full min-h-[44px] px-3.5 rounded-xl bg-[var(--bg-main)] border border-[var(--border-subtle)] text-sm font-mono outline-none focus:border-[var(--brand-primary)]"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-semibold text-[var(--text-secondary)] mb-1.5">
+                  {language === "bn" ? "জরুরি স্তর" : "Urgency"}
+                </label>
+                <select
+                  value={editForm.urgency}
+                  onChange={(e) => setEditForm({ ...editForm, urgency: e.target.value as any })}
+                  className="w-full min-h-[44px] px-3.5 rounded-xl bg-[var(--bg-main)] border border-[var(--border-subtle)] text-sm outline-none font-semibold focus:border-[var(--brand-primary)]"
+                >
+                  <option value="critical">Critical</option>
+                  <option value="urgent">Urgent</option>
+                  <option value="standard">Standard</option>
+                </select>
+              </div>
+            </div>
+            <div className="flex items-center justify-end gap-2.5 pt-1">
+              <button
+                type="button"
+                onClick={() => setEditingCase(null)}
+                className="min-h-[44px] px-4 rounded-xl border border-[var(--border-strong)] text-xs sm:text-sm text-[var(--text-secondary)] font-semibold hover:bg-[var(--bg-main)] transition-colors"
+              >
+                {language === "bn" ? "বাতিল" : "Cancel"}
+              </button>
+              <button
+                type="submit"
+                disabled={savingEdit}
+                className="min-h-[44px] px-5 rounded-xl bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-white text-xs sm:text-sm font-semibold disabled:opacity-50 transition-colors"
+              >
+                {savingEdit
+                  ? language === "bn" ? "সংরক্ষণ হচ্ছে..." : "Saving..."
+                  : language === "bn" ? "আপডেট সংরক্ষণ করুন" : "Save Changes"}
+              </button>
+            </div>
+          </form>
+        </ClinicalDialog>
       </div>
     </div>
   );
