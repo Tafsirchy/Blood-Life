@@ -89,7 +89,7 @@
   * Hardcoded fallback secret strings (`development_secret_key...`): `0` occurrences remaining.
   * Unconditional OTP `console.log` statements: `0` occurrences remaining.
   * Unvalidated `getServerSession()` usage on sensitive endpoints: `0` remaining (`requests/[id]` migrated to `getValidatedSession()`; only `logout` and `me` use `getServerSession`, with `me` verifying DB `status` & `tokenVersion`).
-* **Automated Live Security Regression Suite (`node scripts/security-verify.mjs http://localhost:3000`):** **19/19 checks passed**:
+* **Automated Live Security Regression Suite (`node scripts/security-verify.mjs http://localhost:3000`):** **26/26 checks passed**:
   * NoSQL operator injection (`$ne`) on `/api/auth/login` blocked (`400`).
   * Unauthenticated access to admin/profile/password/screening/delete endpoints blocked (`401`/`403`) & `/dashboard` redirected (`307`).
   * Cross-origin CSRF (`Origin`, `Referer`, and `Sec-Fetch-Site: cross-site`) blocked (`403`).
@@ -97,7 +97,35 @@
   * Weak common password (`password123`), >72-char bcrypt-DoS password, and invalid/reused reset tokens rejected (`400`).
   * All 7 security headers verified & `X-Powered-By` disabled.
   * Per-email forgot-password brute-force/bombing blocked (`429`).
+  * Refresh rotation & 2FA enforcement: missing/forged refresh tokens rejected (`401`), unauthenticated `/api/auth/2fa/setup` & `/api/auth/2fa/enable` rejected (`401`), invalid 2FA challenge JWT on `/api/auth/2fa/verify-login` rejected (`401`), `/api/auth/me` `canRefresh` signaling & `/dashboard` `?refresh=1` redirect verified.
 * **Manual Actions Required for Production Deployment:**
   1. **Configure Upstash Redis:** Set `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN` in hosting env vars so rate limiting persists across serverless instances.
   2. **Production Secrets & Domain:** Generate and set distinct strong (64-char random) `AUTH_SECRET` and `CRON_SECRET`, set verified `NEXT_PUBLIC_APP_URL` and custom domain `EMAIL_FROM`, and rotate any dev credentials before go-live.
   3. **Edge HTTPS / HSTS:** Ensure hosting (Vercel/Cloudflare) forces HTTPS redirects and sets `Strict-Transport-Security` at the edge.
+  4. **2FA Policy & Security Alerting Env Vars (Optional):** Set `ENFORCE_STAFF_2FA="true"` once Admins/Volunteers have enrolled authenticator apps, and optionally configure `SECURITY_WEBHOOK_URL`, `SECURITY_WEBHOOK_SECRET`, and `SECURITY_ALERT_EMAIL` for external SIEM/alert forwarding.
+
+---
+
+## 5. Phase 5 Hardening — 2FA, Split Access/Refresh Tokens & Security Monitoring
+
+Implemented all three recommended post-audit security controls across backend APIs, database models, middleware, and UI flows:
+
+1. **Two-Factor Authentication (TOTP 2FA & Recovery Codes)**
+   * **Crypto & TOTP Core (`src/lib/security/totp.ts`):** RFC 4648 Base32 secret generation, RFC 6238 TOTP validation (SHA-1, 6 digits, 30s period, ±1 window, `crypto.timingSafeEqual`), AES-256-GCM encryption at rest (`twoFactorSecret`, `select: false`), and 8 single-use SHA-256 hashed backup codes (`twoFactorBackupCodes`, `select: false`).
+   * **Server-Side QR Generation (`src/app/api/auth/2fa/setup/route.ts`):** Generates PNG Data URLs in memory via `qrcode` (never transmitting TOTP secrets to third-party QR APIs) and binds setup to a `10m` scoped JWT (`signTwoFactorSetupJWT`).
+   * **Lifecycle Endpoints & Login Challenge:** Added `/api/auth/2fa/enable`, `/api/auth/2fa/disable` (requires current password + valid TOTP/backup code), and `/api/auth/2fa/verify-login` (consumes `5m` scoped `challengeToken` from `/api/auth/login`), revoking active refresh tokens and bumping `User.tokenVersion` on 2FA changes.
+   * **UI & Staff Enforcement:** Added two-step TOTP/backup challenge UI in `src/app/auth/login/page.tsx`, full enrollment/backup-code/disable management in `src/app/dashboard/settings/page.tsx`, and optional `ENFORCE_STAFF_2FA === "true"` redirect to `/dashboard/settings?setup2fa=1` in `src/middleware.ts`.
+
+2. **Short-Lived Access JWT + Rotating Refresh Tokens**
+   * **Split Cookies (`src/lib/auth/jwt.ts`, `src/lib/auth/session.ts`):** Reduced `blood_lagbe_session` access JWT expiry to `15m` (`tokenType: "access"` to reject challenge/setup tokens from session verification) paired with a 7-day `httpOnly` `blood_lagbe_refresh` cookie stored as a SHA-256 hash in MongoDB (`src/models/RefreshToken.ts`) with TTL index cleanup.
+   * **Atomic Rotation & Reuse Detection (`src/app/api/auth/refresh/route.ts`):** Rotates each refresh token once within its `familyId`. Replaying a revoked or already-rotated refresh token triggers immediate family-wide revocation, increments `User.tokenVersion`, clears auth cookies, and records a `critical` `TOKEN_REUSE_DETECTED` security event.
+   * **Silent Client Refresh & Global Revocation:** `src/components/layout/Navbar.tsx` deduplicates silent `/api/auth/refresh` calls when `/api/auth/me` returns `canRefresh: true`; `/auth/login?refresh=1` seamlessly rotates expired access sessions; logout, password change/reset, account deletion, 2FA toggles, and auto-block revoke all active user refresh tokens (`revokeAllUserRefreshTokens`).
+
+3. **Security Monitoring, SIEM Telemetry & Admin Audit Console**
+   * **Monitoring Pipeline (`src/lib/security/securityMonitor.ts`):** `recordSecurityEvent()` writes severity-tagged entries (`info | warn | critical`) with IP/User-Agent to `AuditLog` (`src/models/AuditLog.ts`), emits structured `[SECURITY_MONITOR:...]` console telemetry, pushes in-app `SECURITY` alerts to Admin accounts and optional `SECURITY_ALERT_EMAIL` notices on `critical` events, and dispatches HMAC-SHA256 signed webhooks when `SECURITY_WEBHOOK_URL` is configured.
+   * **Admin Audit Console (`src/app/api/admin/logs/route.ts`, `src/components/dashboard/AdminCommandCenter.tsx`):** Supports `severity`, `action`, and `targetType` filtering, surfaces `criticalCount` badges, severity pills, and client IPs directly in the Admin Command Center.
+
+4. **Dependency & Compile Verification (Latest Run)**
+   * **TypeScript Check:** `tsc --noEmit` exited with code `0` (0 errors).
+   * **Dependency Audit:** `npm audit fix` updated 6 packages (`cross-spawn`, `minimatch`, `mongodb`/`mongoose`); subsequent `npm audit` reported `0 vulnerabilities` across `424` packages.
+   * **Security Verification Script:** `node scripts/security-verify.mjs http://localhost:3000` passed **26/26** checks.
