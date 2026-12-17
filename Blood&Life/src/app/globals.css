@@ -1,46 +1,101 @@
 @import "tailwindcss";
 
+@theme inline {
+  --font-sans: var(--font-jakarta), var(--font-hind-siliguri), system-ui, sans-serif;
+  --font-serif: var(--font-newsreader), var(--font-hind-siliguri), Georgia, serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, monospace;
+
+  /* Platform-wide Readable Clinical Editorial Type Scale (Anthropic / Impeccable floor) */
+  --text-xs: 0.8125rem;
+  --text-xs--line-height: 1.45;
+  --text-sm: 0.9375rem;
+  --text-sm--line-height: 1.55;
+  --text-base: 1.0625rem;
+  --text-base--line-height: 1.65;
+  --text-lg: 1.1875rem;
+  --text-lg--line-height: 1.5;
+  --text-xl: 1.375rem;
+  --text-xl--line-height: 1.35;
+}
+
 :root {
-  --color-brand-red: #dc2626;
-  --color-brand-red-light: #ef4444;
-  --color-brand-emerald: #059669;
-  --color-brand-amber: #d97706;
+  --color-brand-red: #c8102e;
+  --color-brand-red-light: #e11d48;
+  --color-brand-crimson-deep: #620919;
+  --color-brand-emerald: #047857;
+  --color-brand-amber: #b45309;
+  --brand-primary: #c8102e;
+  --brand-primary-hover: #a60d26;
 
-  /* Clinical Light Mode */
-  --bg-main: #f8fafc;
+  /* Clinical Editorial Paper (Daylight) */
+  --bg-main: #faf9f6;
   --bg-surface: #ffffff;
-  --surface-card: #ffffff;
-  --border-subtle: #e2e8f0;
-  --border-strong: #cbd5e1;
+  --surface-card: #f4f2ec;
+  --border-subtle: #e4e1d8;
+  --border-strong: #cbc6b8;
 
-  --text-primary: #0f172a;
-  --text-secondary: #475569;
-  --text-muted: #64748b;
+  --text-primary: #111315;
+  --text-secondary: #43474f;
+  --text-muted: #666b75;
 }
 
 .dark {
-  /* High-Contrast Clinical Dark Mode (Obsidian) */
-  --bg-main: #070b13;
-  --bg-surface: #0b111e;
-  --surface-card: #0f172a;
-  --border-subtle: #1e293b;
-  --border-strong: #334155;
+  /* Obsidian Clinical Console (Night) */
+  --color-brand-red: #fb7185;
+  --color-brand-red-light: #f43f5e;
+  --color-brand-crimson-deep: #4c0714;
+  --color-brand-emerald: #34d399;
+  --color-brand-amber: #fbbf24;
+  --brand-primary: #dc2626;
+  --brand-primary-hover: #b91c1c;
 
-  --text-primary: #f8fafc;
-  --text-secondary: #cbd5e1;
-  --text-muted: #94a3b8;
+  --bg-main: #090b0e;
+  --bg-surface: #101318;
+  --surface-card: #151921;
+  --border-subtle: #222732;
+  --border-strong: #353d4e;
+
+  --text-primary: #f5f4f0;
+  --text-secondary: #c4c7cf;
+  --text-muted: #8b919e;
 }
 
 html {
   scroll-behavior: smooth;
 }
 
+html[lang="bn"] body {
+  font-family: var(--font-hind-siliguri), var(--font-jakarta), system-ui, sans-serif;
+  line-height: 1.65;
+}
+
 body {
   background-color: var(--bg-main);
   color: var(--text-primary);
+  font-family: var(--font-jakarta), var(--font-hind-siliguri), system-ui, sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
   font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4 {
+  text-wrap: balance;
+}
+
+p, blockquote {
+  text-wrap: pretty;
+}
+
+::selection {
+  background-color: rgba(200, 16, 46, 0.16);
+  color: var(--text-primary);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-brand-red);
+  outline-offset: 2px;
 }
 
 /* Custom Scrollbar */
@@ -59,58 +114,67 @@ body {
   background: var(--color-brand-red);
 }
 
-/* Soothing Clinical UI Utilities */
+/* Architectural Clinical Surface Utilities */
 .card-clinical {
   background-color: var(--bg-surface);
-  border-radius: 1rem;
+  border-radius: 0.875rem;
   border: 1px solid var(--border-subtle);
-  box-shadow: 0 1px 3px 0 rgba(15, 23, 42, 0.05), 0 1px 2px -1px rgba(15, 23, 42, 0.03);
-  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 1px 2px 0 rgba(17, 19, 21, 0.04);
+  transition: border-color 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
 .card-clinical:hover {
   border-color: var(--border-strong);
-  box-shadow: 0 6px 16px -2px rgba(15, 23, 42, 0.07), 0 2px 4px -2px rgba(15, 23, 42, 0.04);
+  box-shadow: 0 6px 18px -6px rgba(17, 19, 21, 0.08);
 }
 
 .badge-blood {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  border-radius: 0.5rem;
-  font-weight: 800;
-  letter-spacing: -0.01em;
-  background-color: #fee2e2;
+  border-radius: 0.45rem;
+  font-family: var(--font-mono), monospace;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  background-color: #fef2f2;
   color: #b91c1c;
   border: 1px solid #fecaca;
 }
 .dark .badge-blood {
-  background-color: rgba(153, 27, 27, 0.25);
-  color: #fca5a5;
-  border-color: rgba(239, 68, 68, 0.35);
+  background-color: rgba(185, 28, 28, 0.22);
+  color: #fda4af;
+  border-color: rgba(244, 63, 94, 0.35);
 }
 
-/* Emergency Clinical Button Accents */
+/* Primary Emergency Dispatch Button */
 .btn-emergency {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  border-radius: 0.75rem;
+  border-radius: 0.65rem;
   font-weight: 700;
-  font-size: 0.875rem;
-  padding: 0.75rem 1.5rem;
-  background: linear-gradient(135deg, #dc2626, #b91c1c);
+  font-size: 0.9375rem;
+  padding: 0.75rem 1.45rem;
+  background-color: #c8102e;
   color: #ffffff;
-  box-shadow: 0 4px 14px rgba(220, 38, 38, 0.25);
-  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 1px 2px rgba(17, 19, 21, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  transition: background-color 0.18s ease, transform 0.15s ease, box-shadow 0.18s ease;
+  cursor: pointer;
 }
 .btn-emergency:hover {
+  background-color: #a60d26;
   transform: translateY(-1px);
-  box-shadow: 0 6px 20px rgba(220, 38, 38, 0.35);
-  background: linear-gradient(135deg, #ef4444, #dc2626);
+  box-shadow: 0 6px 16px -4px rgba(200, 16, 46, 0.35);
 }
 .btn-emergency:active {
   transform: translateY(0);
+}
+
+/* Editorial Hairline Rule Accent */
+.editorial-rule-crimson {
+  width: 2.25rem;
+  height: 2px;
+  background-color: var(--color-brand-red);
 }
 
 /* Emergency Live Pulse Marquee Animation */
@@ -132,6 +196,16 @@ body {
 
 .animate-ribbon-marquee:hover {
   animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-ribbon-marquee,
+  .emergency-marquee-track {
+    animation: none !important;
+  }
+  * {
+    scroll-behavior: auto !important;
+  }
 }
 
 /* Official Certificate Print Layout - Universal A4 Landscape (297x210mm) & US Letter (11x8.5in) */
