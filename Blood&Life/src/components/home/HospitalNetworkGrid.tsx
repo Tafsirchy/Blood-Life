@@ -3,7 +3,7 @@
 import React from "react";
 import Link from "next/link";
 import { useLanguage } from "@/lib/i18n/context";
-import { Building2, ShieldCheck, MapPin, Bed, ArrowRight, Activity, Stethoscope } from "lucide-react";
+import { Building2, ShieldCheck, MapPin, ArrowRight, Activity } from "lucide-react";
 
 export function HospitalNetworkGrid() {
   const { language } = useLanguage();
@@ -14,7 +14,7 @@ export function HospitalNetworkGrid() {
       nameBn: "ঢাকা মেডিকেল কলেজ হাসপাতাল (DMCH)",
       locationEn: "Dhaka",
       locationBn: "ঢাকা",
-      beds: "2,600+ Beds",
+      beds: "2,600+",
       badgeEn: "National Referral Center",
       badgeBn: "জাতীয় রেফারেল কেন্দ্র",
       specialtyEn: "Trauma & Emergency ICU",
@@ -25,8 +25,8 @@ export function HospitalNetworkGrid() {
       nameBn: "বঙ্গবন্ধু শেখ মুজিব মেডিকেল বিশ্ববিদ্যালয়",
       locationEn: "Shahbagh, Dhaka",
       locationBn: "শাহবাগ, ঢাকা",
-      beds: "1,900+ Beds",
-      badgeEn: "Specialized Transfusion Center",
+      beds: "1,900+",
+      badgeEn: "Specialized Transfusion Unit",
       badgeBn: "বিশেষায়িত ট্রান্সফিউশন ইউনিট",
       specialtyEn: "Hematology & Dialysis",
       specialtyBn: "হেমাটোলজি ও ডায়ালাইসিস",
@@ -36,7 +36,7 @@ export function HospitalNetworkGrid() {
       nameBn: "চট্টগ্রাম মেডিকেল কলেজ হাসপাতাল (CMCH)",
       locationEn: "Chittagong",
       locationBn: "চট্টগ্রাম",
-      beds: "2,200+ Beds",
+      beds: "2,200+",
       badgeEn: "Division Trauma Center",
       badgeBn: "বিভাগীয় প্রধান ট্রমা সেন্টার",
       specialtyEn: "Burn & Critical Care",
@@ -47,9 +47,9 @@ export function HospitalNetworkGrid() {
       nameBn: "রাজশাহী মেডিকেল কলেজ হাসপাতাল",
       locationEn: "Rajshahi",
       locationBn: "রাজশাহী",
-      beds: "1,200+ Beds",
+      beds: "1,200+",
       badgeEn: "Northern Healthcare Hub",
-      badgeBn: "উত্তরাঞ্চলীয় প্রধান রেফারেল কেন্দ্র",
+      badgeBn: "উত্তরাঞ্চলীয় রেফারেল কেন্দ্র",
       specialtyEn: "Cardiology & Surgery",
       specialtyBn: "কার্ডিওলজি ও সার্জারি",
     },
@@ -58,7 +58,7 @@ export function HospitalNetworkGrid() {
       nameBn: "সিলেট এম এ জি ওসমানী মেডিকেল কলেজ",
       locationEn: "Sylhet",
       locationBn: "সিলেট",
-      beds: "1,000+ Beds",
+      beds: "1,000+",
       badgeEn: "Eastern Trauma Center",
       badgeBn: "পূর্বাঞ্চলীয় রেফারেল হাব",
       specialtyEn: "Maternity & Pediatric ICU",
@@ -69,7 +69,7 @@ export function HospitalNetworkGrid() {
       nameBn: "শের-ই-বাংলা মেডিকেল কলেজ হাসপাতাল",
       locationEn: "Barishal",
       locationBn: "বরিশাল",
-      beds: "1,000+ Beds",
+      beds: "1,000+",
       badgeEn: "Southern Healthcare Hub",
       badgeBn: "দক্ষিণাঞ্চলীয় প্রধান হাসপাতাল",
       specialtyEn: "General & Emergency Surgery",
@@ -78,111 +78,93 @@ export function HospitalNetworkGrid() {
   ];
 
   return (
-    <section className="py-8 sm:py-12 border-b border-[var(--border-subtle)] bg-[var(--bg-main)]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6">
-        {/* Section Header */}
-        <div className="text-center max-w-2xl mx-auto mb-8 sm:mb-10">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-600 dark:text-blue-400 text-[11px] font-bold uppercase tracking-wider mb-2.5">
-            <Building2 size={12} className="text-blue-600 dark:text-blue-400" />
-            <span>{language === "bn" ? "হাসপাতাল ও ব্লাড ব্যাংক নেটওয়ার্ক" : "INSTITUTIONAL PARTNERS"}</span>
+    <section className="py-12 sm:py-16 border-b border-[var(--border-subtle)] bg-[var(--bg-surface)]">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 space-y-8">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div className="space-y-2 max-w-2xl">
+            <div className="editorial-rule-crimson" aria-hidden="true" />
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-[var(--text-primary)] tracking-tight">
+              {language === "bn"
+                ? "শীর্ষ হাসপাতাল ও জরুরি ট্রমা সেন্টার নেটওয়ার্ক"
+                : "Institutional Hospital & Blood Bank Network"}
+            </h2>
+            <p className="text-sm sm:text-base text-[var(--text-secondary)]">
+              {language === "bn"
+                ? "জরুরী সার্জারি ও আইসিইউ ট্রান্সফিউশনে সরাসরি স্বেচ্ছাসেবী রক্তদাতাদের সমন্বিত নেটওয়ার্ক।"
+                : "Coordinated volunteer response across major tertiary medical colleges and surgical ICUs."}
+            </p>
           </div>
-          <h2 className="text-2xl sm:text-3xl font-black text-[var(--text-primary)] tracking-tight">
-            {language === "bn"
-              ? "বাংলাদেশের শীর্ষ হাসপাতাল ও জরুরি ট্রমা সেন্টার নেটওয়ার্ক"
-              : "Institutional Hospital & Blood Bank Network"}
-          </h2>
-          <p className="text-xs sm:text-sm text-[var(--text-secondary)] mt-2 leading-relaxed">
-            {language === "bn"
-              ? "জরুরী সার্জারি ও আইসিইউ ট্রান্সফিউশনে সরাসরি স্বেচ্ছাসেবী রক্তদাতাদের দ্রুত পৌঁছানোর সমন্বিত ব্যবস্থা।"
-              : "Coordinated volunteer response across major medical colleges and emergency surgical theaters."}
-          </p>
 
-          <div className="mt-4 flex items-center justify-center">
-            <Link
-              href="/hospitals"
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-bold transition-all shadow-md hover:scale-105"
-            >
-              <Activity size={14} className="animate-pulse" />
-              <span>
-                {language === "bn"
-                  ? "লাইভ হাসপাতাল রক্তের চাহিদা ও অপারেশন শিডিউল দেখুন"
-                  : "View Live Hospital Demand & Surgery Schedules"}
-              </span>
-              <ArrowRight size={14} />
-            </Link>
-          </div>
+          <Link href="/hospitals" className="btn-emergency text-xs sm:text-sm shrink-0 self-start md:self-auto">
+            <Activity size={15} aria-hidden="true" />
+            <span>
+              {language === "bn"
+                ? "লাইভ হাসপাতাল চাহিদা ও অপারেশন শিডিউল"
+                : "Live Hospital Demand Board"}
+            </span>
+            <ArrowRight size={14} aria-hidden="true" />
+          </Link>
         </div>
 
-        {/* 6 Hospital Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
-          {hospitals.map((hosp, idx) => (
+        {/* Hairline-Divided 3x2 Institutional Directory Grid */}
+        <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-main)] overflow-hidden">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 [&>*]:border-r [&>*]:border-b [&>*]:border-[var(--border-subtle)] -mr-[1px] -mb-[1px]">
+          {hospitals.map((hosp) => (
             <div
-              key={idx}
-              className="bg-white dark:bg-zinc-900/90 rounded-2xl border border-zinc-200/90 dark:border-zinc-800 p-5 shadow-xs hover:shadow-md hover:border-red-500/40 transition-all duration-200 flex flex-col justify-between group"
+              key={hosp.nameEn}
+              className="p-6 flex flex-col justify-between gap-5 hover:bg-[var(--surface-card)] transition-colors"
             >
-              <div>
-                {/* Header row with Hospital Icon & Beds */}
-                <div className="flex items-center justify-between mb-3.5">
-                  <div className="w-9 h-9 rounded-xl bg-red-50 dark:bg-red-950/40 border border-red-200/60 dark:border-red-900/50 text-red-600 dark:text-red-400 flex items-center justify-center shrink-0 transition-transform group-hover:scale-105">
-                    <Building2 size={18} />
+              <div className="space-y-3">
+                <div className="flex items-center justify-between gap-2">
+                  <div className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[var(--text-muted)]">
+                    <MapPin size={14} className="text-[#c8102e] dark:text-[#fb7185] shrink-0" aria-hidden="true" />
+                    <span>{language === "bn" ? hosp.locationBn : hosp.locationEn}</span>
                   </div>
-                  <span className="inline-flex items-center gap-1 text-[10.5px] font-bold px-2.5 py-0.5 rounded-full bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 border border-zinc-200 dark:border-zinc-700">
-                    <Bed size={12} className="text-zinc-400" />
-                    <span>{hosp.beds}</span>
+                  <span className="text-xs font-bold text-[var(--text-primary)] tabular-nums">
+                    <span className="font-mono">{hosp.beds}</span> {language === "bn" ? "শয্যা" : "Beds"}
                   </span>
                 </div>
 
-                {/* Hospital Name & Location */}
-                <h3 className="text-sm sm:text-base font-extrabold text-zinc-900 dark:text-zinc-100 group-hover:text-red-600 dark:group-hover:text-red-400 transition-colors leading-snug mb-1">
+                <h3 className="text-base sm:text-lg font-extrabold text-[var(--text-primary)] leading-snug">
                   {language === "bn" ? hosp.nameBn : hosp.nameEn}
                 </h3>
-                <div className="flex items-center gap-1 text-xs text-zinc-500 dark:text-zinc-400 mb-2.5">
-                  <MapPin size={12} className="text-zinc-400 shrink-0" />
-                  <span>{language === "bn" ? hosp.locationBn : hosp.locationEn}</span>
-                </div>
 
-                {/* Specialty Pill */}
-                <div className="inline-flex items-center gap-1 text-[11px] font-semibold text-zinc-600 dark:text-zinc-400 bg-zinc-50 dark:bg-zinc-800/60 px-2 py-0.5 rounded-md border border-zinc-200/60 dark:border-zinc-700/60 mb-3">
-                  <Stethoscope size={11} className="text-red-500 shrink-0" />
-                  <span>{language === "bn" ? hosp.specialtyBn : hosp.specialtyEn}</span>
+                <div className="text-xs sm:text-sm font-medium text-[var(--text-secondary)]">
+                  {language === "bn" ? hosp.specialtyBn : hosp.specialtyEn}
                 </div>
               </div>
 
-              {/* Bottom Metadata & Verified Badge */}
-              <div className="pt-3 border-t border-zinc-100 dark:border-zinc-800/80 flex items-center justify-between text-xs">
-                <span className="text-[11px] font-semibold text-emerald-600 dark:text-emerald-400 flex items-center gap-1">
-                  <ShieldCheck size={13} className="shrink-0" />
+              <div className="pt-3.5 border-t border-[var(--border-subtle)] flex items-center justify-between text-xs">
+                <span className="font-bold text-[#047857] dark:text-[#34d399] inline-flex items-center gap-1">
+                  <ShieldCheck size={14} aria-hidden="true" />
                   <span>{language === "bn" ? hosp.badgeBn : hosp.badgeEn}</span>
                 </span>
-                <span className="inline-flex items-center gap-1 text-[10px] font-bold text-zinc-500 dark:text-zinc-400">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                  <span>{language === "bn" ? "২৪/৭ সক্রিয়" : "24/7 Active"}</span>
-                </span>
+                <span className="font-mono font-bold text-[var(--text-muted)]">24/7</span>
               </div>
             </div>
           ))}
+          </div>
         </div>
 
-        {/* Partnership / Verification CTA Bar */}
-        <div className="mt-8 rounded-xl bg-white dark:bg-zinc-900/70 border border-zinc-200/90 dark:border-zinc-800 p-4 sm:p-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-zinc-600 dark:text-zinc-400 shadow-xs">
-          <div className="flex items-center gap-2.5">
-            <Activity size={16} className="text-red-500 shrink-0 animate-pulse" />
-            <span className="font-semibold text-zinc-700 dark:text-zinc-300">
+        {/* Institutional Onboarding Strip */}
+        <div className="rounded-lg bg-[var(--bg-main)] border border-[var(--border-subtle)] px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs sm:text-sm">
+          <div className="flex items-center gap-2.5 text-[var(--text-secondary)]">
+            <Building2 size={17} className="text-[#c8102e] dark:text-[#fb7185] shrink-0" aria-hidden="true" />
+            <span className="font-medium">
               {language === "bn"
-                ? "আপনার হাসপাতাল বা ব্লাড ব্যাংক কি তালিকায় নেই? আমাদের মেডিকেল কোঅর্ডিনেশন ডেস্কে যোগাযোগ করুন।"
-                : "Is your medical institution or blood bank not listed? Connect with the BLOOD&LIFE dispatch network."}
+                ? "আপনার হাসপাতাল বা ব্লাড ব্যাংক তালিকায় যুক্ত করতে মেডিকেল কোঅর্ডিনেশন ডেস্কে যোগাযোগ করুন।"
+                : "Hospital blood bank administrators can join the live BLOOD&LIFE clinical coordination desk."}
             </span>
           </div>
           <Link
             href="/about"
-            className="inline-flex items-center gap-1 font-bold text-red-600 dark:text-red-400 hover:text-red-700 hover:underline shrink-0 text-xs"
+            className="inline-flex items-center gap-1 font-bold text-[#c8102e] dark:text-[#fb7185] hover:underline shrink-0"
           >
-            <span>{language === "bn" ? "হাসপাতাল পার্টনারশিপ গাইডলাইন" : "Hospital Partner Guidelines"}</span>
-            <ArrowRight size={13} />
+            <span>{language === "bn" ? "পার্টনারশিপ গাইডলাইন" : "Partner Guidelines"}</span>
+            <ArrowRight size={14} aria-hidden="true" />
           </Link>
         </div>
       </div>
     </section>
   );
 }
-
