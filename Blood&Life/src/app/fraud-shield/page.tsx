@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from "react";
 import { Navbar } from "@/components/layout/Navbar";
 import { EmergencyFooter } from "@/components/home/EmergencyFooter";
+import { ClinicalDialog, ClinicalDialogClose } from "@/components/ui/ClinicalDialog";
 import { useLanguage } from "@/lib/i18n/context";
 import {
   ShieldAlert,
@@ -229,65 +230,71 @@ export default function FraudShieldPage() {
 
       <main className="flex-1 pb-16">
         {/* Top Hero Banner */}
-        <section className="py-12 sm:py-16 border-b border-[var(--border-subtle)] bg-[var(--bg-surface)] text-center relative overflow-hidden">
-          <div className="absolute inset-0 bg-linear-to-b from-red-500/5 via-transparent to-transparent pointer-events-none" />
-          <div className="max-w-4xl mx-auto px-4 sm:px-6 flex flex-col items-center relative z-10">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-500/10 border border-red-500/20 text-red-600 dark:text-red-400 text-xs font-bold uppercase tracking-wider mb-3">
-              <ShieldAlert size={14} />
-              <span>{language === "bn" ? "কমিউনিটি সেফটি ও প্রতারক প্রতিরোধ শিল্ড" : "COMMUNITY SAFETY & FRAUD SHIELD"}</span>
+        <section className="py-12 sm:py-16 border-b border-[var(--border-subtle)] bg-[var(--bg-surface)]">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 space-y-6">
+            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+              <div className="max-w-3xl space-y-3">
+                <div className="flex items-center gap-2.5">
+                  <span className="editorial-rule-crimson" aria-hidden="true" />
+                  <span className="text-xs font-semibold uppercase tracking-wider text-[var(--color-brand-red)]">
+                    {language === "bn" ? "কমিউনিটি সেফটি ও প্রতারক প্রতিরোধ শিল্ড" : "Community Safety & Fraud Shield"}
+                  </span>
+                </div>
+
+                <h1 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-bold text-[var(--text-primary)] tracking-tight leading-tight">
+                  {language === "bn"
+                    ? "ভুয়া রক্তদাতা ও প্রতারক দালাল ব্ল্যাকলিস্ট"
+                    : "Fraud Donor Blacklist & Scammer Registry"}
+                </h1>
+
+                <p className="text-sm sm:text-base text-[var(--text-secondary)] max-w-2xl leading-relaxed">
+                  {language === "bn"
+                    ? "জরুরি রক্তদানে কাউকে কখনো বিকাশ বা নগদে অগ্রিম টাকা পাঠাবেন না। টাকা পাঠানোর পূর্বে রক্তদাতার ফোন নম্বর আমাদের জাতীয় ব্ল্যাকলিস্টে যাচাই করুন।"
+                    : "Never send advance payments via bKash or Nagad. BLOOD&LIFE is strictly non-commercial. Verify any donor's phone number against our national blacklist before proceeding."}
+                </p>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => setShowReportModal(true)}
+                className="min-h-[44px] px-5 rounded-xl bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-white text-xs sm:text-sm font-semibold transition-colors inline-flex items-center gap-2 shrink-0 self-start lg:self-auto"
+              >
+                <PlusCircle size={16} />
+                <span>{language === "bn" ? "প্রতারকের বিরুদ্ধে অভিযোগ দিন" : "Report a Scammer"}</span>
+              </button>
             </div>
 
-            <h1 className="text-3xl sm:text-5xl font-black text-[var(--text-primary)] tracking-tight leading-tight">
-              {language === "bn"
-                ? "ভুয়া রক্তদাতা ও প্রতারক দালাল ব্ল্যাকলিস্ট"
-                : "Fraud Donor Blacklist & Scammer Registry"}
-            </h1>
-
-            <p className="text-sm sm:text-base text-[var(--text-secondary)] mt-3 max-w-2xl leading-relaxed">
-              {language === "bn"
-                ? "জরুরি রক্তদানে কাউকে কখনো বিকাশ বা নগদে অগ্রিম টাকা পাঠাবেন না। টাকা পাঠানোর পূর্বে রক্তদাতার ফোন নম্বর আমাদের জাতীয় ব্ল্যাকলিস্টে যাচাই করুন।"
-                : "Never send advance payments via bKash or Nagad. BLOOD&LIFE is strictly non-commercial. Verify any donor's phone number against our national blacklist before proceeding."}
-            </p>
-
-            {/* Quick Stat Badges */}
-            <div className="pt-6 flex flex-wrap items-center justify-center gap-3 text-xs sm:text-sm">
-              <div className="px-4 py-2 rounded-xl bg-red-500/10 border border-red-500/20 text-red-600 dark:text-red-400 font-bold inline-flex items-center gap-2">
-                <ShieldAlert size={15} />
-                <span>
+            {/* Unified Stat Strip */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 divide-y sm:divide-y-0 sm:divide-x divide-[var(--border-subtle)] rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-main)]">
+              <div className="px-4 py-3 flex items-center gap-3">
+                <ShieldAlert size={18} className="text-[var(--color-brand-red)] shrink-0" />
+                <span className="text-xs sm:text-sm font-semibold text-[var(--text-primary)]">
                   {language === "bn"
                     ? `${stats.totalBlacklisted || 4}টি নিশ্চিত কালো তালিকাভুক্ত নম্বর`
                     : `${stats.totalBlacklisted || 4} Confirmed Blacklisted Numbers`}
                 </span>
               </div>
-              <div className="px-4 py-2 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 dark:text-emerald-400 font-bold inline-flex items-center gap-2">
-                <CheckCircle2 size={15} />
-                <span>
+              <div className="px-4 py-3 flex items-center gap-3">
+                <CheckCircle2 size={18} className="text-emerald-600 dark:text-emerald-400 shrink-0" />
+                <span className="text-xs sm:text-sm font-semibold text-[var(--text-primary)]">
                   {language === "bn"
-                    ? "১০০% স্বেচ্ছাসেবী ও সম্পূর্ণ ঝুঁকিমুক্ত"
+                    ? "১০০% স্বেচ্ছাসেবী ও সম্পূর্ণ ঝুঁকিমুক্ত প্রটোকল"
                     : "100% Non-Commercial Volunteer Protocol"}
                 </span>
               </div>
-              <button
-                type="button"
-                onClick={() => setShowReportModal(true)}
-                className="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold transition-all shadow-md inline-flex items-center gap-1.5 hover:scale-102"
-              >
-                <PlusCircle size={15} />
-                <span>{language === "bn" ? "প্রতারকের বিরুদ্ধে অভিযোগ দিন" : "Report a Scammer"}</span>
-              </button>
             </div>
           </div>
         </section>
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-10 space-y-12">
           {/* Section 1: Instant Phone Number Verifier Console */}
-          <div className="bg-linear-to-br from-red-500/10 via-[var(--bg-surface)] to-[var(--bg-surface)] border-2 border-red-500/30 rounded-3xl p-6 sm:p-8 shadow-sm">
-            <div className="max-w-3xl mx-auto text-center space-y-3 mb-6">
-              <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-red-600 dark:text-red-400">
+          <div className="bg-[var(--bg-surface)] border border-[var(--border-strong)] rounded-xl p-6 sm:p-8">
+            <div className="max-w-3xl mx-auto text-center space-y-2.5 mb-6">
+              <div className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[var(--color-brand-red)]">
                 <Search size={14} />
-                <span>{language === "bn" ? "লাইভ ফোন নম্বর সেফটি চেকার" : "INSTANT PHONE NUMBER VERIFIER"}</span>
+                <span>{language === "bn" ? "লাইভ ফোন নম্বর সেফটি চেকার" : "Instant Phone Number Verifier"}</span>
               </div>
-              <h2 className="text-xl sm:text-3xl font-black text-[var(--text-primary)]">
+              <h2 className="text-xl sm:text-3xl font-bold text-[var(--text-primary)]">
                 {language === "bn"
                   ? "রক্তদাতার ফোন নম্বর ব্ল্যাকলিস্টে আছে কি না যাচাই করুন"
                   : "Check if a Donor Phone Number is Flagged"}
@@ -300,7 +307,7 @@ export default function FraudShieldPage() {
             </div>
 
             {/* Input Form */}
-            <form onSubmit={handleCheckPhone} className="max-w-xl mx-auto flex flex-col sm:flex-row gap-2">
+            <form onSubmit={handleCheckPhone} className="max-w-xl mx-auto flex flex-col sm:flex-row gap-2.5">
               <div className="relative flex-1">
                 <Phone size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[var(--text-muted)]" />
                 <input
@@ -308,13 +315,13 @@ export default function FraudShieldPage() {
                   value={lookupPhone}
                   onChange={(e) => setLookupPhone(e.target.value)}
                   placeholder={language === "bn" ? "যেমন: 01712345678" : "e.g. 01712345678"}
-                  className="w-full pl-10 pr-4 py-3 rounded-xl bg-[var(--bg-main)] border border-[var(--border-subtle)] focus:border-red-500 focus:outline-none text-sm font-mono font-bold text-[var(--text-primary)] transition-colors"
+                  className="w-full min-h-[46px] pl-10 pr-4 rounded-xl bg-[var(--bg-main)] border border-[var(--border-subtle)] focus:border-[var(--brand-primary)] focus:outline-none text-sm font-mono font-semibold text-[var(--text-primary)] transition-colors"
                 />
               </div>
               <button
                 type="submit"
                 disabled={checkingPhone}
-                className="px-6 py-3 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-sm transition-all flex items-center justify-center gap-2 shadow-xs shrink-0 disabled:opacity-50"
+                className="min-h-[46px] px-6 rounded-xl bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-white font-semibold text-sm transition-colors flex items-center justify-center gap-2 shrink-0 disabled:opacity-50"
               >
                 {checkingPhone ? (
                   <span>{language === "bn" ? "যাচাই করা হচ্ছে..." : "Verifying..."}</span>
@@ -329,32 +336,32 @@ export default function FraudShieldPage() {
 
             {/* Live Lookup Result Display */}
             {lookupResult && (
-              <div className="max-w-xl mx-auto mt-6 animate-in fade-in slide-in-from-top-2 duration-300">
+              <div className="max-w-xl mx-auto mt-6">
                 {lookupResult.error ? (
-                  <div className="p-4 rounded-2xl bg-amber-500/10 border border-amber-500/20 text-amber-700 dark:text-amber-400 text-xs font-bold text-center">
+                  <div className="p-4 rounded-xl bg-amber-500/10 border border-amber-500/25 text-amber-700 dark:text-amber-400 text-xs sm:text-sm font-semibold text-center">
                     {lookupResult.error}
                   </div>
                 ) : lookupResult.isBlacklisted ? (
-                  <div className="p-5 rounded-2xl bg-red-500/15 border-2 border-red-600 text-red-700 dark:text-red-400 space-y-2">
-                    <div className="flex items-center gap-2 text-base font-black">
-                      <XCircle size={20} className="text-red-600 shrink-0" />
+                  <div className="p-5 rounded-xl bg-[var(--brand-primary)]/10 border border-[var(--brand-primary)] text-[var(--color-brand-red)] space-y-2">
+                    <div className="flex items-center gap-2 text-base font-bold">
+                      <XCircle size={20} className="shrink-0" />
                       <span>{language === "bn" ? "সতর্কতা! এই নম্বরটি কালো তালিকাভুক্ত প্রতারক" : "CRITICAL ALERT: Confirmed Blacklisted Scammer"}</span>
                     </div>
-                    <p className="text-xs font-medium leading-relaxed">
+                    <p className="text-xs sm:text-sm font-medium leading-relaxed">
                       {language === "bn"
                         ? "এই ফোন নম্বরটির বিরুদ্ধে পূর্বে জরুরি রোগীর স্বজনের কাছ থেকে টাকা হাতিয়ে নেওয়ার নিশ্চিত প্রমাণ পাওয়া গেছে। দয়া করে কোনো টাকা পাঠাবেন না এবং হাসপাতালে সরাসরি রিপোর্ট করুন।"
                         : "This phone number has verified incidents of extortion or deceptive conduct on record. DO NOT send any financial transactions."}
                     </p>
                     {lookupResult.details && (
-                      <div className="pt-2 text-xs font-semibold border-t border-red-500/30 flex flex-wrap gap-x-4 gap-y-1">
+                      <div className="pt-2 text-xs font-semibold border-t border-[var(--brand-primary)]/25 flex flex-wrap gap-x-4 gap-y-1">
                         <span>{language === "bn" ? "ধরণ:" : "Type:"} {getCategoryLabel(lookupResult.details.category)}</span>
                         <span>{language === "bn" ? "এলাকা:" : "District:"} {lookupResult.details.district}</span>
                       </div>
                     )}
                   </div>
                 ) : lookupResult.isUnderInvestigation ? (
-                  <div className="p-5 rounded-2xl bg-amber-500/15 border-2 border-amber-500 text-amber-800 dark:text-amber-300 space-y-2">
-                    <div className="flex items-center gap-2 text-base font-black">
+                  <div className="p-5 rounded-xl bg-amber-500/10 border border-amber-500 text-amber-800 dark:text-amber-300 space-y-2">
+                    <div className="flex items-center gap-2 text-base font-bold">
                       <AlertTriangle size={20} className="text-amber-500 shrink-0" />
                       <span>{language === "bn" ? "সতর্কতা: এই নম্বরের বিরুদ্ধে অভিযোগ তদন্তাধীন" : "CAUTION: Number Under Clinical Investigation"}</span>
                     </div>
@@ -551,33 +558,33 @@ export default function FraudShieldPage() {
                 {filteredRecords.map((item) => (
                   <div
                     key={item.id}
-                    className="rounded-2xl p-5 bg-[var(--bg-surface)] border-2 border-red-500/20 hover:border-red-500/40 transition-all space-y-3 relative group"
+                    className="rounded-xl p-5 bg-[var(--bg-surface)] border border-[var(--border-subtle)] hover:border-[var(--brand-primary)]/40 transition-colors space-y-3"
                   >
                     <div className="flex items-start justify-between gap-2">
                       <div>
-                        <div className="flex items-center gap-2">
-                          <span className="font-mono text-base font-black text-red-600 dark:text-red-400">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <span className="font-mono text-base font-bold text-[var(--color-brand-red)]">
                             {item.maskedPhone}
                           </span>
-                          <span className="px-2 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-red-500/15 text-red-600 dark:text-red-400 border border-red-500/30">
+                          <span className="px-2 py-0.5 rounded-md text-xs font-bold uppercase tracking-wider bg-[var(--brand-primary)]/10 text-[var(--color-brand-red)] border border-[var(--brand-primary)]/25">
                             PERMANENTLY BANNED
                           </span>
                         </div>
-                        <h4 className="text-xs font-bold text-[var(--text-primary)] mt-1">
+                        <h4 className="text-sm font-semibold text-[var(--text-primary)] mt-1">
                           {item.reportedName}
                         </h4>
                       </div>
 
-                      <span className="px-2 py-1 rounded-lg text-[10px] font-bold bg-amber-500/10 text-amber-700 dark:text-amber-400 border border-amber-500/20 shrink-0">
+                      <span className="px-2.5 py-1 rounded-md text-xs font-semibold bg-amber-500/10 text-amber-700 dark:text-amber-400 border border-amber-500/20 shrink-0">
                         {getCategoryLabel(item.scamCategory)}
                       </span>
                     </div>
 
-                    <p className="text-xs text-[var(--text-secondary)] leading-relaxed bg-[var(--bg-main)] p-3 rounded-xl border border-[var(--border-subtle)]">
-                      "{item.description}"
+                    <p className="text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed bg-[var(--bg-main)] p-3.5 rounded-xl border border-[var(--border-subtle)]">
+                      {item.description}
                     </p>
 
-                    <div className="flex flex-wrap items-center justify-between text-[11px] text-[var(--text-muted)] pt-1">
+                    <div className="flex flex-wrap items-center justify-between text-xs text-[var(--text-muted)] pt-1">
                       <div className="flex items-center gap-1.5">
                         <Building2 size={12} className="text-red-500" />
                         <span className="truncate max-w-[200px]">{item.hospitalName}</span>
@@ -595,194 +602,186 @@ export default function FraudShieldPage() {
         </div>
 
         {/* Report Scammer Modal */}
-        {showReportModal && (
-          <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
-            <div className="bg-[var(--bg-surface)] border border-[var(--border-subtle)] rounded-3xl max-w-lg w-full p-6 sm:p-8 space-y-5 shadow-2xl animate-in fade-in zoom-in-95 duration-200 max-h-[90vh] overflow-y-auto">
-              <div className="flex items-center justify-between border-b border-[var(--border-subtle)] pb-3">
-                <div className="flex items-center gap-2 text-red-600">
-                  <ShieldAlert size={20} />
-                  <h3 className="text-base sm:text-lg font-black text-[var(--text-primary)]">
-                    {language === "bn" ? "প্রতারক রক্তদাতার বিরুদ্ধে অভিযোগ দায়ের" : "File Fraud / Extortion Report"}
-                  </h3>
+        <ClinicalDialog
+          isOpen={showReportModal}
+          onClose={() => setShowReportModal(false)}
+          size="lg"
+          ariaLabelledBy="fraud-report-modal-title"
+          panelClassName="p-5 sm:p-7 space-y-5"
+        >
+          <div className="flex items-center justify-between border-b border-[var(--border-subtle)] pb-3.5">
+            <div className="flex items-center gap-2.5 text-[var(--color-brand-red)]">
+              <ShieldAlert size={20} />
+              <h3 id="fraud-report-modal-title" className="text-base sm:text-lg font-bold text-[var(--text-primary)]">
+                {language === "bn" ? "প্রতারক রক্তদাতার বিরুদ্ধে অভিযোগ দায়ের" : "File Fraud / Extortion Report"}
+              </h3>
+            </div>
+            <ClinicalDialogClose onClick={() => setShowReportModal(false)} ariaLabel="Close fraud report dialog" />
+          </div>
+
+          {reportSuccessMsg ? (
+            <div className="p-6 text-center space-y-3">
+              <CheckCircle2 size={40} className="text-emerald-600 dark:text-emerald-400 mx-auto" />
+              <h4 className="text-base font-bold text-[var(--text-primary)]">
+                {language === "bn" ? "অভিযোগ গৃহীত হয়েছে!" : "Report Submitted Successfully!"}
+              </h4>
+              <p className="text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed">
+                {reportSuccessMsg}
+              </p>
+            </div>
+          ) : (
+            <form onSubmit={handleSubmitReport} className="space-y-4 text-xs sm:text-sm">
+              {reportErrorMsg && (
+                <div className="p-3 rounded-xl bg-[var(--brand-primary)]/10 border border-[var(--brand-primary)]/25 text-[var(--color-brand-red)] font-semibold">
+                  {reportErrorMsg}
                 </div>
+              )}
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label className="block text-xs font-semibold text-[var(--text-secondary)] mb-1.5">
+                    {language === "bn" ? "অভিযুক্তের ফোন নম্বর *" : "Accused Phone Number *"}
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    value={reportForm.reportedPhone}
+                    onChange={(e) => setReportForm({ ...reportForm, reportedPhone: e.target.value })}
+                    placeholder="01712345678"
+                    className="w-full min-h-[44px] px-3.5 rounded-xl bg-[var(--bg-main)] border border-[var(--border-subtle)] text-sm font-mono focus:outline-none focus:border-[var(--brand-primary)]"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-xs font-semibold text-[var(--text-secondary)] mb-1.5">
+                    {language === "bn" ? "অভিযুক্তের নাম বা ছদ্মনাম" : "Accused Name / Alias"}
+                  </label>
+                  <input
+                    type="text"
+                    value={reportForm.reportedName}
+                    onChange={(e) => setReportForm({ ...reportForm, reportedName: e.target.value })}
+                    placeholder="যেমন: কামরুল হাসান"
+                    className="w-full min-h-[44px] px-3.5 rounded-xl bg-[var(--bg-main)] border border-[var(--border-subtle)] text-sm focus:outline-none focus:border-[var(--brand-primary)]"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label className="block text-xs font-semibold text-[var(--text-secondary)] mb-1.5">
+                  {language === "bn" ? "প্রতারণার ধরণ *" : "Scam Category *"}
+                </label>
+                <select
+                  value={reportForm.scamCategory}
+                  onChange={(e) => setReportForm({ ...reportForm, scamCategory: e.target.value })}
+                  className="w-full min-h-[44px] px-3.5 rounded-xl bg-[var(--bg-main)] border border-[var(--border-subtle)] text-sm focus:outline-none focus:border-[var(--brand-primary)]"
+                >
+                  <option value="advance_cash_scam">
+                    {language === "bn" ? "বিকাশ/নগদে অগ্রিম টাকা দাবি (Advance Money via bKash/Nagad)" : "Advance Money via bKash/Nagad"}
+                  </option>
+                  <option value="fake_donor_noshow">
+                    {language === "bn" ? "জরুরি মুহূর্তে রক্ত না দিয়ে ফোন বন্ধ (Crisis No-Show / Phone Off)" : "Crisis No-Show / Phone Off"}
+                  </option>
+                  <option value="blood_broker">
+                    {language === "bn" ? "বাণিজ্যিক দালাল চক্র (Commercial Blood Broker / Selling Blood)" : "Commercial Blood Broker"}
+                  </option>
+                  <option value="false_screening">
+                    {language === "bn" ? "ভুয়া টেস্ট রিপোর্ট বা ভুল তথ্য (Forged Screening / False Identity)" : "Forged Screening / False Identity"}
+                  </option>
+                  <option value="harassment">
+                    {language === "bn" ? "রোগীর স্বজনকে হুমকি বা হয়রানি (Harassment / Threatening)" : "Harassment / Threatening"}
+                  </option>
+                  <option value="other">
+                    {language === "bn" ? "অন্যান্য অনৈতিক কার্যকলাপ (Other)" : "Other"}
+                  </option>
+                </select>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label className="block text-xs font-semibold text-[var(--text-secondary)] mb-1.5">
+                    {language === "bn" ? "হাসপাতালের নাম" : "Hospital Name"}
+                  </label>
+                  <input
+                    type="text"
+                    value={reportForm.hospitalName}
+                    onChange={(e) => setReportForm({ ...reportForm, hospitalName: e.target.value })}
+                    placeholder="যেমন: ঢাকা মেডিকেল কলেজ"
+                    className="w-full min-h-[44px] px-3.5 rounded-xl bg-[var(--bg-main)] border border-[var(--border-subtle)] text-sm focus:outline-none focus:border-[var(--brand-primary)]"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-xs font-semibold text-[var(--text-secondary)] mb-1.5">
+                    {language === "bn" ? "জেলা" : "District"}
+                  </label>
+                  <input
+                    type="text"
+                    value={reportForm.district}
+                    onChange={(e) => setReportForm({ ...reportForm, district: e.target.value })}
+                    placeholder="যেমন: ঢাকা"
+                    className="w-full min-h-[44px] px-3.5 rounded-xl bg-[var(--bg-main)] border border-[var(--border-subtle)] text-sm focus:outline-none focus:border-[var(--brand-primary)]"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label className="block text-xs font-semibold text-[var(--text-secondary)] mb-1.5">
+                  {language === "bn" ? "ঘটনার বিস্তারিত বিবরণ *" : "Incident Description *"}
+                </label>
+                <textarea
+                  required
+                  rows={3}
+                  value={reportForm.description}
+                  onChange={(e) => setReportForm({ ...reportForm, description: e.target.value })}
+                  placeholder={language === "bn" ? "কী ঘটেছিল, কত টাকা চেয়েছিল বা কীভাবে প্রতারণা করেছিল লিখুন..." : "Describe what happened, how much money was asked, etc."}
+                  className="w-full p-3.5 rounded-xl bg-[var(--bg-main)] border border-[var(--border-subtle)] text-sm focus:outline-none focus:border-[var(--brand-primary)]"
+                />
+              </div>
+
+              <div className="border-t border-[var(--border-subtle)] pt-3.5 space-y-3">
+                <span className="text-xs font-semibold text-[var(--text-secondary)] block">
+                  {language === "bn" ? "অভিযোগকারীর তথ্য (গোপন রাখা হবে):" : "Your Contact Info (Kept Strictly Confidential):"}
+                </span>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <input
+                    type="text"
+                    required
+                    value={reportForm.reporterName}
+                    onChange={(e) => setReportForm({ ...reportForm, reporterName: e.target.value })}
+                    placeholder={language === "bn" ? "আপনার নাম *" : "Your Name *"}
+                    className="w-full min-h-[44px] px-3.5 rounded-xl bg-[var(--bg-main)] border border-[var(--border-subtle)] text-sm focus:outline-none focus:border-[var(--brand-primary)]"
+                  />
+                  <input
+                    type="text"
+                    required
+                    value={reportForm.reporterPhone}
+                    onChange={(e) => setReportForm({ ...reportForm, reporterPhone: e.target.value })}
+                    placeholder={language === "bn" ? "আপনার ফোন নম্বর *" : "Your Phone *"}
+                    className="w-full min-h-[44px] px-3.5 rounded-xl bg-[var(--bg-main)] border border-[var(--border-subtle)] text-sm font-mono focus:outline-none focus:border-[var(--brand-primary)]"
+                  />
+                </div>
+              </div>
+
+              <div className="flex items-center justify-end gap-2.5 pt-1">
                 <button
                   type="button"
                   onClick={() => setShowReportModal(false)}
-                  className="p-1 rounded-lg text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-main)]"
+                  className="min-h-[44px] px-4 rounded-xl border border-[var(--border-strong)] text-xs sm:text-sm text-[var(--text-secondary)] font-semibold hover:bg-[var(--bg-main)] transition-colors"
                 >
-                  <CloseIcon size={18} />
+                  {language === "bn" ? "বাতিল" : "Cancel"}
+                </button>
+                <button
+                  type="submit"
+                  disabled={submitting}
+                  className="min-h-[44px] px-5 rounded-xl bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-white text-xs sm:text-sm font-semibold flex items-center gap-2 disabled:opacity-50 transition-colors"
+                >
+                  <Send size={14} />
+                  <span>{submitting ? (language === "bn" ? "জমা হচ্ছে..." : "Submitting...") : (language === "bn" ? "অভিযোগ জমা দিন" : "Submit Report")}</span>
                 </button>
               </div>
-
-              {reportSuccessMsg ? (
-                <div className="p-6 text-center space-y-3">
-                  <CheckCircle2 size={40} className="text-emerald-500 mx-auto" />
-                  <h4 className="text-base font-bold text-[var(--text-primary)]">
-                    {language === "bn" ? "অভিযোগ গৃহীত হয়েছে!" : "Report Submitted Successfully!"}
-                  </h4>
-                  <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
-                    {reportSuccessMsg}
-                  </p>
-                </div>
-              ) : (
-                <form onSubmit={handleSubmitReport} className="space-y-4 text-xs">
-                  {reportErrorMsg && (
-                    <div className="p-3 rounded-xl bg-red-500/10 border border-red-500/20 text-red-600 font-bold">
-                      {reportErrorMsg}
-                    </div>
-                  )}
-
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <div>
-                      <label className="block font-bold text-[var(--text-primary)] mb-1">
-                        {language === "bn" ? "অভিযুক্তের ফোন নম্বর *" : "Accused Phone Number *"}
-                      </label>
-                      <input
-                        type="text"
-                        required
-                        value={reportForm.reportedPhone}
-                        onChange={(e) => setReportForm({ ...reportForm, reportedPhone: e.target.value })}
-                        placeholder="01712345678"
-                        className="w-full px-3 py-2 rounded-xl bg-[var(--bg-main)] border border-[var(--border-subtle)] focus:outline-none focus:border-red-500 font-mono"
-                      />
-                    </div>
-
-                    <div>
-                      <label className="block font-bold text-[var(--text-primary)] mb-1">
-                        {language === "bn" ? "অভিযুক্তের নাম বা ছদ্মনাম" : "Accused Name / Alias"}
-                      </label>
-                      <input
-                        type="text"
-                        value={reportForm.reportedName}
-                        onChange={(e) => setReportForm({ ...reportForm, reportedName: e.target.value })}
-                        placeholder="যেমন: কামরুল হাসান"
-                        className="w-full px-3 py-2 rounded-xl bg-[var(--bg-main)] border border-[var(--border-subtle)] focus:outline-none focus:border-red-500"
-                      />
-                    </div>
-                  </div>
-
-                  <div>
-                    <label className="block font-bold text-[var(--text-primary)] mb-1">
-                      {language === "bn" ? "প্রতারণার ধরণ *" : "Scam Category *"}
-                    </label>
-                    <select
-                      value={reportForm.scamCategory}
-                      onChange={(e) => setReportForm({ ...reportForm, scamCategory: e.target.value })}
-                      className="w-full px-3 py-2 rounded-xl bg-[var(--bg-main)] border border-[var(--border-subtle)] focus:outline-none focus:border-red-500"
-                    >
-                      <option value="advance_cash_scam">
-                        {language === "bn" ? "বিকাশ/নগদে অগ্রিম টাকা দাবি (Advance Money via bKash/Nagad)" : "Advance Money via bKash/Nagad"}
-                      </option>
-                      <option value="fake_donor_noshow">
-                        {language === "bn" ? "জরুরি মুহূর্তে রক্ত না দিয়ে ফোন বন্ধ (Crisis No-Show / Phone Off)" : "Crisis No-Show / Phone Off"}
-                      </option>
-                      <option value="blood_broker">
-                        {language === "bn" ? "বাণিজ্যিক দালাল চক্র (Commercial Blood Broker / Selling Blood)" : "Commercial Blood Broker"}
-                      </option>
-                      <option value="false_screening">
-                        {language === "bn" ? "ভুয়া টেস্ট রিপোর্ট বা ভুল তথ্য (Forged Screening / False Identity)" : "Forged Screening / False Identity"}
-                      </option>
-                      <option value="harassment">
-                        {language === "bn" ? "রোগীর স্বজনকে হুমকি বা হয়রানি (Harassment / Threatening)" : "Harassment / Threatening"}
-                      </option>
-                      <option value="other">
-                        {language === "bn" ? "অন্যান্য অনৈতিক কার্যকলাপ (Other)" : "Other"}
-                      </option>
-                    </select>
-                  </div>
-
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <div>
-                      <label className="block font-bold text-[var(--text-primary)] mb-1">
-                        {language === "bn" ? "হাসপাতালের নাম" : "Hospital Name"}
-                      </label>
-                      <input
-                        type="text"
-                        value={reportForm.hospitalName}
-                        onChange={(e) => setReportForm({ ...reportForm, hospitalName: e.target.value })}
-                        placeholder="যেমন: ঢাকা মেডিকেল কলেজ"
-                        className="w-full px-3 py-2 rounded-xl bg-[var(--bg-main)] border border-[var(--border-subtle)] focus:outline-none focus:border-red-500"
-                      />
-                    </div>
-
-                    <div>
-                      <label className="block font-bold text-[var(--text-primary)] mb-1">
-                        {language === "bn" ? "জেলা" : "District"}
-                      </label>
-                      <input
-                        type="text"
-                        value={reportForm.district}
-                        onChange={(e) => setReportForm({ ...reportForm, district: e.target.value })}
-                        placeholder="যেমন: ঢাকা"
-                        className="w-full px-3 py-2 rounded-xl bg-[var(--bg-main)] border border-[var(--border-subtle)] focus:outline-none focus:border-red-500"
-                      />
-                    </div>
-                  </div>
-
-                  <div>
-                    <label className="block font-bold text-[var(--text-primary)] mb-1">
-                      {language === "bn" ? "ঘটনার বিস্তারিত বিবরণ *" : "Incident Description *"}
-                    </label>
-                    <textarea
-                      required
-                      rows={3}
-                      value={reportForm.description}
-                      onChange={(e) => setReportForm({ ...reportForm, description: e.target.value })}
-                      placeholder={language === "bn" ? "কী ঘটেছিল, কত টাকা চেয়েছিল বা কীভাবে প্রতারণা করেছিল লিখুন..." : "Describe what happened, how much money was asked, etc."}
-                      className="w-full px-3 py-2 rounded-xl bg-[var(--bg-main)] border border-[var(--border-subtle)] focus:outline-none focus:border-red-500"
-                    />
-                  </div>
-
-                  <div className="border-t border-[var(--border-subtle)] pt-3 space-y-3">
-                    <span className="font-bold text-[var(--text-secondary)] block">
-                      {language === "bn" ? "অভিযোগকারীর তথ্য (গোপন রাখা হবে):" : "Your Contact Info (Kept Strictly Confidential):"}
-                    </span>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                      <div>
-                        <input
-                          type="text"
-                          required
-                          value={reportForm.reporterName}
-                          onChange={(e) => setReportForm({ ...reportForm, reporterName: e.target.value })}
-                          placeholder={language === "bn" ? "আপনার নাম *" : "Your Name *"}
-                          className="w-full px-3 py-2 rounded-xl bg-[var(--bg-main)] border border-[var(--border-subtle)] focus:outline-none focus:border-red-500"
-                        />
-                      </div>
-                      <div>
-                        <input
-                          type="text"
-                          required
-                          value={reportForm.reporterPhone}
-                          onChange={(e) => setReportForm({ ...reportForm, reporterPhone: e.target.value })}
-                          placeholder={language === "bn" ? "আপনার ফোন নম্বর *" : "Your Phone *"}
-                          className="w-full px-3 py-2 rounded-xl bg-[var(--bg-main)] border border-[var(--border-subtle)] focus:outline-none focus:border-red-500 font-mono"
-                        />
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="flex items-center justify-end gap-2 pt-2">
-                    <button
-                      type="button"
-                      onClick={() => setShowReportModal(false)}
-                      className="px-4 py-2 rounded-xl border border-[var(--border-subtle)] text-[var(--text-secondary)] font-bold hover:bg-[var(--bg-main)]"
-                    >
-                      {language === "bn" ? "বাতিল" : "Cancel"}
-                    </button>
-                    <button
-                      type="submit"
-                      disabled={submitting}
-                      className="px-5 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold flex items-center gap-1.5 disabled:opacity-50"
-                    >
-                      <Send size={13} />
-                      <span>{submitting ? (language === "bn" ? "জমা হচ্ছে..." : "Submitting...") : (language === "bn" ? "অভিযোগ জমা দিন" : "Submit Report")}</span>
-                    </button>
-                  </div>
-                </form>
-              )}
-            </div>
-          </div>
-        )}
+            </form>
+          )}
+        </ClinicalDialog>
       </main>
 
       <EmergencyFooter />
