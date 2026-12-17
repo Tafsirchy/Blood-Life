@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import { useLanguage } from "@/lib/i18n/context";
 import { DIVISIONS, DISTRICTS } from "@/lib/geo/bangladeshData";
+import { ClinicalDialog, ClinicalDialogClose } from "@/components/ui/ClinicalDialog";
 import {
   Users,
   ShieldAlert,
@@ -250,38 +251,38 @@ export function AdminCommandCenter() {
   return (
     <div className="space-y-6">
       {/* Top Admin Metrics */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div className="card-clinical p-5 flex items-center gap-4">
-          <div className="w-10 h-10 rounded-xl bg-blue-500/10 text-blue-500 flex items-center justify-center">
+      <div className="grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-[var(--border-subtle)] rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)]">
+        <div className="p-5 flex items-center gap-4">
+          <div className="w-11 h-11 rounded-xl bg-blue-500/10 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0">
             <Users size={20} />
           </div>
           <div>
-            <span className="text-xl font-black text-[var(--text-primary)]">{totalUsers}</span>
-            <span className="text-[11px] text-[var(--text-muted)] block">
+            <span className="text-2xl font-mono font-bold tabular-nums text-[var(--text-primary)] block">{totalUsers}</span>
+            <span className="text-xs text-[var(--text-muted)]">
               {language === "bn" ? "মোট নিবন্ধিত ব্যবহারকারী" : "Total Users"}
             </span>
           </div>
         </div>
 
-        <div className="card-clinical p-5 flex items-center gap-4">
-          <div className="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-500 flex items-center justify-center">
+        <div className="p-5 flex items-center gap-4">
+          <div className="w-11 h-11 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
             <ShieldAlert size={20} />
           </div>
           <div>
-            <span className="text-xl font-black text-[var(--text-primary)]">{volunteerCount}</span>
-            <span className="text-[11px] text-[var(--text-muted)] block">
+            <span className="text-2xl font-mono font-bold tabular-nums text-[var(--text-primary)] block">{volunteerCount}</span>
+            <span className="text-xs text-[var(--text-muted)]">
               {language === "bn" ? "ভেরিফাইড ভলান্টিয়ার" : "Active Volunteers"}
             </span>
           </div>
         </div>
 
-        <div className="card-clinical p-5 flex items-center gap-4">
-          <div className="w-10 h-10 rounded-xl bg-red-500/10 text-red-500 flex items-center justify-center">
+        <div className="p-5 flex items-center gap-4">
+          <div className="w-11 h-11 rounded-xl bg-[var(--brand-primary)]/10 text-[var(--color-brand-red)] flex items-center justify-center shrink-0">
             <Eye size={20} />
           </div>
           <div>
-            <span className="text-xl font-black text-[var(--text-primary)]">100%</span>
-            <span className="text-[11px] text-[var(--text-muted)] block">
+            <span className="text-2xl font-mono font-bold tabular-nums text-[var(--text-primary)] block">100%</span>
+            <span className="text-xs text-[var(--text-muted)]">
               {language === "bn" ? "প্রাইভেসি অডিট লগ সংরক্ষণ" : "Audit Shield Active"}
             </span>
           </div>
@@ -289,34 +290,34 @@ export function AdminCommandCenter() {
       </div>
 
       {/* Tabs + Create Button */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-subtle)] pb-2">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-subtle)] pb-3">
         <div className="flex items-center gap-2">
           <button
             type="button"
             onClick={() => setActiveTab("users")}
-            className={`px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-colors ${
+            className={`min-h-[42px] px-4 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-2 transition-colors ${
               activeTab === "users"
-                ? "bg-red-600 text-white"
+                ? "bg-[var(--brand-primary)] text-white"
                 : "text-[var(--text-secondary)] hover:bg-[var(--bg-main)]"
             }`}
           >
-            <Users size={14} />
+            <Users size={15} />
             <span>{language === "bn" ? "ব্যবহারকারী তালিকা" : "User Management"}</span>
           </button>
 
           <button
             type="button"
             onClick={() => setActiveTab("logs")}
-            className={`px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-colors ${
+            className={`min-h-[42px] px-4 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-2 transition-colors ${
               activeTab === "logs"
-                ? "bg-red-600 text-white"
+                ? "bg-[var(--brand-primary)] text-white"
                 : "text-[var(--text-secondary)] hover:bg-[var(--bg-main)]"
             }`}
           >
-            <FileClock size={14} />
+            <FileClock size={15} />
             <span>{language === "bn" ? "সিকিউরিটি অডিট লগ" : "Audit Logs"}</span>
             {criticalCount > 0 && (
-              <span className="ml-1 px-1.5 py-0.5 rounded-full bg-red-500 text-white text-[10px] font-black">
+              <span className="ml-1 px-2 py-0.5 rounded-full bg-white/20 text-white text-xs font-mono font-bold">
                 {criticalCount}
               </span>
             )}
@@ -327,18 +328,18 @@ export function AdminCommandCenter() {
           <button
             type="button"
             onClick={() => setShowCreateModal(true)}
-            className="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold inline-flex items-center gap-1.5"
+            className="min-h-[42px] px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold inline-flex items-center gap-1.5 transition-colors"
           >
-            <PlusCircle size={14} />
-            <span>{language === "bn" ? "+ নতুন ইউজার / ভলান্টিয়ার" : "+ Create User"}</span>
+            <PlusCircle size={15} />
+            <span>{language === "bn" ? "নতুন ইউজার / ভলান্টিয়ার" : "Create User"}</span>
           </button>
         )}
       </div>
 
       {activeTab === "users" ? (
-        <div className="card-clinical p-6 border border-[var(--border-subtle)] space-y-4">
+        <div className="rounded-xl bg-[var(--bg-surface)] p-5 sm:p-6 border border-[var(--border-subtle)] space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[var(--border-subtle)] pb-4">
-            <h3 className="text-base font-black text-[var(--text-primary)]">
+            <h3 className="text-base sm:text-lg font-bold text-[var(--text-primary)]">
               {language === "bn" ? "ব্যবহারকারী ব্যবস্থাপনা ও রোল নির্ধারণ" : "User Management & Role Elevation"}
             </h3>
 
@@ -346,7 +347,7 @@ export function AdminCommandCenter() {
               <select
                 value={roleFilter}
                 onChange={(e) => setRoleFilter(e.target.value)}
-                className="px-2.5 py-1.5 rounded-lg bg-[var(--bg-main)] border border-[var(--border-subtle)] text-xs font-bold outline-none"
+                className="min-h-[42px] px-3 rounded-xl bg-[var(--bg-main)] border border-[var(--border-subtle)] text-xs sm:text-sm font-semibold outline-none focus:border-[var(--brand-primary)]"
               >
                 <option value="all">{language === "bn" ? "সকল রোল" : "All Roles"}</option>
                 <option value="Donor">Donor</option>
@@ -362,13 +363,13 @@ export function AdminCommandCenter() {
                 }}
                 className="relative w-full sm:w-64"
               >
-                <Search size={14} className="absolute left-3 top-2.5 text-[var(--text-muted)]" />
+                <Search size={15} className="absolute left-3 top-1/2 -translate-y-1/2 text-[var(--text-muted)]" />
                 <input
                   type="text"
                   placeholder={language === "bn" ? "নাম, ইমেইল বা জেলা..." : "Filter users..."}
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
-                  className="w-full pl-8 pr-3 py-1.5 rounded-lg bg-[var(--bg-main)] border border-[var(--border-subtle)] text-xs font-medium outline-none focus:border-red-500"
+                  className="w-full min-h-[42px] pl-9 pr-3 rounded-xl bg-[var(--bg-main)] border border-[var(--border-subtle)] text-xs sm:text-sm outline-none focus:border-[var(--brand-primary)]"
                 />
               </form>
             </div>
@@ -376,34 +377,34 @@ export function AdminCommandCenter() {
 
           <div className="overflow-x-auto">
             {loading ? (
-              <div className="py-8 text-center text-xs text-[var(--text-muted)]">Loading users...</div>
+              <div className="py-8 text-center text-sm text-[var(--text-muted)]">Loading users...</div>
             ) : (
-              <table className="w-full text-left text-xs">
+              <table className="w-full text-left text-xs sm:text-sm">
                 <thead>
-                  <tr className="border-b border-[var(--border-subtle)] text-[var(--text-muted)]">
-                    <th className="pb-3 font-bold uppercase tracking-wider">User</th>
-                    <th className="pb-3 font-bold uppercase tracking-wider">Blood</th>
-                    <th className="pb-3 font-bold uppercase tracking-wider">District</th>
-                    <th className="pb-3 font-bold uppercase tracking-wider">Role</th>
-                    <th className="pb-3 font-bold uppercase tracking-wider">Status</th>
-                    <th className="pb-3 font-bold uppercase tracking-wider text-right">Actions</th>
+                  <tr className="border-b border-[var(--border-subtle)] text-[var(--text-muted)] text-xs">
+                    <th className="pb-3 font-semibold uppercase tracking-wider">User</th>
+                    <th className="pb-3 font-semibold uppercase tracking-wider">Blood</th>
+                    <th className="pb-3 font-semibold uppercase tracking-wider">District</th>
+                    <th className="pb-3 font-semibold uppercase tracking-wider">Role</th>
+                    <th className="pb-3 font-semibold uppercase tracking-wider">Status</th>
+                    <th className="pb-3 font-semibold uppercase tracking-wider text-right">Actions</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-[var(--border-subtle)]">
                   {filteredUsers.map((u) => (
                     <tr key={u.id} className="hover:bg-[var(--bg-main)] transition-colors">
                       <td className="py-3 font-medium">
-                        <div className="font-bold text-[var(--text-primary)]">{u.name}</div>
-                        <div className="text-[11px] text-[var(--text-muted)]">{u.email}</div>
+                        <div className="font-semibold text-[var(--text-primary)]">{u.name}</div>
+                        <div className="text-xs text-[var(--text-muted)]">{u.email}</div>
                       </td>
-                      <td className="py-3 font-black text-red-500">{u.bloodGroup}</td>
+                      <td className="py-3 font-mono font-bold text-[var(--color-brand-red)]">{u.bloodGroup}</td>
                       <td className="py-3 text-[var(--text-secondary)]">{u.district}</td>
                       <td className="py-3">
                         <select
                           disabled={actionLoading === u.id}
                           value={u.role}
                           onChange={(e) => handleRoleChange(u.id, e.target.value as AdminUser["role"])}
-                          className="px-2 py-1 rounded bg-[var(--bg-main)] border border-[var(--border-subtle)] text-xs font-bold outline-none"
+                          className="min-h-[38px] px-2.5 rounded-lg bg-[var(--bg-main)] border border-[var(--border-subtle)] text-xs font-semibold outline-none"
                         >
                           <option value="Donor">Donor</option>
                           <option value="Requester">Requester</option>
@@ -413,10 +414,10 @@ export function AdminCommandCenter() {
                       </td>
                       <td className="py-3">
                         <span
-                          className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
+                          className={`px-2.5 py-0.5 rounded-md text-xs font-semibold ${
                             u.status === "Active"
-                              ? "bg-emerald-500/10 text-emerald-500"
-                              : "bg-red-500/10 text-red-500"
+                              ? "bg-emerald-500/10 text-emerald-700 dark:text-emerald-400"
+                              : "bg-[var(--brand-primary)]/10 text-[var(--color-brand-red)]"
                           }`}
                         >
                           {u.status}
@@ -427,14 +428,14 @@ export function AdminCommandCenter() {
                           <button
                             disabled={actionLoading === u.id}
                             onClick={() => handleToggleStatus(u.id)}
-                            className="px-2.5 py-1 rounded border border-[var(--border-subtle)] hover:bg-[var(--bg-surface)] text-[11px] font-bold transition-colors"
+                            className="min-h-[38px] px-3 rounded-lg border border-[var(--border-subtle)] hover:bg-[var(--bg-surface)] text-xs font-semibold transition-colors"
                           >
                             {u.status === "Active" ? (
-                              <span className="text-red-500 flex items-center gap-1">
+                              <span className="text-[var(--color-brand-red)] flex items-center gap-1">
                                 <Lock size={12} /> Block
                               </span>
                             ) : (
-                              <span className="text-emerald-500 flex items-center gap-1">
+                              <span className="text-emerald-600 dark:text-emerald-400 flex items-center gap-1">
                                 <Unlock size={12} /> Unblock
                               </span>
                             )}
@@ -443,10 +444,11 @@ export function AdminCommandCenter() {
                             type="button"
                             disabled={actionLoading === u.id}
                             onClick={() => handleDeleteUser(u.id, u.name)}
-                            className="p-1.5 rounded border border-[var(--border-subtle)] text-[var(--text-muted)] hover:text-red-500 hover:bg-red-500/10 transition-colors"
+                            className="min-w-[38px] min-h-[38px] rounded-lg border border-[var(--border-subtle)] text-[var(--text-muted)] hover:text-[var(--color-brand-red)] hover:bg-[var(--brand-primary)]/10 inline-flex items-center justify-center transition-colors"
+                            aria-label={`Delete ${u.name}`}
                             title={language === "bn" ? "স্থায়ীভাবে ডিলিট করুন" : "Delete User"}
                           >
-                            <Trash2 size={12} />
+                            <Trash2 size={14} />
                           </button>
                         </div>
                       </td>
@@ -458,13 +460,13 @@ export function AdminCommandCenter() {
           </div>
         </div>
       ) : (
-        <div className="card-clinical p-6 border border-[var(--border-subtle)] space-y-4">
+        <div className="rounded-xl bg-[var(--bg-surface)] p-5 sm:p-6 border border-[var(--border-subtle)] space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
-              <h3 className="text-base font-black text-[var(--text-primary)]">
+              <h3 className="text-base sm:text-lg font-bold text-[var(--text-primary)]">
                 {language === "bn" ? "সিস্টেম সিকিউরিটি ও অ্যাকশন অডিট লগ" : "Recent Security & CRUD Audit Logs"}
               </h3>
-              <p className="text-[11px] text-[var(--text-muted)]">
+              <p className="text-xs text-[var(--text-muted)]">
                 {language === "bn"
                   ? `মোট ক্রিটিক্যাল ইভেন্ট: ${criticalCount}`
                   : `Critical security events recorded: ${criticalCount}`}
@@ -474,7 +476,7 @@ export function AdminCommandCenter() {
               <select
                 value={severityFilter}
                 onChange={(e) => setSeverityFilter(e.target.value)}
-                className="px-3 py-1.5 rounded-xl bg-[var(--bg-main)] border border-[var(--border-subtle)] text-xs font-bold outline-none"
+                className="min-h-[42px] px-3 rounded-xl bg-[var(--bg-main)] border border-[var(--border-subtle)] text-xs sm:text-sm font-semibold outline-none"
               >
                 <option value="all">{language === "bn" ? "সব মাত্রা" : "All Severities"}</option>
                 <option value="critical">Critical</option>
@@ -484,7 +486,7 @@ export function AdminCommandCenter() {
               <select
                 value={actionFilter}
                 onChange={(e) => setActionFilter(e.target.value)}
-                className="px-3 py-1.5 rounded-xl bg-[var(--bg-main)] border border-[var(--border-subtle)] text-xs font-bold outline-none"
+                className="min-h-[42px] px-3 rounded-xl bg-[var(--bg-main)] border border-[var(--border-subtle)] text-xs sm:text-sm font-semibold outline-none"
               >
                 <option value="all">{language === "bn" ? "সব ইভেন্ট" : "All Actions"}</option>
                 <option value="TOKEN_REUSE_DETECTED">TOKEN_REUSE_DETECTED</option>
@@ -505,37 +507,37 @@ export function AdminCommandCenter() {
           </div>
           <div className="space-y-2 max-h-96 overflow-y-auto">
             {logs.length === 0 ? (
-              <p className="text-xs text-[var(--text-muted)] py-6 text-center">No audit logs recorded yet.</p>
+              <p className="text-sm text-[var(--text-muted)] py-6 text-center">No audit logs recorded yet.</p>
             ) : (
               logs.map((log) => {
                 const sev = log.severity || "info";
                 const sevStyle =
                   sev === "critical"
-                    ? "bg-red-600 text-white"
+                    ? "bg-[var(--brand-primary)] text-white"
                     : sev === "warn"
-                    ? "bg-amber-500/15 text-amber-500 border border-amber-500/30"
-                    : "bg-slate-500/15 text-slate-400";
+                    ? "bg-amber-500/15 text-amber-700 dark:text-amber-400 border border-amber-500/30"
+                    : "bg-[var(--surface-card)] text-[var(--text-secondary)]";
                 return (
                   <div
                     key={log._id}
-                    className="p-3 rounded-xl bg-[var(--bg-main)] border border-[var(--border-subtle)] flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs"
+                    className="p-3.5 rounded-xl bg-[var(--bg-main)] border border-[var(--border-subtle)] flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs"
                   >
-                    <div className="flex flex-wrap items-center gap-1.5">
-                      <span className={`px-1.5 py-0.5 rounded font-mono font-black uppercase text-[9px] ${sevStyle}`}>
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className={`px-2 py-0.5 rounded font-mono font-bold uppercase text-xs ${sevStyle}`}>
                         {sev}
                       </span>
-                      <span className="px-2 py-0.5 rounded bg-red-500/10 text-red-500 font-mono font-bold text-[10px]">
+                      <span className="px-2 py-0.5 rounded bg-[var(--brand-primary)]/10 text-[var(--color-brand-red)] font-mono font-semibold text-xs">
                         {log.action}
                       </span>
-                      <span className="font-bold text-[var(--text-primary)]">{log.targetType}</span>
-                      <span className="text-[var(--text-muted)] font-mono text-[11px]">#{log.targetId.slice(-6)}</span>
+                      <span className="font-semibold text-[var(--text-primary)]">{log.targetType}</span>
+                      <span className="text-[var(--text-muted)] font-mono text-xs">#{log.targetId.slice(-6)}</span>
                       {log.ipAddress && (
-                        <span className="text-[10px] font-mono text-[var(--text-muted)] bg-[var(--bg-surface)] px-1.5 py-0.5 rounded">
+                        <span className="text-xs font-mono text-[var(--text-muted)] bg-[var(--bg-surface)] px-2 py-0.5 rounded">
                           IP: {log.ipAddress}
                         </span>
                       )}
                     </div>
-                    <span className="text-[11px] text-[var(--text-muted)] shrink-0">
+                    <span className="text-xs text-[var(--text-muted)] shrink-0">
                       {new Date(log.createdAt).toLocaleString()}
                     </span>
                   </div>
@@ -547,145 +549,149 @@ export function AdminCommandCenter() {
       )}
 
       {/* Create User Modal */}
-      {showCreateModal && (
-        <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-[var(--bg-surface)] border border-[var(--border-subtle)] rounded-3xl max-w-lg w-full p-6 space-y-4 shadow-2xl">
-            <div className="flex items-center justify-between border-b border-[var(--border-subtle)] pb-3">
-              <h3 className="text-base font-black text-[var(--text-primary)]">
-                {language === "bn" ? "নতুন অ্যাকাউন্ট তৈরি করুন" : "Create New Platform User"}
-              </h3>
-              <button
-                type="button"
-                onClick={() => setShowCreateModal(false)}
-                className="p-1 rounded-lg text-[var(--text-muted)] hover:bg-[var(--bg-main)]"
-              >
-                <X size={18} />
-              </button>
-            </div>
-
-            {createError && (
-              <div className="p-3 rounded-xl bg-red-500/10 border border-red-500/30 text-red-500 text-xs font-bold">
-                {createError}
-              </div>
-            )}
-
-            <form onSubmit={handleCreateUser} className="space-y-3 text-xs">
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <input
-                  type="text"
-                  required
-                  placeholder="Full Name *"
-                  value={createForm.name}
-                  onChange={(e) => setCreateForm({ ...createForm, name: e.target.value })}
-                  className="w-full px-3 py-2 rounded-xl bg-[var(--bg-main)] border border-[var(--border-subtle)] outline-none"
-                />
-                <input
-                  type="email"
-                  required
-                  placeholder="Email *"
-                  value={createForm.email}
-                  onChange={(e) => setCreateForm({ ...createForm, email: e.target.value })}
-                  className="w-full px-3 py-2 rounded-xl bg-[var(--bg-main)] border border-[var(--border-subtle)] outline-none"
-                />
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <input
-                  type="text"
-                  required
-                  placeholder="Phone (11 digits) *"
-                  value={createForm.phone}
-                  onChange={(e) => setCreateForm({ ...createForm, phone: e.target.value })}
-                  className="w-full px-3 py-2 rounded-xl bg-[var(--bg-main)] border border-[var(--border-subtle)] outline-none font-mono"
-                />
-                <input
-                  type="password"
-                  required
-                  minLength={8}
-                  placeholder="Password (min 8, letter+digit) *"
-                  value={createForm.password}
-                  onChange={(e) => setCreateForm({ ...createForm, password: e.target.value })}
-                  className="w-full px-3 py-2 rounded-xl bg-[var(--bg-main)] border border-[var(--border-subtle)] outline-none"
-                />
-              </div>
-
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                <select
-                  value={createForm.bloodGroup}
-                  onChange={(e) => setCreateForm({ ...createForm, bloodGroup: e.target.value })}
-                  className="px-3 py-2 rounded-xl bg-[var(--bg-main)] border border-[var(--border-subtle)] font-bold"
-                >
-                  {["A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"].map((g) => (
-                    <option key={g} value={g}>{g}</option>
-                  ))}
-                </select>
-                <select
-                  value={createForm.role}
-                  onChange={(e) => setCreateForm({ ...createForm, role: e.target.value as AdminUser["role"] })}
-                  className="px-3 py-2 rounded-xl bg-[var(--bg-main)] border border-[var(--border-subtle)] font-bold"
-                >
-                  <option value="Donor">Donor</option>
-                  <option value="Requester">Requester</option>
-                  <option value="Volunteer">Volunteer</option>
-                  <option value="Admin">Admin</option>
-                </select>
-                <select
-                  value={createForm.division}
-                  onChange={(e) => {
-                    const nextDiv = e.target.value;
-                    const first = DISTRICTS.find((d) => d.division.toLowerCase() === nextDiv.toLowerCase()) || DISTRICTS[0];
-                    setCreateForm({
-                      ...createForm,
-                      division: nextDiv,
-                      district: first.nameEn,
-                      upazila: first.upazilas[0] || "Sadar",
-                    });
-                  }}
-                  className="px-3 py-2 rounded-xl bg-[var(--bg-main)] border border-[var(--border-subtle)] font-bold"
-                >
-                  {DIVISIONS.map((d) => (
-                    <option key={d.id} value={d.nameEn}>{d.nameEn}</option>
-                  ))}
-                </select>
-                <select
-                  value={createForm.district}
-                  onChange={(e) => {
-                    const nextDist = e.target.value;
-                    const obj = DISTRICTS.find((d) => d.nameEn === nextDist);
-                    setCreateForm({
-                      ...createForm,
-                      district: nextDist,
-                      upazila: obj?.upazilas[0] || "Sadar",
-                    });
-                  }}
-                  className="px-3 py-2 rounded-xl bg-[var(--bg-main)] border border-[var(--border-subtle)] font-bold"
-                >
-                  {modalDistricts.map((d) => (
-                    <option key={d.id} value={d.nameEn}>{d.nameEn}</option>
-                  ))}
-                </select>
-              </div>
-
-              <div className="flex items-center justify-end gap-2 pt-2">
-                <button
-                  type="button"
-                  onClick={() => setShowCreateModal(false)}
-                  className="px-3 py-1.5 rounded-xl border border-[var(--border-subtle)] text-[var(--text-secondary)] font-bold"
-                >
-                  {language === "bn" ? "বাতিল" : "Cancel"}
-                </button>
-                <button
-                  type="submit"
-                  disabled={creating}
-                  className="px-4 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold disabled:opacity-50"
-                >
-                  {creating ? "Creating..." : "Create Account"}
-                </button>
-              </div>
-            </form>
-          </div>
+      <ClinicalDialog
+        isOpen={showCreateModal}
+        onClose={() => setShowCreateModal(false)}
+        size="lg"
+        ariaLabelledBy="create-user-modal-title"
+        panelClassName="p-5 sm:p-6 space-y-4"
+      >
+        <div className="flex items-center justify-between border-b border-[var(--border-subtle)] pb-3.5">
+          <h3 id="create-user-modal-title" className="text-base sm:text-lg font-bold text-[var(--text-primary)]">
+            {language === "bn" ? "নতুন অ্যাকাউন্ট তৈরি করুন" : "Create New Platform User"}
+          </h3>
+          <ClinicalDialogClose onClick={() => setShowCreateModal(false)} ariaLabel="Close create user dialog" />
         </div>
-      )}
+
+        {createError && (
+          <div className="p-3 rounded-xl bg-[var(--brand-primary)]/10 border border-[var(--brand-primary)]/25 text-[var(--color-brand-red)] text-xs sm:text-sm font-semibold">
+            {createError}
+          </div>
+        )}
+
+        <form onSubmit={handleCreateUser} className="space-y-4 text-xs sm:text-sm">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <input
+              type="text"
+              required
+              placeholder="Full Name *"
+              aria-label="Full Name"
+              value={createForm.name}
+              onChange={(e) => setCreateForm({ ...createForm, name: e.target.value })}
+              className="w-full min-h-[44px] px-3.5 rounded-xl bg-[var(--bg-main)] border border-[var(--border-subtle)] text-sm outline-none focus:border-[var(--brand-primary)]"
+            />
+            <input
+              type="email"
+              required
+              placeholder="Email *"
+              aria-label="Email"
+              value={createForm.email}
+              onChange={(e) => setCreateForm({ ...createForm, email: e.target.value })}
+              className="w-full min-h-[44px] px-3.5 rounded-xl bg-[var(--bg-main)] border border-[var(--border-subtle)] text-sm outline-none focus:border-[var(--brand-primary)]"
+            />
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <input
+              type="text"
+              required
+              placeholder="Phone (11 digits) *"
+              aria-label="Phone"
+              value={createForm.phone}
+              onChange={(e) => setCreateForm({ ...createForm, phone: e.target.value })}
+              className="w-full min-h-[44px] px-3.5 rounded-xl bg-[var(--bg-main)] border border-[var(--border-subtle)] text-sm outline-none font-mono focus:border-[var(--brand-primary)]"
+            />
+            <input
+              type="password"
+              required
+              minLength={8}
+              placeholder="Password (min 8, letter+digit) *"
+              aria-label="Password"
+              value={createForm.password}
+              onChange={(e) => setCreateForm({ ...createForm, password: e.target.value })}
+              className="w-full min-h-[44px] px-3.5 rounded-xl bg-[var(--bg-main)] border border-[var(--border-subtle)] text-sm outline-none focus:border-[var(--brand-primary)]"
+            />
+          </div>
+
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <select
+              aria-label="Blood Group"
+              value={createForm.bloodGroup}
+              onChange={(e) => setCreateForm({ ...createForm, bloodGroup: e.target.value })}
+              className="min-h-[44px] px-3 rounded-xl bg-[var(--bg-main)] border border-[var(--border-subtle)] text-sm font-mono font-bold focus:outline-none focus:border-[var(--brand-primary)]"
+            >
+              {["A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"].map((g) => (
+                <option key={g} value={g}>{g}</option>
+              ))}
+            </select>
+            <select
+              aria-label="User Role"
+              value={createForm.role}
+              onChange={(e) => setCreateForm({ ...createForm, role: e.target.value as AdminUser["role"] })}
+              className="min-h-[44px] px-3 rounded-xl bg-[var(--bg-main)] border border-[var(--border-subtle)] text-sm font-semibold focus:outline-none focus:border-[var(--brand-primary)]"
+            >
+              <option value="Donor">Donor</option>
+              <option value="Requester">Requester</option>
+              <option value="Volunteer">Volunteer</option>
+              <option value="Admin">Admin</option>
+            </select>
+            <select
+              aria-label="Division"
+              value={createForm.division}
+              onChange={(e) => {
+                const nextDiv = e.target.value;
+                const first = DISTRICTS.find((d) => d.division.toLowerCase() === nextDiv.toLowerCase()) || DISTRICTS[0];
+                setCreateForm({
+                  ...createForm,
+                  division: nextDiv,
+                  district: first.nameEn,
+                  upazila: first.upazilas[0] || "Sadar",
+                });
+              }}
+              className="min-h-[44px] px-3 rounded-xl bg-[var(--bg-main)] border border-[var(--border-subtle)] text-sm font-medium focus:outline-none focus:border-[var(--brand-primary)]"
+            >
+              {DIVISIONS.map((d) => (
+                <option key={d.id} value={d.nameEn}>{d.nameEn}</option>
+              ))}
+            </select>
+            <select
+              aria-label="District"
+              value={createForm.district}
+              onChange={(e) => {
+                const nextDist = e.target.value;
+                const obj = DISTRICTS.find((d) => d.nameEn === nextDist);
+                setCreateForm({
+                  ...createForm,
+                  district: nextDist,
+                  upazila: obj?.upazilas[0] || "Sadar",
+                });
+              }}
+              className="min-h-[44px] px-3 rounded-xl bg-[var(--bg-main)] border border-[var(--border-subtle)] text-sm font-medium focus:outline-none focus:border-[var(--brand-primary)]"
+            >
+              {modalDistricts.map((d) => (
+                <option key={d.id} value={d.nameEn}>{d.nameEn}</option>
+              ))}
+            </select>
+          </div>
+
+          <div className="flex items-center justify-end gap-2.5 pt-1">
+            <button
+              type="button"
+              onClick={() => setShowCreateModal(false)}
+              className="min-h-[44px] px-4 rounded-xl border border-[var(--border-strong)] text-xs sm:text-sm text-[var(--text-secondary)] font-semibold hover:bg-[var(--bg-main)] transition-colors"
+            >
+              {language === "bn" ? "বাতিল" : "Cancel"}
+            </button>
+            <button
+              type="submit"
+              disabled={creating}
+              className="min-h-[44px] px-5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold disabled:opacity-50 transition-colors"
+            >
+              {creating ? "Creating..." : "Create Account"}
+            </button>
+          </div>
+        </form>
+      </ClinicalDialog>
     </div>
   );
 }
