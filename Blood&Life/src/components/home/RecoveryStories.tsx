@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import { useLanguage } from "@/lib/i18n/context";
-import { Quote, Heart, Star, ChevronLeft, ChevronRight, CheckCircle2 } from "lucide-react";
+import { ChevronLeft, ChevronRight, CheckCircle2 } from "lucide-react";
 
 export function RecoveryStories() {
   const { language } = useLanguage();
@@ -53,81 +53,95 @@ export function RecoveryStories() {
   const current = stories[activeIndex];
 
   return (
-    <section className="py-12 sm:py-16 border-b border-[var(--border-subtle)] bg-gradient-to-b from-white via-amber-50/15 to-white dark:from-zinc-900/60 dark:via-zinc-950 dark:to-zinc-900/60 relative">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6">
-        <div className="text-center max-w-2xl mx-auto mb-8">
-          <span className="text-[11px] font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400 block mb-1">
-            {language === "bn" ? "বাস্তব জীবনের গল্প" : "VOICES OF HOPE"}
-          </span>
-          <h2 className="text-2xl sm:text-3xl font-black text-[var(--text-primary)]">
-            {language === "bn" ? "সুস্থ হয়ে ওঠা রোগীদের ভালোবাসার বার্তা" : "Verified Recipient Recovery Stories"}
-          </h2>
-          <p className="text-xs sm:text-sm text-[var(--text-secondary)] mt-1.5">
-            {language === "bn"
-              ? "মানুষ মানুষের জন্য — প্রতিটি ফোঁটা রক্তে ফিরে পাওয়া হাসির অনুপ্রেরণা।"
-              : "Real testimonials from patients, emergency caregivers, and critical care physicians."}
-          </p>
-        </div>
+    <section className="py-12 sm:py-16 border-b border-[var(--border-subtle)] bg-[var(--bg-main)]">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 space-y-8">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div className="space-y-2">
+            <div className="editorial-rule-crimson" aria-hidden="true" />
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-[var(--text-primary)] tracking-tight">
+              {language === "bn" ? "সুস্থ হয়ে ওঠা রোগীদের বার্তা" : "Verified Recipient Recovery Stories"}
+            </h2>
+          </div>
 
-        {/* Carousel Card */}
-        <div className="max-w-4xl mx-auto">
-          <div className="card-clinical p-6 sm:p-10 relative overflow-hidden border-2 border-[var(--border-subtle)]">
-            <Quote size={48} className="absolute right-6 top-6 text-red-500/10 pointer-events-none" />
-
-            <div className="flex items-center gap-2 mb-4">
-              <span className="badge-blood text-xs font-black px-2.5 py-0.5">
-                {current.bloodGroup}
-              </span>
-              <span className="text-xs font-bold text-emerald-500 flex items-center gap-1">
-                <CheckCircle2 size={13} />
-                <span>{language === "bn" ? "যাচাইকৃত সফল রক্তদান" : "Verified Recovery"}</span>
-              </span>
+          {/* Accessible Carousel Controls */}
+          <div className="flex items-center gap-2 self-start sm:self-auto">
+            <button
+              type="button"
+              onClick={() => setActiveIndex((prev) => (prev === 0 ? stories.length - 1 : prev - 1))}
+              className="min-w-[44px] min-h-[44px] rounded-lg border border-[var(--border-strong)] bg-[var(--bg-surface)] hover:border-[#c8102e] text-[var(--text-primary)] flex items-center justify-center transition-colors cursor-pointer"
+              aria-label={language === "bn" ? "আগের গল্প" : "Previous story"}
+            >
+              <ChevronLeft size={18} aria-hidden="true" />
+            </button>
+            <div className="font-mono text-xs font-bold text-[var(--text-muted)] px-2 tabular-nums">
+              {String(activeIndex + 1).padStart(2, "0")} / {String(stories.length).padStart(2, "0")}
             </div>
-
-            <p className="text-sm sm:text-base text-[var(--text-primary)] font-medium leading-relaxed mb-6 italic">
-              "{language === "bn" ? current.storyBn : current.storyEn}"
-            </p>
-
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-4 border-t border-[var(--border-subtle)]">
-              <div>
-                <h4 className="text-sm font-bold text-[var(--text-primary)]">
-                  {language === "bn" ? current.nameBn : current.nameEn}
-                </h4>
-                <p className="text-xs text-[var(--text-secondary)]">
-                  {language === "bn" ? current.roleBn : current.roleEn} •{" "}
-                  <span className="text-red-500 font-medium">
-                    {language === "bn" ? current.hospitalBn : current.hospitalEn}
-                  </span>
-                </p>
-              </div>
-
-              {/* Navigation Controls */}
-              <div className="flex items-center gap-2 self-end sm:self-center">
-                <button
-                  onClick={() =>
-                    setActiveIndex((prev) => (prev === 0 ? stories.length - 1 : prev - 1))
-                  }
-                  className="p-2 rounded-lg border border-[var(--border-subtle)] hover:bg-[var(--bg-main)] text-[var(--text-primary)] transition-colors"
-                  aria-label="Previous story"
-                >
-                  <ChevronLeft size={16} />
-                </button>
-                <div className="text-xs font-bold text-[var(--text-muted)] px-1">
-                  {activeIndex + 1} / {stories.length}
-                </div>
-                <button
-                  onClick={() =>
-                    setActiveIndex((prev) => (prev === stories.length - 1 ? 0 : prev + 1))
-                  }
-                  className="p-2 rounded-lg border border-[var(--border-subtle)] hover:bg-[var(--bg-main)] text-[var(--text-primary)] transition-colors"
-                  aria-label="Next story"
-                >
-                  <ChevronRight size={16} />
-                </button>
-              </div>
-            </div>
+            <button
+              type="button"
+              onClick={() => setActiveIndex((prev) => (prev === stories.length - 1 ? 0 : prev + 1))}
+              className="min-w-[44px] min-h-[44px] rounded-lg border border-[var(--border-strong)] bg-[var(--bg-surface)] hover:border-[#c8102e] text-[var(--text-primary)] flex items-center justify-center transition-colors cursor-pointer"
+              aria-label={language === "bn" ? "পরের গল্প" : "Next story"}
+            >
+              <ChevronRight size={18} aria-hidden="true" />
+            </button>
           </div>
         </div>
+
+        {/* Literary Pull-Quote Stage */}
+        <figure
+          aria-live="polite"
+          className="rounded-xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] p-7 sm:p-10 space-y-6"
+        >
+          <div className="flex flex-wrap items-center gap-3">
+            <span className="badge-blood text-xs px-2.5 py-1 tabular-nums">{current.bloodGroup}</span>
+            <span className="text-xs font-bold text-[#047857] dark:text-[#34d399] inline-flex items-center gap-1.5">
+              <CheckCircle2 size={14} aria-hidden="true" />
+              <span>{language === "bn" ? "যাচাইকৃত সফল রক্তদান" : "Verified Hospital Transfusion"}</span>
+            </span>
+          </div>
+
+          <blockquote
+            className={
+              language === "bn"
+                ? "text-lg sm:text-xl text-[var(--text-primary)] font-medium leading-[1.7] max-w-[66ch]"
+                : "font-serif italic text-2xl sm:text-[1.65rem] text-[var(--text-primary)] leading-[1.45] max-w-[58ch]"
+            }
+          >
+            &ldquo;{language === "bn" ? current.storyBn : current.storyEn}&rdquo;
+          </blockquote>
+
+          <figcaption className="pt-5 border-t border-[var(--border-subtle)] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <div className="text-base font-extrabold text-[var(--text-primary)]">
+                {language === "bn" ? current.nameBn : current.nameEn}
+              </div>
+              <div className="text-xs sm:text-sm text-[var(--text-secondary)] mt-0.5">
+                {language === "bn" ? current.roleBn : current.roleEn} ·{" "}
+                <span className="font-semibold text-[#c8102e] dark:text-[#fb7185]">
+                  {language === "bn" ? current.hospitalBn : current.hospitalEn}
+                </span>
+              </div>
+            </div>
+
+            <div className="flex items-center gap-1.5" role="tablist" aria-label="Story slides">
+              {stories.map((s, idx) => (
+                <button
+                  key={s.nameEn}
+                  type="button"
+                  role="tab"
+                  aria-selected={idx === activeIndex}
+                  aria-label={`Story ${idx + 1}: ${s.nameEn}`}
+                  onClick={() => setActiveIndex(idx)}
+                  className={`h-2 rounded-full transition-all cursor-pointer ${
+                    idx === activeIndex
+                      ? "w-6 bg-[#c8102e] dark:bg-[#fb7185]"
+                      : "w-2 bg-[var(--border-strong)] hover:bg-[var(--text-muted)]"
+                  }`}
+                />
+              ))}
+            </div>
+          </figcaption>
+        </figure>
       </div>
     </section>
   );
