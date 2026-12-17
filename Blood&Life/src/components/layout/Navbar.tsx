@@ -247,7 +247,7 @@ export function Navbar({ onOpenSos }: NavbarProps) {
         <BloodLagbeLogo size="md" />
 
         {/* Desktop Links with Active Indicators */}
-        <div className="hidden lg:flex items-center gap-0.5 text-xs font-bold text-[var(--text-secondary)] shrink-0 whitespace-nowrap">
+        <div className="hidden lg:flex items-center gap-0.5 text-[13.5px] font-bold text-[var(--text-secondary)] shrink-0 whitespace-nowrap">
           <Link
             href="/"
             className={`px-2 py-1 rounded-md transition-colors whitespace-nowrap ${
@@ -354,7 +354,7 @@ export function Navbar({ onOpenSos }: NavbarProps) {
                 <Link
                   href="/hospitals"
                   onClick={() => setDropdownOpen(false)}
-                  className={`flex items-center gap-2.5 px-3 py-2 text-xs rounded-xl transition-colors ${
+                  className={`flex items-center gap-2.5 px-3 py-2.5 text-sm rounded-xl transition-colors ${
                     pathname === "/hospitals"
                       ? "bg-red-500/10 text-red-500 font-bold"
                       : "text-[var(--text-primary)] hover:bg-[var(--bg-main)]"
@@ -367,7 +367,7 @@ export function Navbar({ onOpenSos }: NavbarProps) {
                 <Link
                   href="/directory"
                   onClick={() => setDropdownOpen(false)}
-                  className={`flex items-center gap-2.5 px-3 py-2 text-xs rounded-xl transition-colors ${
+                  className={`flex items-center gap-2.5 px-3 py-2.5 text-sm rounded-xl transition-colors ${
                     pathname === "/directory"
                       ? "bg-red-500/10 text-red-500 font-bold"
                       : "text-[var(--text-primary)] hover:bg-[var(--bg-main)]"
@@ -380,7 +380,7 @@ export function Navbar({ onOpenSos }: NavbarProps) {
                 <Link
                   href="/fraud-shield"
                   onClick={() => setDropdownOpen(false)}
-                  className={`flex items-center gap-2.5 px-3 py-2 text-xs rounded-xl transition-colors ${
+                  className={`flex items-center gap-2.5 px-3 py-2.5 text-sm rounded-xl transition-colors ${
                     pathname === "/fraud-shield"
                       ? "bg-red-500/10 text-red-500 font-bold"
                       : "text-[var(--text-primary)] hover:bg-[var(--bg-main)]"
@@ -393,7 +393,7 @@ export function Navbar({ onOpenSos }: NavbarProps) {
                 <Link
                   href="/clinical-shield"
                   onClick={() => setDropdownOpen(false)}
-                  className={`flex items-center gap-2.5 px-3 py-2 text-xs rounded-xl transition-colors ${
+                  className={`flex items-center gap-2.5 px-3 py-2.5 text-sm rounded-xl transition-colors ${
                     pathname === "/clinical-shield"
                       ? "bg-red-500/10 text-red-500 font-bold"
                       : "text-[var(--text-primary)] hover:bg-[var(--bg-main)]"
@@ -406,7 +406,7 @@ export function Navbar({ onOpenSos }: NavbarProps) {
                 <Link
                   href="/blood-info"
                   onClick={() => setDropdownOpen(false)}
-                  className={`flex items-center gap-2.5 px-3 py-2 text-xs rounded-xl transition-colors ${
+                  className={`flex items-center gap-2.5 px-3 py-2.5 text-sm rounded-xl transition-colors ${
                     pathname === "/blood-info"
                       ? "bg-red-500/10 text-red-500 font-bold"
                       : "text-[var(--text-primary)] hover:bg-[var(--bg-main)]"
@@ -419,7 +419,7 @@ export function Navbar({ onOpenSos }: NavbarProps) {
                 <Link
                   href="/about"
                   onClick={() => setDropdownOpen(false)}
-                  className={`flex items-center gap-2.5 px-3 py-2 text-xs rounded-xl transition-colors ${
+                  className={`flex items-center gap-2.5 px-3 py-2.5 text-sm rounded-xl transition-colors ${
                     pathname === "/about"
                       ? "bg-red-500/10 text-red-500 font-bold"
                       : "text-[var(--text-primary)] hover:bg-[var(--bg-main)]"
@@ -432,7 +432,7 @@ export function Navbar({ onOpenSos }: NavbarProps) {
                 <Link
                   href="/funding"
                   onClick={() => setDropdownOpen(false)}
-                  className={`flex items-center gap-2.5 px-3 py-2 text-xs rounded-xl transition-colors ${
+                  className={`flex items-center gap-2.5 px-3 py-2.5 text-sm rounded-xl transition-colors ${
                     pathname === "/funding"
                       ? "bg-red-500/10 text-red-500 font-bold"
                       : "text-[var(--text-primary)] hover:bg-[var(--bg-main)]"
@@ -445,7 +445,7 @@ export function Navbar({ onOpenSos }: NavbarProps) {
                 <Link
                   href="/privacy"
                   onClick={() => setDropdownOpen(false)}
-                  className={`flex items-center gap-2.5 px-3 py-2 text-xs rounded-xl transition-colors ${
+                  className={`flex items-center gap-2.5 px-3 py-2.5 text-sm rounded-xl transition-colors ${
                     pathname === "/privacy"
                       ? "bg-red-500/10 text-red-500 font-bold"
                       : "text-[var(--text-primary)] hover:bg-[var(--bg-main)]"
@@ -458,7 +458,7 @@ export function Navbar({ onOpenSos }: NavbarProps) {
                 <Link
                   href="/terms"
                   onClick={() => setDropdownOpen(false)}
-                  className={`flex items-center gap-2.5 px-3 py-2 text-xs rounded-xl transition-colors ${
+                  className={`flex items-center gap-2.5 px-3 py-2.5 text-sm rounded-xl transition-colors ${
                     pathname === "/terms"
                       ? "bg-red-500/10 text-red-500 font-bold"
                       : "text-[var(--text-primary)] hover:bg-[var(--bg-main)]"
@@ -477,7 +477,7 @@ export function Navbar({ onOpenSos }: NavbarProps) {
           <button
             onClick={handleSosClick}
             type="button"
-            className="btn-emergency !py-1.5 !px-3 text-xs font-bold hidden sm:inline-flex"
+            className="btn-emergency !py-2 !px-3.5 text-xs sm:text-sm font-bold hidden sm:inline-flex"
           >
             <ShieldAlert size={13} />
             <span>{t.nav.needBloodNow}</span>
@@ -504,10 +504,10 @@ export function Navbar({ onOpenSos }: NavbarProps) {
                 title={currentUser.email}
                 aria-expanded={userMenuOpen}
               >
-                <span className="w-5 h-5 rounded-lg bg-red-600 text-white flex items-center justify-center text-[10px] font-black shrink-0">
+                <span className="w-6 h-6 rounded-lg bg-red-600 text-white flex items-center justify-center text-xs font-black shrink-0">
                   {currentUser.name ? currentUser.name.charAt(0).toUpperCase() : "U"}
                 </span>
-                <span className="text-xs font-bold max-w-[85px] truncate">{currentUser.name}</span>
+                <span className="text-xs sm:text-sm font-bold max-w-[100px] truncate">{currentUser.name}</span>
                 <ChevronDown
                   size={12}
                   className={`text-[var(--text-muted)] transition-transform duration-150 ${
@@ -522,20 +522,20 @@ export function Navbar({ onOpenSos }: NavbarProps) {
                   {/* User Info Header */}
                   <div className="px-3 py-2.5 rounded-xl bg-[var(--bg-main)] border border-[var(--border-subtle)]/60">
                     <div className="flex items-center gap-2">
-                      <span className="w-7 h-7 rounded-xl bg-red-600 text-white flex items-center justify-center text-xs font-black shrink-0 shadow-xs">
+                      <span className="w-8 h-8 rounded-lg bg-[var(--brand-primary)] text-white flex items-center justify-center text-xs font-bold shrink-0">
                         {currentUser.name ? currentUser.name.charAt(0).toUpperCase() : "U"}
                       </span>
                       <div className="min-w-0 flex-1">
-                        <span className="text-xs font-black text-[var(--text-primary)] block truncate">
+                        <span className="text-sm font-bold text-[var(--text-primary)] block truncate">
                           {currentUser.name}
                         </span>
-                        <span className="text-[10px] text-[var(--text-muted)] block truncate">
+                        <span className="text-xs text-[var(--text-muted)] block truncate">
                           {currentUser.email}
                         </span>
                       </div>
                     </div>
                     <div className="mt-2 pt-2 border-t border-[var(--border-subtle)] flex items-center justify-between">
-                      <span className="text-[10px] font-bold text-red-600 dark:text-red-400 bg-red-500/10 px-2 py-0.5 rounded-full capitalize">
+                      <span className="text-xs font-semibold text-[var(--color-brand-red)] bg-[var(--brand-primary)]/10 px-2 py-0.5 rounded-md capitalize">
                         {currentUser.role === "donor"
                           ? language === "bn"
                             ? "স্বেচ্ছাসেবী রক্তদাতা"
@@ -551,12 +551,12 @@ export function Navbar({ onOpenSos }: NavbarProps) {
                           : currentUser.role}
                       </span>
                       {currentUser.bloodGroup ? (
-                        <span className="badge-blood text-[10px] font-black px-1.5 py-0.5">
+                        <span className="badge-blood text-xs font-bold px-2 py-0.5">
                           {currentUser.bloodGroup}
                         </span>
                       ) : (
-                        <span className="text-[10px] font-bold text-emerald-500 flex items-center gap-1">
-                          <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                        <span className="text-xs font-semibold text-emerald-600 dark:text-emerald-400 flex items-center gap-1.5">
+                          <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 dark:bg-emerald-400" />
                           {language === "bn" ? "ভেরিফাইড" : "Verified"}
                         </span>
                       )}
@@ -791,12 +791,12 @@ export function Navbar({ onOpenSos }: NavbarProps) {
               <div className="p-3 rounded-xl bg-[var(--bg-main)] border border-[var(--border-subtle)] space-y-2.5">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2 min-w-0">
-                    <span className="w-7 h-7 rounded-xl bg-red-600 text-white flex items-center justify-center text-xs font-black shrink-0">
+                    <span className="w-8 h-8 rounded-lg bg-[var(--brand-primary)] text-white flex items-center justify-center text-xs font-bold shrink-0">
                       {currentUser.name ? currentUser.name.charAt(0).toUpperCase() : "U"}
                     </span>
                     <div className="min-w-0">
-                      <span className="text-xs font-bold text-[var(--text-primary)] block truncate">{currentUser.name}</span>
-                      <span className="text-[10px] text-[var(--text-muted)] font-medium block truncate">{currentUser.email}</span>
+                      <span className="text-xs sm:text-sm font-bold text-[var(--text-primary)] block truncate">{currentUser.name}</span>
+                      <span className="text-xs text-[var(--text-muted)] font-medium block truncate">{currentUser.email}</span>
                     </div>
                   </div>
                   <button
@@ -804,9 +804,9 @@ export function Navbar({ onOpenSos }: NavbarProps) {
                       setMobileOpen(false);
                       handleLogout();
                     }}
-                    className="px-2 py-1 rounded-md text-[11px] font-bold text-red-500 hover:bg-red-500/10 flex items-center gap-1 shrink-0"
+                    className="min-h-[36px] px-2.5 rounded-lg text-xs font-semibold text-[var(--color-brand-red)] hover:bg-[var(--brand-primary)]/10 flex items-center gap-1 shrink-0"
                   >
-                    <LogOut size={12} />
+                    <LogOut size={13} />
                     <span>{language === "bn" ? "লগআউট" : "Sign Out"}</span>
                   </button>
                 </div>
