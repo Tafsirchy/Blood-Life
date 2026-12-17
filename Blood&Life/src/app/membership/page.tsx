@@ -568,34 +568,38 @@ export default function MembershipPage() {
 
       <main className="flex-1 pb-16">
         {/* Top Hero Banner */}
-        <section className="py-12 sm:py-16 border-b border-[var(--border-subtle)] bg-[var(--bg-surface)] text-center relative overflow-hidden">
-          <div className="max-w-4xl mx-auto px-4 sm:px-6 flex flex-col items-center">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/20 text-amber-600 dark:text-amber-400 text-xs font-black uppercase tracking-wider mb-3">
-              <Sparkles size={14} />
-              <span>{language === "bn" ? "অফিসিয়াল ডিজিটাল মেম্বারশিপ ও স্বীকৃতি" : "OFFICIAL DIGITAL MEMBERSHIP & HONORS"}</span>
+        <section className="py-12 sm:py-16 border-b border-[var(--border-subtle)] bg-[var(--bg-surface)]">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 space-y-6">
+            <div className="max-w-3xl space-y-3">
+              <div className="flex items-center gap-2.5">
+                <span className="editorial-rule-crimson" aria-hidden="true" />
+                <span className="text-xs font-semibold uppercase tracking-wider text-amber-700 dark:text-amber-400">
+                  {language === "bn" ? "অফিসিয়াল ডিজিটাল মেম্বারশিপ ও স্বীকৃতি" : "Official Digital Membership & Honors"}
+                </span>
+              </div>
+
+              <h1 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-bold text-[var(--text-primary)] tracking-tight leading-tight">
+                {language === "bn"
+                  ? "ব্লাড অ্যান্ড লাইফ ডিজিটাল মেম্বারশিপ ও সম্মাননা"
+                  : "Blood&Life Digital Membership & Honors"}
+              </h1>
+
+              <p className="text-sm sm:text-base text-[var(--text-secondary)] max-w-2xl leading-relaxed">
+                {language === "bn"
+                  ? "ন্যূনতম ১ বার স্বেচ্ছায় রক্তদান করলেই আপনি অর্জন করবেন আমাদের অফিসিয়াল ডিজিটাল মেম্বারশিপ কার্ড, প্রতিটি টায়ারের সম্মাননা সনদ এবং সোশ্যাল মিডিয়া স্টিকার।"
+                  : "Every donor who completes at least 1 voluntary blood donation unlocks their Official Digital Membership Card, tier-based appreciation certificates, and social avatar stickers."}
+              </p>
             </div>
 
-            <h1 className="text-3xl sm:text-5xl font-black text-[var(--text-primary)] tracking-tight leading-tight">
-              {language === "bn"
-                ? "ব্লাড অ্যান্ড লাইফ ডিজিটাল মেম্বারশিপ ও সম্মাননা"
-                : "Blood&Life Digital Membership & Honors"}
-            </h1>
-
-            <p className="text-sm sm:text-base text-[var(--text-secondary)] mt-3 max-w-2xl leading-relaxed">
-              {language === "bn"
-                ? "ন্যূনতম ১ বার স্বেচ্ছায় রক্তদান করলেই আপনি অর্জন করবেন আমাদের অফিসিয়াল ডিজিটাল মেম্বারশিপ কার্ড, প্রতিটি টায়ারের সম্মাননা সনদ এবং সোশ্যাল মিডিয়া স্টিকার।"
-                : "Every donor who completes at least 1 voluntary blood donation unlocks their Official Digital Membership Card, tier-based appreciation certificates, and social avatar stickers."}
-            </p>
-
-            {/* Requirement Notice */}
-            <div className="pt-6 flex flex-wrap items-center justify-center gap-3 text-xs sm:text-sm">
-              <div className="px-4 py-2 rounded-xl bg-red-500/10 border border-red-500/20 text-red-600 dark:text-red-400 font-bold inline-flex items-center gap-2">
-                <Heart size={14} fill="currentColor" />
+            {/* Unified Requirement Notice */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 divide-y sm:divide-y-0 sm:divide-x divide-[var(--border-subtle)] rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-main)]">
+              <div className="px-4 py-3 flex items-center gap-2.5 text-xs sm:text-sm font-semibold text-[var(--text-primary)]">
+                <Heart size={16} fill="currentColor" className="text-[var(--color-brand-red)] shrink-0" />
                 <span>{language === "bn" ? "যোগ্যতা: ন্যূনতম ১ বার রক্তদান" : "Eligibility: Minimum 1 Blood Donation"}</span>
               </div>
-              <div className="px-4 py-2 rounded-xl bg-purple-500/10 border border-purple-500/20 text-purple-600 dark:text-purple-400 font-bold inline-flex items-center gap-2">
-                <Award size={14} />
-                <span>{language === "bn" ? "৬টি সম্মাননা টায়ার ও সনদ" : "6 Milestone Honor Tiers"}</span>
+              <div className="px-4 py-3 flex items-center gap-2.5 text-xs sm:text-sm font-semibold text-[var(--text-primary)]">
+                <Award size={16} className="text-amber-600 dark:text-amber-400 shrink-0" />
+                <span>{language === "bn" ? "৬টি সম্মাননা টায়ার ও সনদ" : "6 Milestone Honor Tiers & Certificates"}</span>
               </div>
             </div>
           </div>
@@ -605,11 +609,11 @@ export default function MembershipPage() {
           {/* Section 1: The Official Membership Card Preview */}
           <div className="space-y-6">
             <div className="text-center max-w-2xl mx-auto space-y-2">
-              <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-red-600 dark:text-red-400">
+              <div className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[var(--color-brand-red)]">
                 <Award size={14} />
-                <span>{language === "bn" ? "ডিজিটাল আইডি কার্ড" : "DIGITAL MEMBERSHIP CARD"}</span>
+                <span>{language === "bn" ? "ডিজিটাল আইডি কার্ড" : "Digital Membership Card"}</span>
               </div>
-              <h2 className="text-2xl sm:text-3xl font-black text-[var(--text-primary)]">
+              <h2 className="text-2xl sm:text-3xl font-bold text-[var(--text-primary)]">
                 {language === "bn" ? "আপনার অফিসিয়াল ব্লাড অ্যান্ড লাইফ মেম্বারশিপ কার্ড" : "Your Official Blood&Life Membership Card"}
               </h2>
               <p className="text-xs sm:text-sm text-[var(--text-secondary)]">
@@ -621,54 +625,50 @@ export default function MembershipPage() {
 
             {/* The Membership Card Asset */}
             <div className="max-w-md mx-auto">
-              <div className="relative rounded-3xl p-6 sm:p-8 bg-linear-to-br from-zinc-900 via-neutral-900 to-black text-white shadow-2xl border-2 border-amber-500/40 overflow-hidden group hover:scale-102 transition-all duration-300">
-                {/* Holographic Background Pattern */}
-                <div className="absolute -right-16 -bottom-16 w-64 h-64 rounded-full bg-red-600/20 blur-3xl pointer-events-none" />
-                <div className="absolute -left-16 -top-16 w-64 h-64 rounded-full bg-amber-500/15 blur-3xl pointer-events-none" />
-
+              <div className="relative rounded-xl p-6 sm:p-7 bg-[#111315] text-white shadow-xl border border-amber-500/45 overflow-hidden">
                 {/* Card Header */}
-                <div className="flex items-center justify-between border-b border-white/10 pb-4 relative z-10">
-                  <div className="flex items-center gap-2">
-                    <div className="w-8 h-8 rounded-xl bg-red-600 flex items-center justify-center font-black text-white shadow-md">
+                <div className="flex items-center justify-between border-b border-white/15 pb-4">
+                  <div className="flex items-center gap-2.5">
+                    <div className="w-8 h-8 rounded-lg bg-[var(--brand-primary)] flex items-center justify-center font-bold text-white">
                       B
                     </div>
                     <div>
-                      <span className="font-black text-sm tracking-wider block">BLOOD&LIFE</span>
-                      <span className="text-[9px] text-zinc-400 uppercase tracking-widest font-bold">
+                      <span className="font-bold text-sm tracking-wider block">BLOOD&LIFE</span>
+                      <span className="text-xs text-zinc-400 uppercase tracking-wider font-semibold">
                         OFFICIAL MEMBER
                       </span>
                     </div>
                   </div>
 
-                  <span className="px-2.5 py-1 rounded-full text-[10px] font-black uppercase tracking-wider bg-amber-500/20 text-amber-400 border border-amber-500/40 flex items-center gap-1">
+                  <span className="px-2.5 py-1 rounded-md text-xs font-semibold bg-amber-500/20 text-amber-300 border border-amber-500/40 flex items-center gap-1">
                     <Sparkles size={11} />
                     <span>{donorTier?.nameEn || "15+ Life Champion"}</span>
                   </span>
                 </div>
 
                 {/* Card Body */}
-                <div className="py-6 flex items-center gap-4 relative z-10">
+                <div className="py-6 flex items-center gap-4">
                   {/* Photo / Avatar */}
-                  <div className="w-20 h-20 rounded-2xl bg-zinc-800 border-2 border-amber-400/60 overflow-hidden flex items-center justify-center shrink-0 shadow-lg">
+                  <div className="w-20 h-20 rounded-xl bg-zinc-800 border border-amber-400/60 overflow-hidden flex items-center justify-center shrink-0">
                     {avatarImage ? (
                       <img src={avatarImage} alt="Member Avatar" className="w-full h-full object-cover" />
                     ) : (
-                      <span className="text-2xl font-black text-red-500">{displayUser.bloodGroup}</span>
+                      <span className="text-2xl font-mono font-bold text-red-400">{displayUser.bloodGroup}</span>
                     )}
                   </div>
 
                   <div className="space-y-1">
-                    <h3 className="text-lg font-black text-white tracking-tight leading-snug">
+                    <h3 className="text-lg font-bold text-white tracking-tight leading-snug">
                       {displayUser.name}
                     </h3>
                     <p className="text-xs text-zinc-300 flex items-center gap-2 font-medium">
-                      <span>{language === "bn" ? "ব্লাড গ্রুপ:" : "Group:"} <strong className="text-red-400 font-black">{displayUser.bloodGroup}</strong></span>
+                      <span>{language === "bn" ? "ব্লাড গ্রুপ:" : "Group:"} <strong className="text-red-400 font-mono font-bold">{displayUser.bloodGroup}</strong></span>
                       <span>•</span>
                       <span>{displayUser.district}</span>
                     </p>
                     <div className="pt-1 flex items-center gap-2">
-                      <span className="px-2 py-0.5 rounded-md text-[10px] font-bold bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 flex items-center gap-1">
-                        <CheckCircle2 size={10} />
+                      <span className="px-2 py-0.5 rounded-md text-xs font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 flex items-center gap-1">
+                        <CheckCircle2 size={11} />
                         <span>{language === "bn" ? "ভেরিফাইড ডোনার" : "Verified Donor"}</span>
                       </span>
                     </div>
@@ -676,21 +676,21 @@ export default function MembershipPage() {
                 </div>
 
                 {/* Card Footer: Membership ID & Security QR */}
-                <div className="pt-4 border-t border-white/10 flex items-center justify-between text-xs relative z-10">
+                <div className="pt-4 border-t border-white/15 flex items-center justify-between text-xs">
                   <div>
-                    <span className="text-[9px] uppercase tracking-wider text-zinc-400 block font-bold">
+                    <span className="text-xs uppercase tracking-wider text-zinc-400 block font-semibold">
                       MEMBERSHIP ID
                     </span>
-                    <span className="font-mono text-xs font-black tracking-wider text-amber-400">
+                    <span className="font-mono text-xs sm:text-sm font-bold tracking-wider text-amber-300">
                       {membershipId}
                     </span>
                   </div>
 
                   <div className="text-right">
-                    <span className="text-[9px] uppercase tracking-wider text-zinc-400 block font-bold">
+                    <span className="text-xs uppercase tracking-wider text-zinc-400 block font-semibold">
                       ISSUED YEAR
                     </span>
-                    <span className="font-mono text-xs font-bold text-zinc-200">
+                    <span className="font-mono text-xs sm:text-sm font-semibold text-zinc-200">
                       2026 • LIFETIME
                     </span>
                   </div>
@@ -699,18 +699,18 @@ export default function MembershipPage() {
                 {/* Not eligible lock banner if 0 donations */}
                 {!eligible && (
                   <div className="absolute inset-0 bg-black/85 backdrop-blur-xs flex flex-col items-center justify-center p-6 text-center space-y-3 z-20">
-                    <Lock size={32} className="text-amber-500" />
-                    <h4 className="text-sm font-black text-white">
+                    <Lock size={30} className="text-amber-400" />
+                    <h4 className="text-sm sm:text-base font-bold text-white">
                       {language === "bn" ? "মেম্বারশিপ কার্ড আনলক করতে ১ বার রক্তদান করুন" : "Donate 1 Time to Unlock Your Card"}
                     </h4>
-                    <p className="text-xs text-zinc-400 max-w-xs leading-relaxed">
+                    <p className="text-xs text-zinc-300 max-w-xs leading-relaxed">
                       {language === "bn"
                         ? "স্বেচ্ছায় রক্তদানের পর হাসপাতাল বা গ্রহীতা কর্তৃক ভেরিফাই হলে তাৎক্ষণিকভাবে আপনার আইডি কার্ড সক্রিয় হবে।"
                         : "Your official ID activates automatically following your first verified voluntary blood donation."}
                     </p>
                     <Link
                       href="/search"
-                      className="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-bold"
+                      className="min-h-[42px] px-4 rounded-xl bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-white text-xs sm:text-sm font-semibold inline-flex items-center"
                     >
                       {language === "bn" ? "রক্তদানের আবেদন দেখুন" : "Find Donation Requests"}
                     </Link>
@@ -721,13 +721,13 @@ export default function MembershipPage() {
           </div>
 
           {/* Section 2: Interactive Avatar & Social Sticker Studio */}
-          <div className="bg-[var(--bg-surface)] border-2 border-[var(--border-subtle)] rounded-3xl p-6 sm:p-10 shadow-sm space-y-8">
+          <div className="bg-[var(--bg-surface)] border border-[var(--border-strong)] rounded-xl p-6 sm:p-10 space-y-8">
             <div className="text-center max-w-2xl mx-auto space-y-2">
-              <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-purple-600 dark:text-purple-400">
+              <div className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[var(--color-brand-red)]">
                 <Camera size={14} />
-                <span>{language === "bn" ? "সোশ্যাল মিডিয়া অ্যাভাটার স্টুডিও" : "SOCIAL MEDIA AVATAR STUDIO"}</span>
+                <span>{language === "bn" ? "সোশ্যাল মিডিয়া অ্যাভাটার স্টুডিও" : "Social Media Avatar Studio"}</span>
               </div>
-              <h2 className="text-2xl sm:text-3xl font-black text-[var(--text-primary)]">
+              <h2 className="text-2xl sm:text-3xl font-bold text-[var(--text-primary)]">
                 {language === "bn"
                   ? "আপনার ছবির সাথে রক্তদাতা সম্মাননা ফ্রেম ও স্টিকার যুক্ত করুন"
                   : "Design Your Verified Blood Donor Social Avatar"}
@@ -742,16 +742,16 @@ export default function MembershipPage() {
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
               {/* Left Column: Live Canvas Preview */}
               <div className="lg:col-span-5 flex flex-col items-center justify-center space-y-4">
-                <div className="relative p-3 rounded-3xl bg-linear-to-b from-red-500/10 via-white to-white dark:via-zinc-900 dark:to-zinc-900 border-2 border-slate-200 dark:border-zinc-700 shadow-xl">
+                <div className="relative p-3 rounded-xl bg-[var(--bg-main)] border border-[var(--border-strong)]">
                   <canvas
                     ref={canvasRef}
-                    className="w-72 h-72 sm:w-88 sm:h-88 rounded-2xl bg-white shadow-md block border border-slate-200 dark:border-zinc-800"
+                    className="w-72 h-72 sm:w-88 sm:h-88 rounded-xl bg-white block border border-[var(--border-subtle)]"
                   />
                 </div>
 
-                <div className="flex flex-wrap items-center justify-center gap-2">
-                  <label className="px-4 py-2 rounded-xl bg-[var(--bg-main)] hover:bg-[var(--bg-surface)] border border-[var(--border-subtle)] text-xs font-bold text-[var(--text-primary)] cursor-pointer inline-flex items-center gap-1.5 shadow-xs transition-colors">
-                    <Camera size={14} className="text-blue-500" />
+                <div className="flex flex-wrap items-center justify-center gap-2.5">
+                  <label className="min-h-[44px] px-4 rounded-xl bg-[var(--bg-main)] hover:bg-[var(--surface-card)] border border-[var(--border-strong)] text-xs sm:text-sm font-semibold text-[var(--text-primary)] cursor-pointer inline-flex items-center gap-2 transition-colors">
+                    <Camera size={15} className="text-blue-500" />
                     <span>{language === "bn" ? "নিজের ছবি আপলোড করুন" : "Upload Your Photo"}</span>
                     <input
                       type="file"
@@ -764,9 +764,9 @@ export default function MembershipPage() {
                   <button
                     type="button"
                     onClick={handleDownloadAvatar}
-                    className="px-5 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-bold inline-flex items-center gap-1.5 shadow-md hover:scale-102 transition-all"
+                    className="min-h-[44px] px-5 rounded-xl bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-white text-xs sm:text-sm font-semibold inline-flex items-center gap-2 transition-colors"
                   >
-                    <Download size={14} />
+                    <Download size={15} />
                     <span>{language === "bn" ? "অ্যাভাটার ডাউনলোড করুন (PNG)" : "Download Avatar (PNG)"}</span>
                   </button>
                 </div>
@@ -776,7 +776,7 @@ export default function MembershipPage() {
               <div className="lg:col-span-7 space-y-6">
                 {/* 1. Select Milestone Tier Frame */}
                 <div className="space-y-3">
-                  <label className="block text-xs font-black text-[var(--text-primary)] uppercase tracking-wider">
+                  <label className="block text-xs font-bold text-[var(--text-primary)] uppercase tracking-wider">
                     {language === "bn" ? "১. রক্তদান মাইলস্টোন ফ্রেম নির্বাচন করুন:" : "1. Select Milestone Tier Ring:"}
                   </label>
                   <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
@@ -802,7 +802,7 @@ export default function MembershipPage() {
                               {tier.id.toUpperCase()}
                             </span>
                           </div>
-                          <p className="text-[11px] font-bold text-[var(--text-secondary)] truncate">
+                          <p className="text-xs font-semibold text-[var(--text-secondary)] truncate">
                             {tier.minDonations} {language === "bn" ? "বার রক্তদান" : "Donations"}
                           </p>
                         </button>
@@ -849,7 +849,7 @@ export default function MembershipPage() {
                     <Sparkles size={14} className="text-amber-500" />
                     {language === "bn" ? "সোশ্যাল মিডিয়াতে শেয়ার করুন:" : "Inspire Others on Social Media:"}
                   </span>
-                  <p className="text-[11px]">
+                  <p className="text-xs">
                     {language === "bn"
                       ? "আপনার রক্তদানের গর্বিত ছবি সোশ্যাল মিডিয়ায় ব্যবহার করলে আশেপাশের মানুষের মধ্যে স্বেচ্ছায় রক্তদানের অনুপ্রেরণা ছড়িয়ে পড়ে।"
                       : "Using your verified donor frame encourages your community, friends, and family to step forward as life savers."}
@@ -887,55 +887,55 @@ export default function MembershipPage() {
                 return (
                   <div
                     key={tier.id}
-                    className={`rounded-3xl p-6 border-2 transition-all flex flex-col justify-between space-y-4 relative ${
+                    className={`rounded-xl p-6 border transition-colors flex flex-col justify-between space-y-4 relative ${
                       isUnlocked
-                        ? "bg-[var(--bg-surface)] border-red-500/40 shadow-sm"
-                        : "bg-[var(--bg-surface)]/60 border-[var(--border-subtle)] opacity-75"
+                        ? "bg-[var(--bg-surface)] border-[var(--brand-primary)]/45"
+                        : "bg-[var(--bg-surface)]/75 border-[var(--border-subtle)] opacity-85"
                     }`}
                   >
                     {isSpecial15 && (
-                      <span className="absolute -top-3 right-5 px-3 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-rose-600 text-white shadow-xs">
+                      <span className="absolute -top-3 right-5 px-3 py-0.5 rounded-md text-xs font-bold uppercase tracking-wider bg-rose-700 text-white">
                         15+ SPECIAL TIER
                       </span>
                     )}
                     {isSpecial25 && (
-                      <span className="absolute -top-3 right-5 px-3 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-purple-600 text-white shadow-xs">
+                      <span className="absolute -top-3 right-5 px-3 py-0.5 rounded-md text-xs font-bold uppercase tracking-wider bg-amber-700 text-white">
                         25+ HIGHEST TIER
                       </span>
                     )}
 
                     <div className="space-y-3">
-                      <div className="flex items-center justify-between">
+                      <div className="flex items-center justify-between gap-2">
                         <div className="flex items-center gap-2">
                           <span
-                            className="w-4 h-4 rounded-full shrink-0 shadow-xs"
+                            className="w-3.5 h-3.5 rounded-full shrink-0"
                             style={{ backgroundColor: tier.colorHex }}
                           />
-                          <span className="text-xs font-black uppercase tracking-widest text-[var(--text-muted)]">
+                          <span className="text-xs font-bold uppercase tracking-wider text-[var(--text-muted)]">
                             {tier.id} TIER
                           </span>
                         </div>
 
-                        <span className="px-2.5 py-0.5 rounded-full text-xs font-black bg-[var(--bg-main)] text-[var(--text-primary)] border border-[var(--border-subtle)]">
+                        <span className="px-2.5 py-0.5 rounded-md text-xs font-bold bg-[var(--bg-main)] text-[var(--text-primary)] border border-[var(--border-subtle)]">
                           {tier.minDonations}+ {language === "bn" ? "বার রক্তদান" : "Donations"}
                         </span>
                       </div>
 
-                      <h3 className="text-base font-black text-[var(--text-primary)]">
+                      <h3 className="text-base sm:text-lg font-bold text-[var(--text-primary)]">
                         {language === "bn" ? tier.nameBn : tier.nameEn}
                       </h3>
 
-                      <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
+                      <p className="text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed">
                         {language === "bn" ? tier.citationBn : tier.citationEn}
                       </p>
 
-                      <div className="pt-2 border-t border-[var(--border-subtle)] space-y-1.5 text-[11px]">
-                        <span className="font-bold text-[var(--text-muted)] block uppercase tracking-wider">
+                      <div className="pt-2.5 border-t border-[var(--border-subtle)] space-y-2 text-xs">
+                        <span className="font-semibold text-[var(--text-muted)] block uppercase tracking-wider">
                           {language === "bn" ? "পুরস্কার ও সুবিধা:" : "Perks & Honors:"}
                         </span>
                         {(language === "bn" ? tier.perksBn : tier.perksEn).map((perk, pIdx) => (
-                          <div key={pIdx} className="flex items-center gap-1.5 text-[var(--text-secondary)] font-medium">
-                            <CheckCircle2 size={12} className="text-emerald-500 shrink-0" />
+                          <div key={pIdx} className="flex items-start gap-2 text-[var(--text-secondary)] font-medium">
+                            <CheckCircle2 size={14} className="text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
                             <span>{perk}</span>
                           </div>
                         ))}
@@ -945,13 +945,13 @@ export default function MembershipPage() {
                     <div className="pt-3 border-t border-[var(--border-subtle)]">
                       <Link
                         href={`/verify-cert/BL-TIER-${tier.id.toUpperCase()}-2026`}
-                        className={`w-full py-2.5 px-4 rounded-xl text-xs font-bold flex items-center justify-center gap-2 transition-all ${
+                        className={`w-full min-h-[44px] px-4 rounded-xl text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 transition-colors ${
                           isUnlocked
-                            ? "bg-red-600 hover:bg-red-700 text-white shadow-xs"
-                            : "bg-[var(--bg-main)] hover:bg-red-500/10 text-[var(--text-primary)] border border-[var(--border-subtle)]"
+                            ? "bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-white"
+                            : "bg-[var(--bg-main)] hover:bg-[var(--brand-primary)]/10 text-[var(--text-primary)] border border-[var(--border-strong)]"
                         }`}
                       >
-                        <Award size={14} />
+                        <Award size={15} />
                         <span>{language === "bn" ? "সনদপত্র দেখুন ও প্রিন্ট করুন" : "View & Print Certificate"}</span>
                       </Link>
                     </div>
